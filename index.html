@@ -156,8 +156,15 @@
                 <img src="dfieldx-print.jpg" alt="dfieldX Interface" class="screenshot">
                 <p data-i18n="dfDesc">Visualização de campos de direções e análise de EDOs de 1ª ordem. Alta definição vetorial e integração adaptativa.</p>
                 <div class="buttons">
-                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX.jar" class="btn btn-use"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
+                    <a id="dl-dfieldX" data-repo="dfieldX" data-prefix="dfieldX" href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-linux.jar" class="btn btn-use"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
                     <a href="https://github.com/lars29-ufpr/dfieldX/archive/refs/heads/master.zip" class="btn btn-dev" data-i18n="btnCode">Código-fonte (.zip)</a>
+                </div>
+                <div class="platform-links" style="margin-top:0.75rem; font-size:0.85rem; color:var(--text-muted); text-align:center;">
+                    <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
+                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
+                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-win.jar" style="color:var(--text-muted);">Windows</a> ·
+                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-aarch64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
+                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac.jar" style="color:var(--text-muted);">macOS (Intel)</a>
                 </div>
             </div>
 
@@ -169,8 +176,15 @@
                 <img src="pplanex-print.jpg" alt="pplaneX Interface" class="screenshot">
                 <p data-i18n="ppDesc">Plano de fase completo para sistemas planares. Essencial para o estudo qualitativo em biomatemática e sistemas dinâmicos.</p>
                 <div class="buttons">
-                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX.jar" class="btn btn-use"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
+                    <a id="dl-pplaneX" data-repo="pplane-java" data-prefix="pplaneX" href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-linux.jar" class="btn btn-use"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
                     <a href="https://github.com/lars29-ufpr/pplane-java/archive/refs/heads/master.zip" class="btn btn-dev" data-i18n="btnCode">Código-fonte (.zip)</a>
+                </div>
+                <div class="platform-links" style="margin-top:0.75rem; font-size:0.85rem; color:var(--text-muted); text-align:center;">
+                    <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
+                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
+                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-win.jar" style="color:var(--text-muted);">Windows</a> ·
+                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-aarch64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
+                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac.jar" style="color:var(--text-muted);">macOS (Intel)</a>
                 </div>
             </div>
         </div>
@@ -229,42 +243,60 @@
     </footer>
 
     <script>
-        function detectOS() {
-            let ua = window.navigator.userAgent, os = "Desktop";
-            
+        function getPlatformTarget() {
+            const ua = window.navigator.userAgent || "";
+            const platform = (window.navigator.userAgentData && window.navigator.userAgentData.platform) || window.navigator.platform || "";
+
             const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS|EdgiOS/i.test(ua);
-            const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0);
+            const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0);
 
             if (isMobile || (isTouch && window.innerWidth <= 1024)) {
-                os = "Mobile";
-            } else if (ua.indexOf("Win") !== -1) {
-                os = "Windows";
-            } else if (ua.indexOf("Mac") !== -1) {
-                os = "macOS";
-            } else if (ua.indexOf("Linux") !== -1) {
-                os = "Linux";
+                return { os: "Mobile", suffix: null };
             }
-            
-            if (os === "Windows") {
-                const flagsToGlobe = {'🇧🇷':'🌐', '🇺🇸':'🌐', '🇪🇸':'🌐', '🇫🇷':'🌐', '🇮🇹':'🌐', '🇩🇪':'🌐', '🇷🇺':'🌐', '🇧🇬':'🌐', '🇺🇦':'🌐'};
-                document.querySelectorAll('#langSelect option').forEach(opt => {
-                    for (let flag in flagsToGlobe) {
+            if (/Win/i.test(ua) || /Win/i.test(platform)) {
+                return { os: "Windows", suffix: "win" };
+            }
+            if (/Mac|iPhone|iPad|iPod/i.test(ua) || /Mac/i.test(platform)) {
+                const isArm = /arm64|aarch64|apple silicon/i.test(ua + " " + platform);
+                return isArm
+                    ? { os: "macOS (Apple Silicon)", suffix: "mac-aarch64" }
+                    : { os: "macOS (Intel)", suffix: "mac" };
+            }
+            return { os: "Linux", suffix: "linux" };
+        }
+
+        function detectOS() {
+            const target = getPlatformTarget();
+
+            if (target.os === "Windows") {
+                const flagsToGlobe = {"🇧🇷": "🌐", "🇺🇸": "🌐", "🇪🇸": "🌐", "🇫🇷": "🌐", "🇮🇹": "🌐", "🇩🇪": "🌐", "🇷🇺": "🌐", "🇧🇬": "🌐", "🇺🇦": "🌐"};
+                document.querySelectorAll("#langSelect option").forEach(opt => {
+                    for (const flag in flagsToGlobe) {
                         opt.innerText = opt.innerText.replace(flag, flagsToGlobe[flag]);
                     }
                 });
             }
 
-            document.querySelectorAll('.os-name').forEach(el => {
-                if (os === "Mobile") {
-                    let btn = el.closest('a');
-                    if (btn) {
-                        btn.innerHTML = "<span data-i18n='btnMobile'>Disponível para Desktop</span>";
-                        btn.style.opacity = "0.6"; 
-                        btn.style.pointerEvents = "none";
-                        btn.removeAttribute("href"); 
-                    }
+            const currentLang = document.getElementById("langSelect") ? document.getElementById("langSelect").value : "pt-br";
+            const mobileText = (dict[currentLang] && dict[currentLang].btnMobile) || "Disponível para Desktop";
+
+            document.querySelectorAll("a[data-repo]").forEach(btn => {
+                const repo = btn.getAttribute("data-repo");
+                const prefix = btn.getAttribute("data-prefix");
+                const osSpan = btn.querySelector(".os-name");
+
+                if (target.os === "Mobile") {
+                    btn.innerHTML = `<span data-i18n="btnMobile">${mobileText}</span>`;
+                    btn.style.opacity = "0.6";
+                    btn.style.pointerEvents = "none";
+                    btn.removeAttribute("href");
                 } else {
-                    el.innerText = os;
+                    btn.style.opacity = "";
+                    btn.style.pointerEvents = "";
+                    btn.href = `https://github.com/lars29-ufpr/${repo}/releases/latest/download/${prefix}-${target.suffix}.jar`;
+                    if (osSpan) {
+                        osSpan.innerText = target.os;
+                    }
                 }
             });
         }
@@ -274,7 +306,7 @@
                 "h1": "Suíte de Análise de EDOs", "slogan": "Análise numérica, qualitativa e visual de EDOs e Planos de Fase.",
                 "sec1Title": "Ferramentas Essenciais (Java 21 LTS)",
                 "javaReq": "⚠️ Requer Java 21 ou superior instalado no seu sistema.",
-                "btnCode": "Código-fonte (.zip)", "btnDown": "Baixar", "btnMobile": "Disponível para Desktop",
+                "otherPlatforms": "Outras versões (.jar):", "btnCode": "Código-fonte (.zip)", "btnDown": "Baixar", "btnMobile": "Disponível para Desktop",
                 "dfDesc": "Visualização de campos de direções e análise de EDOs de 1ª ordem. Alta definição vetorial e integração adaptativa.",
                 "ppDesc": "Plano de fase completo para sistemas planares. Essencial para o estudo qualitativo em biomatemática e sistemas dinâmicos.",
                 "sec2Title": "Capacidades Analíticas",
@@ -291,7 +323,7 @@
                 "h1": "ODE Analysis Suite", "slogan": "Numerical, qualitative, and visual analysis of ODEs and Phase Planes.",
                 "sec1Title": "Core Tools (Java 21 LTS)",
                 "javaReq": "⚠️ Requires Java 21 or higher installed on your system.",
-                "btnCode": "Source Code (.zip)", "btnDown": "Download", "btnMobile": "Available for Desktop",
+                "otherPlatforms": "Other builds (.jar):", "btnCode": "Source Code (.zip)", "btnDown": "Download", "btnMobile": "Available for Desktop",
                 "dfDesc": "Direction fields visualization and analysis of 1st-order ODEs. High-definition vector rendering and adaptive integration.",
                 "ppDesc": "Comprehensive phase plane for planar systems. Essential for qualitative study in biomathematics and dynamical systems.",
                 "sec2Title": "Analytical Capabilities",
@@ -308,7 +340,7 @@
                 "h1": "Suite de Análisis de EDO", "slogan": "Análisis numérico, cualitativo y visual de EDOs y Planos de Fase.",
                 "sec1Title": "Herramientas Básicas (Java 21 LTS)",
                 "javaReq": "⚠️ Requiere Java 21 o superior instalado en su sistema.",
-                "btnCode": "Código Fuente (.zip)", "btnDown": "Descargar", "btnMobile": "Disponible para Desktop",
+                "otherPlatforms": "Otras versiones (.jar):", "btnCode": "Código Fuente (.zip)", "btnDown": "Descargar", "btnMobile": "Disponible para Desktop",
                 "dfDesc": "Visualización de campos de direcciones y análisis de EDOs de 1er orden. Renderizado vectorial de alta definición.",
                 "ppDesc": "Plano de fase completo para sistemas planos. Esencial para el estudio en biomatemáticas y sistemas dinámicos.",
                 "sec2Title": "Capacidades Analíticas",
@@ -325,7 +357,7 @@
                 "h1": "Suite d'Analyse d'EDO", "slogan": "Analyse numérique, qualitative et visuelle des EDO et des plans de phase.",
                 "sec1Title": "Outils Essentiels (Java 21 LTS)",
                 "javaReq": "⚠️ Nécessite Java 21 ou supérieur installé sur votre système.",
-                "btnCode": "Code Source (.zip)", "btnDown": "Télécharger", "btnMobile": "Disponible pour Desktop",
+                "otherPlatforms": "Autres versions (.jar):", "btnCode": "Code Source (.zip)", "btnDown": "Télécharger", "btnMobile": "Disponible pour Desktop",
                 "dfDesc": "Visualisation de champs de vecteurs et analyse d'EDO du 1er ordre. Rendu vectoriel haute définition et intégration adaptative.",
                 "ppDesc": "Plan de phase complet pour les systèmes plans. Indispensable pour l'étude qualitative en biomathématiques.",
                 "sec2Title": "Capacités Analytiques",
@@ -342,7 +374,7 @@
                 "h1": "Suite di Analisi di EDO", "slogan": "Analisi numerica, qualitativa e visiva di EDO e Piani di Fase.",
                 "sec1Title": "Strumenti Essenziali (Java 21 LTS)",
                 "javaReq": "⚠️ Richiede Java 21 o superiore installato sul tuo sistema.",
-                "btnCode": "Codice Sorgente (.zip)", "btnDown": "Scarica", "btnMobile": "Disponibile per Desktop",
+                "otherPlatforms": "Altre versioni (.jar):", "btnCode": "Codice Sorgente (.zip)", "btnDown": "Scarica", "btnMobile": "Disponibile per Desktop",
                 "dfDesc": "Visualizzazione di campi di direzioni e analisi di EDO del 1° ordine. Alta definizione vettoriale e integrazione adattiva.",
                 "ppDesc": "Piano di fase completo per sistemi planari. Essenziale per lo studio qualitativo in biomatematica e sistemi dinamici.",
                 "sec2Title": "Capacità Analitiche",
@@ -359,7 +391,7 @@
                 "h1": "DGL-Analyse-Suite", "slogan": "Numerische, qualitative und visuelle Analyse von DGLs und Phasenporträts.",
                 "sec1Title": "Kernwerkzeuge (Java 21 LTS)",
                 "javaReq": "⚠️ Erfordert Java 21 oder höher auf Ihrem System.",
-                "btnCode": "Quellcode (.zip)", "btnDown": "Herunterladen", "btnMobile": "Verfügbar für Desktop",
+                "otherPlatforms": "Weitere Versionen (.jar):", "btnCode": "Quellcode (.zip)", "btnDown": "Herunterladen", "btnMobile": "Verfügbar für Desktop",
                 "dfDesc": "Visualisierung von Richtungsfeldern und Analyse von DGLs 1. Ordnung. Hochauflösendes Vektor-Rendering und adaptive Integration.",
                 "ppDesc": "Umfassendes Phasenporträt für planare Systeme. Unverzichtbar für das qualitative Studium in Biomathematik.",
                 "sec2Title": "Analytische Fähigkeiten",
@@ -376,7 +408,7 @@
                 "h1": "Пакет Анализа ОДУ", "slogan": "Численный, качественный и визуальный анализ ОДУ и фазовых плоскостей.",
                 "sec1Title": "Основные Инструменты (Java 21 LTS)",
                 "javaReq": "⚠️ Требуется установленная Java 21 или выше в вашей системе.",
-                "btnCode": "Исходный код (.zip)", "btnDown": "Скачать", "btnMobile": "Доступно для Desktop",
+                "otherPlatforms": "Другие сборки (.jar):", "btnCode": "Исходный код (.zip)", "btnDown": "Скачать", "btnMobile": "Доступно для Desktop",
                 "dfDesc": "Визуализация полей направлений и анализ ОДУ 1-го порядка. Векторный рендеринг высокого разрешения.",
                 "ppDesc": "Комплексная фазовая плоскость для планарных систем. Незаменим для качественного изучения в биоматематике.",
                 "sec2Title": "Аналитические Возможности",
@@ -393,7 +425,7 @@
                 "h1": "Пакет за Анализ на ОДУ", "slogan": "Числено, качествено и визуално анализиране на ОДУ и фазови равнини.",
                 "sec1Title": "Основни Инструменти (Java 21 LTS)",
                 "javaReq": "⚠️ Изисква инсталирана Java 21 или по-нова версия на вашата система.",
-                "btnCode": "Изходен код (.zip)", "btnDown": "Изтегли", "btnMobile": "Налично за Desktop",
+                "otherPlatforms": "Други версии (.jar):", "btnCode": "Изходен код (.zip)", "btnDown": "Изтегли", "btnMobile": "Налично за Desktop",
                 "dfDesc": "Визуализация на полета от направления и анализ на ОДУ от 1-ви ред.",
                 "ppDesc": "Изчерпателна фазова равнина за планарни системи. От съществено значение за качествено изследване в биоматематиката.",
                 "sec2Title": "Аналитични Възможности",
@@ -410,7 +442,7 @@
                 "h1": "Пакет Аналізу ЗДУ", "slogan": "Чисельний, якісний та візуальний аналіз ЗДУ та фазових площин.",
                 "sec1Title": "Основні Інструменти (Java 21 LTS)",
                 "javaReq": "⚠️ Потрібна встановлена Java 21 або новіша версія у вашій системі.",
-                "btnCode": "Вихідний код (.zip)", "btnDown": "Завантажити", "btnMobile": "Доступно для Desktop",
+                "otherPlatforms": "Інші збірки (.jar):", "btnCode": "Вихідний код (.zip)", "btnDown": "Завантажити", "btnMobile": "Доступно для Desktop",
                 "dfDesc": "Візуалізація полів напрямків та аналіз ЗДУ 1-го порядку.",
                 "ppDesc": "Комплексна фазова площина для планарних систем. Необхідно для якісного вивчення в біоматематиці.",
                 "sec2Title": "Аналітичні Можливості",
