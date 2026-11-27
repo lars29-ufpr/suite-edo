@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suíte EDO | dfieldX & pplaneX</title>
+    <title>Suíte EDO | dfieldX, pplaneX & dplane</title>
     <style>
         :root {
             --bg-color: #1a1a24;
@@ -122,8 +122,21 @@
         .feature-text h3 { font-size: 1.8rem; color: #fff; margin-bottom: 1rem; }
         .feature-text p { font-size: 1.1rem; color: #ccc; }
 
-        .teaser { border: 2px dashed var(--accent-dplane); text-align: center; padding: 2rem; border-radius: 12px; }
-        .teaser img { width: 100px; border-radius: 20px; margin-top: 1rem; }
+        .teaser {
+            background-color: var(--card-bg);
+            border: 2px solid var(--accent-dplane);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            max-width: 720px;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.25);
+        }
+        .teaser img { width: 100px; border-radius: 20px; margin-bottom: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+        .teaser .buttons { flex-direction: row; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+        .teaser .btn { min-width: 220px; }
+        .btn-dplane { background-color: var(--accent-dplane); }
+        .btn-dplane:hover { background-color: #b8286f; }
 
         footer { text-align: center; padding: 3rem 1rem; background-color: #111; color: #777; font-size: 0.9rem; }
         footer a { color: var(--btn-dev); text-decoration: none; }
@@ -238,8 +251,12 @@
     <section class="section">
         <div class="teaser">
             <img src="dplane-icon.jpg" alt="dplane icon">
-            <h2 data-i18n="teaserTitle">dplane <span style="color:var(--text-muted); font-size:1.2rem;">(Em Breve)</span></h2>
-            <p data-i18n="teaserDesc">Sistemas dinâmicos discretos em 2D, equações a diferenças e bifurcações 1D. Algo versátil e nativo para a web está a caminho...</p>
+            <h2 data-i18n="teaserTitle">dplane <span style="color:var(--accent-dplane); font-size:1.1rem; vertical-align:middle;">(v1.0 • Web)</span></h2>
+            <p data-i18n="teaserDesc">Simulador web interativo para sistemas dinâmicos discretos 1D e 2D: diagramas de teia (Cobweb), cascatas de bifurcação, Expoente de Lyapunov e retratos de fase planares direto no navegador.</p>
+            <div class="buttons">
+                <a href="https://lars29-ufpr.github.io/dplane/" target="_blank" rel="noopener noreferrer" class="btn btn-dplane" data-i18n="btnLaunchWeb">Acessar Simulador Web</a>
+                <a href="https://github.com/lars29-ufpr/dplane" target="_blank" rel="noopener noreferrer" class="btn btn-dev" data-i18n="btnRepo">Repositório GitHub</a>
+            </div>
         </div>
     </section>
 
@@ -327,7 +344,7 @@
                 "f2Title": "Contorno por Marching Squares", "f2Desc": "O método das Isóclinas foi implementado utilizando algoritmos avançados de contorno vetorial. Mapeie a topologia analítica da EDO de forma interativa.",
                 "f3Title": "Integração Tempo-Fase", "f3Desc": "Vá além do plano 2D. Abra painéis auxiliares para observar a evolução temporal exata das populações simultaneamente à órbita de fase.",
                 "f4Title": "Expansão Didática Global", "f4Desc": "O ecossistema é totalmente internacionalizado em 9 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.",
-                "teaserTitle": "dplane <span style='color:var(--text-muted); font-size:1.2rem;'>(Em Breve)</span>", "teaserDesc": "Sistemas dinâmicos discretos em 2D, equações a diferenças e bifurcações 1D. Algo versátil e nativo para a web está a caminho...",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Simulador web interativo para sistemas dinâmicos discretos 1D e 2D: diagramas de teia (Cobweb), cascatas de bifurcação, Expoente de Lyapunov e retratos de fase planares direto no navegador.", "btnLaunchWeb": "Acessar Simulador Web", "btnRepo": "Repositório GitHub",
                 "footerDev": "Desenvolvido pelo Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidade Federal do Paraná (UFPR)",
                 "footerPolking": "Baseado no trabalho original (dfield e pplane) do Prof. John C. Polking (Rice University).",
                 "footerLicense": "Projeto 100% Open Source licenciado sob a <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -344,7 +361,7 @@
                 "f2Title": "Marching Squares Contouring", "f2Desc": "The Isoclines method is implemented using advanced vector contouring algorithms. Interactively map the ODE's analytical topology.",
                 "f3Title": "Time-Phase Integration", "f3Desc": "Go beyond the 2D plane. Open auxiliary panels to observe the exact temporal evolution of populations simultaneously with the phase orbit.",
                 "f4Title": "Global Educational Expansion", "f4Desc": "Fully internationalized across 9 languages. Includes detailed tutorial guides describing mathematical formulations.",
-                "teaserTitle": "dplane <span style='color:var(--text-muted); font-size:1.2rem;'>(Coming Soon)</span>", "teaserDesc": "2D discrete dynamical systems, difference equations, and 1D bifurcations. Something web-native is on the way...",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Interactive web simulator for 1D and 2D discrete dynamical systems: cobweb plots, bifurcation diagrams, Lyapunov exponents, and planar phase portraits directly in your browser.", "btnLaunchWeb": "Launch Web Simulator", "btnRepo": "GitHub Repository",
                 "footerDev": "Developed by Prof. Luiz Antonio Ribeiro de Santana | DMAT - Federal University of Paraná (UFPR)",
                 "footerPolking": "Based on the original work (dfield and pplane) by Prof. John C. Polking (Rice University).",
                 "footerLicense": "100% Open Source project licensed under <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -361,7 +378,7 @@
                 "f2Title": "Contorno por Marching Squares", "f2Desc": "El método de Isoclinas se implementa mediante algoritmos avanzados de contorno vectorial. Mapea la topología analítica de forma interactiva.",
                 "f3Title": "Integración Tiempo-Fase", "f3Desc": "Abre paneles auxiliares para observar la evolución temporal exacta de las poblaciones simultáneamente con la órbita de fase.",
                 "f4Title": "Expansión Didáctica Global", "f4Desc": "Totalmente internacionalizado en 9 idiomas. Incluye guías tutoriales detalladas que describen las formulaciones matemáticas.",
-                "teaserTitle": "dplane <span style='color:var(--text-muted); font-size:1.2rem;'>(Próximamente)</span>", "teaserDesc": "Sistemas dinámicos discretos 2D, ecuaciones en diferencias y bifurcaciones 1D. Algo nativo para la web está en camino...",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Simulador web interactivo para sistemas dinámicos discretos 1D y 2D: diagramas de telaraña (Cobweb), bifurcaciones, exponente de Lyapunov y retratos de fase planos directamente en el navegador.", "btnLaunchWeb": "Abrir Simulador Web", "btnRepo": "Repositorio GitHub",
                 "footerDev": "Desarrollado por el Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidad Federal de Paraná (UFPR)",
                 "footerPolking": "Basado en el trabajo original (dfield y pplane) del Prof. John C. Polking (Rice University).",
                 "footerLicense": "Proyecto 100% Open Source bajo licencia <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -378,7 +395,7 @@
                 "f2Title": "Contour par Marching Squares", "f2Desc": "La méthode des Isoclines est implémentée à l'aide d'algorithmes de contour vectoriel avancés. Cartographiez la topologie analytique de manière interactive.",
                 "f3Title": "Intégration Temps-Phase", "f3Desc": "Ouvrez des panneaux auxiliaires pour observer l'évolution temporelle exacte des populations simultanément à l'orbite de phase.",
                 "f4Title": "Expansion Éducative Mondiale", "f4Desc": "Entièrement internationalisé en 9 langues. Comprend des guides tutoriels détaillés décrivant les formulations mathématiques.",
-                "teaserTitle": "dplane <span style='color:var(--text-muted); font-size:1.2rem;'>(Bientôt)</span>", "teaserDesc": "Systèmes dynamiques discrets 2D, équations aux différences et bifurcations 1D. Quelque chose de natif pour le web arrive...",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Simulateur web interactif pour systèmes dynamiques discrets 1D et 2D : diagrammes en toile d'araignée, bifurcations, exposant de Lyapunov et portraits de phase directement dans le navigateur.", "btnLaunchWeb": "Lancer le Simulateur Web", "btnRepo": "Dépôt GitHub",
                 "footerDev": "Développé par le Prof. Luiz Antonio Ribeiro de Santana | DMAT - Université Fédérale du Paraná (UFPR)",
                 "footerPolking": "Basé sur le travail original (dfield et pplane) du Prof. John C. Polking (Rice University).",
                 "footerLicense": "Projet 100% Open Source sous licence <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -395,7 +412,7 @@
                 "f2Title": "Contorno tramite Marching Squares", "f2Desc": "Il metodo delle Isocline è implementato utilizzando algoritmi avanzati di contorno vettoriale.",
                 "f3Title": "Integrazione Tempo-Fase", "f3Desc": "Vai oltre il piano 2D. Apri pannelli ausiliari per osservare l'esatta evoluzione temporale delle popolazioni.",
                 "f4Title": "Espansione Didattica Globale", "f4Desc": "L'ecosistema è completamente internazionalizzato in 9 lingue.",
-                "teaserTitle": "dplane <span style='color:var(--text-muted); font-size:1.2rem;'>(In Arrivo)</span>", "teaserDesc": "Sistemi dinamici discreti in 2D, equazioni alle differenze e biforcazioni 1D.",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Simulatore web interattivo per sistemi dinamici discreti 1D e 2D: diagrammi a ragnatela, biforcazioni, esponente di Lyapunov e ritratti di fase planari direttamente nel browser.", "btnLaunchWeb": "Apri Simulatore Web", "btnRepo": "Repository GitHub",
                 "footerDev": "Sviluppato dal Prof. Luiz Antonio Ribeiro de Santana | DMAT - Università Federale del Paraná (UFPR)",
                 "footerPolking": "Basato sul lavoro originale (dfield e pplane) del Prof. John C. Polking (Rice University).",
                 "footerLicense": "Progetto 100% Open Source con licenza <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -412,7 +429,7 @@
                 "f2Title": "Marching Squares Konturierung", "f2Desc": "Die Isoklinen-Methode wird mit fortschrittlichen Vektorkontur-Algorithmen implementiert.",
                 "f3Title": "Zeit-Phasen-Integration", "f3Desc": "Gehen Sie über die 2D-Ebene hinaus. Öffnen Sie Hilfspanels, um die genaue zeitliche Entwicklung von Populationen zu beobachten.",
                 "f4Title": "Globale didaktische Erweiterung", "f4Desc": "Das Ökosystem ist in 9 Sprachen vollständig internationalisiert.",
-                "teaserTitle": "dplane <span style='color:var(--text-muted); font-size:1.2rem;'>(Demnächst)</span>", "teaserDesc": "Zeitdiskrete dynamische 2D-Systeme, Differenzengleichungen und 1D-Bifurkationen.",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Interaktiver Web-Simulator für diskrete dynamische 1D- und 2D-Systeme: Spinnennetzdiagramme, Bifurkationen, Lyapunov-Exponenten und planare Phasenporträts direkt im Browser.", "btnLaunchWeb": "Web-Simulator starten", "btnRepo": "GitHub-Repository",
                 "footerDev": "Entwickelt von Prof. Luiz Antonio Ribeiro de Santana | DMAT - Bundesuniversität von Paraná (UFPR)",
                 "footerPolking": "Basierend auf der ursprünglichen Arbeit (dfield und pplane) von Prof. John C. Polking (Rice University).",
                 "footerLicense": "100% Open Source Projekt lizenziert unter <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -429,7 +446,7 @@
                 "f2Title": "Контурирование Marching Squares", "f2Desc": "Метод изоклин реализован с использованием передовых алгоритмов векторного контурирования.",
                 "f3Title": "Интеграция Время-Фаза", "f3Desc": "Откройте вспомогательные панели, чтобы наблюдать точную временную эволюцию популяций одновременно с фазовой орбитой.",
                 "f4Title": "Глобальное Дидактическое Расширение", "f4Desc": "Экосистема полностью интернационализирована на 9 языков.",
-                "teaserTitle": "dplane <span style='color:var(--text-muted); font-size:1.2rem;'>(Скоро)</span>", "teaserDesc": "Дискретные динамические 2D-системы, разностные уравнения и 1D-бифуркации.",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Интерактивный веб-симулятор дискретных динамических 1D- и 2D-систем: диаграммы Ламерея, бифуркации, показатель Ляпунова и фазовые портреты прямо в браузере.", "btnLaunchWeb": "Открыть веб-симулятор", "btnRepo": "Репозиторий GitHub",
                 "footerDev": "Разработано проф. Луисом Антонио Рибейро де Сантана | DMAT - Федеральный университет Параны (UFPR)",
                 "footerPolking": "Основано на оригинальной работе (dfield и pplane) проф. Джона Ч. Полкинга (Rice University).",
                 "footerLicense": "100% Open Source проект под лицензией <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -446,7 +463,7 @@
                 "f2Title": "Контуриране чрез Marching Squares", "f2Desc": "Методът на изоклините е внедрен с помощта на усъвършенствани алгоритми за векторно контуриране.",
                 "f3Title": "Интеграция Време-Фаза", "f3Desc": "Отворете допълнителни панели, за да наблюдавате точната времева еволюция на популациите.",
                 "f4Title": "Глобално Дидактично Разширение", "f4Desc": "Екосистемата е напълно интернационализирана на 9 езика.",
-                "teaserTitle": "dplane <span style='color:var(--text-muted); font-size:1.2rem;'>(Очаквайте)</span>", "teaserDesc": "Дискретни динамични 2D системи, диференчни уравнения и 1D бифуркации.",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Интерактивен уеб симулатор за дискретни динамични 1D и 2D системи: диаграми на паяжина, бифуркации, експонент на Ляпунов и фазови портрети директно в браузъра.", "btnLaunchWeb": "Отвори уеб симулатора", "btnRepo": "GitHub хранилище",
                 "footerDev": "Разработено от проф. Луис Антонио Рибейро де Сантана | DMAT - Федерален университет на Парана (UFPR)",
                 "footerPolking": "Основано на оригиналната работа (dfield и pplane) на проф. Джон Ч. Полкинг (Rice University).",
                 "footerLicense": "100% Open Source проект, лицензиран под <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -463,7 +480,7 @@
                 "f2Title": "Контурування Marching Squares", "f2Desc": "Метод ізоклін реалізовано за допомогою передових алгоритмів векторного контурування.",
                 "f3Title": "Інтеграція Час-Фаза", "f3Desc": "Відкрийте допоміжні панелі, щоб спостерігати точну часову еволюцію популяцій.",
                 "f4Title": "Глобальне Дидактичне Розширение", "f4Desc": "Екосистема повністю інтернаціоналізована на 9 мов.",
-                "teaserTitle": "dplane <span style='color:var(--text-muted); font-size:1.2rem;'>(Незабаром)</span>", "teaserDesc": "Дискретні динамічні 2D-системи, різницеві рівняння та 1D-біфуркації.",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Інтерактивний веб-симулятор дискретних динамічних 1D- та 2D-систем: діаграми Ламерея, біфуркації, показник Ляпунова та фазові портрети безпосередньо у браузері.", "btnLaunchWeb": "Відкрити веб-симулятор", "btnRepo": "Репозиторій GitHub",
                 "footerDev": "Розроблено проф. Луїсом Антоніо Рібейро де Сантана | DMAT - Федеральний університет Парани (UFPR)",
                 "footerPolking": "Засновано на оригінальній роботі (dfield та pplane) проф. Джона Ч. Полкінга (Rice University).",
                 "footerLicense": "100% Open Source проект за ліцензією <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
