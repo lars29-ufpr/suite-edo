@@ -166,6 +166,7 @@
         <h2 class="section-title" data-i18n="sec1Title">Ferramentas Essenciais (Java 21 LTS)</h2>
         <!-- Alerta do Java adicionado e traduzível -->
         <p class="java-req" data-i18n="javaReq">⚠ Requer Java 21 ou superior instalado no seu sistema.</p>
+        <p class="java-hint" data-i18n="javaHint" style="text-align:center; font-size:0.88rem; color:var(--text-muted); margin:-0.75rem auto 1.75rem;">💡 Para abrir: dê duplo clique no arquivo <code>.jar</code> baixado ou execute <code>java -jar arquivo.jar</code> no terminal.</p>
 
         <div class="grid">
             <div class="card">
@@ -267,7 +268,7 @@
     </footer>
 
     <script>
-        function getPlatformTarget() {
+        async function getPlatformTarget() {
             const ua = window.navigator.userAgent || "";
             const platform = (window.navigator.userAgentData && window.navigator.userAgentData.platform) || window.navigator.platform || "";
 
@@ -275,22 +276,42 @@
             const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0);
 
             if (isMobile || (isTouch && window.innerWidth <= 1024)) {
-                return { os: "Mobile", suffix: null };
+                return { os: "Mobile", suffix: null, temurinOs: "", temurinArch: "" };
             }
             if (/Win/i.test(ua) || /Win/i.test(platform)) {
-                return { os: "Windows", suffix: "win" };
+                return { os: "Windows", suffix: "win", temurinOs: "windows", temurinArch: "x64" };
             }
             if (/Mac|iPhone|iPad|iPod/i.test(ua) || /Mac/i.test(platform)) {
-                const isArm = /arm64|aarch64|apple silicon/i.test(ua + " " + platform);
+                let isArm = /arm64|aarch64|apple silicon/i.test(ua + " " + platform);
+                if (!isArm && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+                    try {
+                        const hints = await navigator.userAgentData.getHighEntropyValues(["architecture"]);
+                        if (hints.architecture === "arm") isArm = true;
+                    } catch (e) {}
+                }
+                if (!isArm) {
+                    try {
+                        const gl = document.createElement("canvas").getContext("webgl");
+                        const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+                        const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "";
+                        if (/Apple M\d|Apple GPU/i.test(renderer)) isArm = true;
+                    } catch (e) {}
+                }
                 return isArm
-                    ? { os: "macOS (Apple Silicon)", suffix: "mac-aarch64" }
-                    : { os: "macOS (Intel)", suffix: "mac" };
+                    ? { os: "macOS (Apple Silicon)", suffix: "mac-aarch64", temurinOs: "mac", temurinArch: "aarch64" }
+                    : { os: "macOS (Intel)", suffix: "mac", temurinOs: "mac", temurinArch: "x64" };
             }
-            return { os: "Linux", suffix: "linux" };
+            const isLinuxArm = /aarch64|arm64/i.test(ua + " " + platform);
+            return {
+                os: isLinuxArm ? "Linux (ARM64)" : "Linux",
+                suffix: "linux",
+                temurinOs: "linux",
+                temurinArch: isLinuxArm ? "aarch64" : "x64"
+            };
         }
 
-        function detectOS() {
-            const target = getPlatformTarget();
+        async function detectOS() {
+            const target = await getPlatformTarget();
 
             if (target.os === "Windows") {
                 const flagsToGlobe = {
@@ -303,6 +324,13 @@
                         opt.innerText = opt.innerText.replace(flag, flagsToGlobe[flag]);
                     }
                 });
+            }
+
+            const temurinLink = document.querySelector(".java-req a");
+            if (temurinLink) {
+                temurinLink.href = target.temurinOs
+                    ? `https://adoptium.net/temurin/releases/?version=21&os=${target.temurinOs}&arch=${target.temurinArch}`
+                    : "https://adoptium.net/temurin/releases/?version=21";
             }
 
             const currentLang = document.getElementById("langSelect") ? document.getElementById("langSelect").value : "pt-br";
@@ -333,6 +361,7 @@
 
         const dict = {
             "pt-br": {
+                "javaHint": "💡 Para abrir: dê duplo clique no arquivo <code>.jar</code> baixado ou execute <code>java -jar arquivo.jar</code> no terminal.",
                 "h1": "Suíte de Análise de EDOs", "slogan": "Análise numérica, qualitativa e visual de EDOs e Planos de Fase.",
                 "sec1Title": "Ferramentas Essenciais (Java 21 LTS)",
                 "javaReq": `⚠ Requer Java 21 ou superior instalado no seu sistema (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Baixar Eclipse Temurin</a>).`,
@@ -350,6 +379,7 @@
                 "footerLicense": "Projeto 100% Open Source licenciado sob a <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
             },
             "en": {
+                "javaHint": "💡 How to run: double-click the downloaded <code>.jar</code> file or run <code>java -jar file.jar</code> in your terminal.",
                 "h1": "ODE Analysis Suite", "slogan": "Numerical, qualitative, and visual analysis of ODEs and Phase Planes.",
                 "sec1Title": "Core Tools (Java 21 LTS)",
                 "javaReq": `⚠ Requires Java 21 or higher installed on your system (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Download Eclipse Temurin</a>).`,
@@ -367,6 +397,7 @@
                 "footerLicense": "100% Open Source project licensed under <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
             },
             "es": {
+                "javaHint": "💡 Cómo abrir: haga doble clic en el archivo <code>.jar</code> descargado o ejecute <code>java -jar archivo.jar</code> en la terminal.",
                 "h1": "Suite de Análisis de EDO", "slogan": "Análisis numérico, cualitativo y visual de EDOs y Planos de Fase.",
                 "sec1Title": "Herramientas Básicas (Java 21 LTS)",
                 "javaReq": `⚠ Requiere Java 21 o superior instalado en su sistema (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Descargar Eclipse Temurin</a>).`,
@@ -384,6 +415,7 @@
                 "footerLicense": "Proyecto 100% Open Source bajo licencia <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
             },
             "fr": {
+                "javaHint": "💡 Comment ouvrir : double-cliquez sur le fichier <code>.jar</code> téléchargé ou exécutez <code>java -jar fichier.jar</code> dans le terminal.",
                 "h1": "Suite d'Analyse d'EDO", "slogan": "Analyse numérique, qualitative et visuelle des EDO et des plans de phase.",
                 "sec1Title": "Outils Essentiels (Java 21 LTS)",
                 "javaReq": `⚠ Nécessite Java 21 ou supérieur installé sur votre système (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Télécharger Eclipse Temurin</a>).`,
@@ -401,6 +433,7 @@
                 "footerLicense": "Projet 100% Open Source sous licence <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
             },
             "it": {
+                "javaHint": "💡 Come aprire: fai doppio clic sul file <code>.jar</code> scaricato oppure esegui <code>java -jar file.jar</code> nel terminale.",
                 "h1": "Suite di Analisi di EDO", "slogan": "Analisi numerica, qualitativa e visiva di EDO e Piani di Fase.",
                 "sec1Title": "Strumenti Essenziali (Java 21 LTS)",
                 "javaReq": `⚠ Richiede Java 21 o superiore installato sul tuo sistema (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Scarica Eclipse Temurin</a>).`,
@@ -418,6 +451,7 @@
                 "footerLicense": "Progetto 100% Open Source con licenza <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
             },
             "de": {
+                "javaHint": "💡 Zum Starten: Doppelklicken Sie auf die heruntergeladene <code>.jar</code>-Datei oder führen Sie <code>java -jar datei.jar</code> im Terminal aus.",
                 "h1": "DGL-Analyse-Suite", "slogan": "Numerische, qualitative und visuelle Analyse von DGLs und Phasenporträts.",
                 "sec1Title": "Kernwerkzeuge (Java 21 LTS)",
                 "javaReq": `⚠ Erfordert Java 21 oder höher auf Ihrem System (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Eclipse Temurin herunterladen</a>).`,
@@ -435,6 +469,7 @@
                 "footerLicense": "100% Open Source Projekt lizenziert unter <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
             },
             "ru": {
+                "javaHint": "💡 Как запустить: дважды щелкните скачанный файл <code>.jar</code> или выполните <code>java -jar file.jar</code> в терминале.",
                 "h1": "Пакет Анализа ОДУ", "slogan": "Численный, качественный и визуальный анализ ОДУ и фазовых плоскостей.",
                 "sec1Title": "Основные Инструменты (Java 21 LTS)",
                 "javaReq": `⚠ Требуется установленная Java 21 или выше в вашей системе (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Скачать Eclipse Temurin</a>).`,
@@ -452,6 +487,7 @@
                 "footerLicense": "100% Open Source проект под лицензией <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
             },
             "bg": {
+                "javaHint": "💡 Как да стартирате: щракнете двукратно върху изтегления <code>.jar</code> файл или изпълнете <code>java -jar file.jar</code> в терминала.",
                 "h1": "Пакет за Анализ на ОДУ", "slogan": "Числено, качествено и визуално анализиране на ОДУ и фазови равнини.",
                 "sec1Title": "Основни Инструменти (Java 21 LTS)",
                 "javaReq": `⚠ Изисква инсталирана Java 21 или по-нова версия на вашата система (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Изтегли Eclipse Temurin</a>).`,
@@ -469,6 +505,7 @@
                 "footerLicense": "100% Open Source проект, лицензиран под <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
             },
             "uk": {
+                "javaHint": "💡 Як запустити: двічі клацніть завантажений файл <code>.jar</code> або виконайте <code>java -jar file.jar</code> у терміналі.",
                 "h1": "Пакет Аналізу ЗДУ", "slogan": "Чисельний, якісний та візуальний аналіз ЗДУ та фазових площин.",
                 "sec1Title": "Основні Інструменти (Java 21 LTS)",
                 "javaReq": `⚠ Потрібна встановлена Java 21 або новіша версія у вашій системі (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Завантажити Eclipse Temurin</a>).`,
