@@ -166,6 +166,13 @@
         <h2 class="section-title" data-i18n="sec1Title">Ferramentas Essenciais (Java 21 LTS)</h2>
         <!-- Alerta do Java adicionado e traduzível -->
         <p class="java-req" data-i18n="javaReq">⚠ Requer Java 21 ou superior instalado no seu sistema.</p>
+        <div id="linux-java-cmd" style="display:none; text-align:left; font-size:0.85rem; color:var(--text-main); background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:0.75rem 1.1rem; max-width:660px; margin:-0.5rem auto 1.25rem; line-height:1.65;">
+            <div style="margin-bottom:0.25rem;">🐧 <strong>Linux:</strong></div>
+            <div>• <strong>Ubuntu / Debian / Mint:</strong> <code>sudo apt install openjdk-21-jre</code></div>
+            <div>• <strong>Fedora / RHEL:</strong> <code>sudo dnf install java-21-openjdk</code></div>
+            <div>• <strong>Arch / Manjaro:</strong> <code>sudo pacman -S jre21-openjdk</code></div>
+            <div>• <strong>openSUSE:</strong> <code>sudo zypper install java-21-openjdk</code></div>
+        </div>
         <p class="java-hint" data-i18n="javaHint" style="text-align:center; font-size:0.88rem; color:var(--text-muted); margin:-0.75rem auto 1.75rem;">💡 Para abrir: dê duplo clique no arquivo <code>.jar</code> baixado ou execute <code>java -jar arquivo.jar</code> no terminal.</p>
 
         <div class="grid">
@@ -327,10 +334,20 @@
             }
 
             const temurinLink = document.querySelector(".java-req a");
+            const linuxCmdBox = document.getElementById("linux-java-cmd");
             if (temurinLink) {
-                temurinLink.href = target.temurinOs
-                    ? `https://adoptium.net/temurin/releases/?version=21&os=${target.temurinOs}&arch=${target.temurinArch}`
-                    : "https://adoptium.net/temurin/releases/?version=21";
+                if (target.temurinOs === "windows" || target.temurinOs === "mac") {
+                    temurinLink.href = `https://api.adoptium.net/v3/installer/latest/21/ga/${target.temurinOs}/${target.temurinArch}/jre/hotspot/normal/eclipse`;
+                    temurinLink.removeAttribute("target");
+                } else if (target.temurinOs === "linux") {
+                    temurinLink.href = `https://api.adoptium.net/v3/binary/latest/21/ga/linux/${target.temurinArch}/jre/hotspot/normal/eclipse`;
+                    temurinLink.removeAttribute("target");
+                } else {
+                    temurinLink.href = "https://adoptium.net/";
+                }
+            }
+            if (linuxCmdBox) {
+                linuxCmdBox.style.display = (target.temurinOs === "linux") ? "block" : "none";
             }
 
             const currentLang = document.getElementById("langSelect") ? document.getElementById("langSelect").value : "pt-br";
@@ -357,7 +374,7 @@
             });
         }
 
-        const temurinUrl = "https://adoptium.net/temurin/releases/";
+        const temurinUrl = "https://adoptium.net/";
 
         const dict = {
             "pt-br": {
