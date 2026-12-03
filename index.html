@@ -18,7 +18,7 @@
             --accent-dplane: #d63384;
         }
 
-        * { box-sizing: border-box; }
+        *, *::before, *::after { box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
@@ -68,7 +68,6 @@
 
         .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 0.5rem; color: #fff; }
 
-        /* Novo estilo para o aviso do Java */
         .java-req {
             text-align: center;
             color: #ffd700;
@@ -138,6 +137,75 @@
         .btn-dplane { background-color: var(--accent-dplane); }
         .btn-dplane:hover { background-color: #b8286f; }
 
+        .cite-box {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-left: 4px solid var(--btn-use);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 860px;
+            margin: 0 auto;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+        }
+        .cite-box h2 {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: 1.75rem;
+            color: #fff;
+        }
+        .cite-paper-link {
+            display: inline-block;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #63d49c;
+            text-decoration: none;
+            margin-bottom: 1rem;
+        }
+        .cite-paper-link:hover {
+            text-decoration: underline;
+        }
+        .cite-recommended {
+            background-color: var(--bg-alt);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            font-size: 0.95rem;
+            color: #d4d4d4;
+            margin-bottom: 1.25rem;
+        }
+        .bibtex-wrap {
+            position: relative;
+        }
+        .bibtex-pre {
+            background-color: #111118;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem 6.5rem 1rem 1rem;
+            margin: 0;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: #e6edf3;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.65rem;
+            right: 0.65rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background-color: var(--btn-dev);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .copy-btn:hover {
+            background-color: var(--btn-dev-hover);
+        }
+
         footer { text-align: center; padding: 3rem 1rem; background-color: #111; color: #777; font-size: 0.9rem; }
         footer a { color: var(--btn-dev); text-decoration: none; }
     </style>
@@ -164,7 +232,6 @@
 
     <section class="section">
         <h2 class="section-title" data-i18n="sec1Title">Ferramentas Essenciais (Java 21 LTS)</h2>
-        <!-- Alerta do Java adicionado e traduzível -->
         <p class="java-req" data-i18n="javaReq">⚠ Requer Java 21 ou superior instalado no seu sistema.</p>
         <div id="linux-java-cmd" style="display:none; text-align:left; font-size:0.85rem; color:var(--text-main); background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:0.75rem 1.1rem; max-width:660px; margin:-0.5rem auto 1.25rem; line-height:1.65;">
             <div style="margin-bottom:0.25rem;" data-i18n="linuxTitle">🐧 <strong>Instalar via terminal (Linux):</strong></div>
@@ -264,6 +331,32 @@
             <div class="buttons">
                 <a href="https://lars29-ufpr.github.io/dplane/" target="_blank" rel="noopener noreferrer" class="btn btn-dplane" data-i18n="btnLaunchWeb">Acessar Simulador Web</a>
                 <a href="https://github.com/lars29-ufpr/dplane" target="_blank" rel="noopener noreferrer" class="btn btn-dev" data-i18n="btnRepo">Repositório GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="cite-box">
+            <h2 data-i18n="citeTitle">Publicação e Como Citar</h2>
+            <a class="cite-paper-link" href="https://scholarship.claremont.edu/codee/vol20/iss1/6/" target="_blank" rel="noopener noreferrer">
+                dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education (CODEE Journal, Vol. 20, Iss. 1, Art. 6, 2026)
+            </a>
+            <div class="cite-recommended">
+                <strong data-i18n="citeLabel">Citação recomendada:</strong>
+                <span data-i18n="citeText">Ribeiro de Santana, Luiz Antonio (2026) "dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education," <em>CODEE Journal</em>: Vol. 20: Iss. 1, Article 6. Available at: https://scholarship.claremont.edu/codee/vol20/iss1/6</span>
+            </div>
+            <div class="bibtex-wrap">
+                <button type="button" class="copy-btn" id="copyBibBtn" onclick="copyBibtex()" data-i18n="copyBib">Copiar BibTeX</button>
+                <pre class="bibtex-pre" id="bibtexBlock">@article{santana2026dfieldx,
+  author  = {Ribeiro de Santana, Luiz Antonio},
+  title   = {{dfieldX} and {pplaneX}: Modern Open-Source {Java} Tools for Direction Fields and Phase Plane Analysis in {ODE} Education},
+  journal = {CODEE Journal},
+  volume  = {20},
+  number  = {1},
+  pages   = {Article 6},
+  year    = {2026},
+  url     = {https://scholarship.claremont.edu/codee/vol20/iss1/6}
+}</pre>
             </div>
         </div>
     </section>
@@ -374,7 +467,21 @@
             });
         }
 
+        function copyBibtex() {
+            const pre = document.getElementById("bibtexBlock");
+            const btn = document.getElementById("copyBibBtn");
+            if (!pre || !btn || !navigator.clipboard) return;
+            const lang = document.getElementById("langSelect")?.value || "pt-br";
+            const originalLabel = dict[lang]?.copyBib || btn.innerText;
+            const copiedLabel = dict[lang]?.copiedBib || "Copied!";
+            navigator.clipboard.writeText(pre.innerText).then(() => {
+                btn.innerText = copiedLabel;
+                setTimeout(() => { btn.innerText = originalLabel; }, 1800);
+            }).catch(() => {});
+        }
+
         const temurinUrl = "https://adoptium.net/";
+        const sharedCitation = `Ribeiro de Santana, Luiz Antonio (2026) "dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education," <em>CODEE Journal</em>: Vol. 20: Iss. 1, Article 6. Available at: https://scholarship.claremont.edu/codee/vol20/iss1/6`;
 
         const dict = {
             "pt-br": {
@@ -392,6 +499,7 @@
                 "f3Title": "Integração Tempo-Fase", "f3Desc": "Vá além do plano 2D. Abra painéis auxiliares para observar a evolução temporal exata das populações simultaneamente à órbita de fase.",
                 "f4Title": "Expansão Didática Global", "f4Desc": "O ecossistema é totalmente internacionalizado em 9 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Simulador web interativo para sistemas dinâmicos discretos 1D e 2D: diagramas de teia (Cobweb), cascatas de bifurcação, Expoente de Lyapunov e retratos de fase planares direto no navegador.", "btnLaunchWeb": "Acessar Simulador Web", "btnRepo": "Repositório GitHub",
+                "citeTitle": "Publicação e Como Citar", "citeLabel": "Citação recomendada:", "citeText": sharedCitation, "copyBib": "Copiar BibTeX", "copiedBib": "Copiado!",
                 "footerDev": "Desenvolvido pelo Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidade Federal do Paraná (UFPR)",
                 "footerPolking": "Baseado no trabalho original (dfield e pplane) do Prof. John C. Polking (Rice University).",
                 "footerLicense": "Projeto 100% Open Source licenciado sob a <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -411,6 +519,7 @@
                 "f3Title": "Time-Phase Integration", "f3Desc": "Go beyond the 2D plane. Open auxiliary panels to observe the exact temporal evolution of populations simultaneously with the phase orbit.",
                 "f4Title": "Global Educational Expansion", "f4Desc": "Fully internationalized across 9 languages. Includes detailed tutorial guides describing mathematical formulations.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Interactive web simulator for 1D and 2D discrete dynamical systems: cobweb plots, bifurcation diagrams, Lyapunov exponents, and planar phase portraits directly in your browser.", "btnLaunchWeb": "Launch Web Simulator", "btnRepo": "GitHub Repository",
+                "citeTitle": "Publication & How to Cite", "citeLabel": "Recommended citation:", "citeText": sharedCitation, "copyBib": "Copy BibTeX", "copiedBib": "Copied!",
                 "footerDev": "Developed by Prof. Luiz Antonio Ribeiro de Santana | DMAT - Federal University of Paraná (UFPR)",
                 "footerPolking": "Based on the original work (dfield and pplane) by Prof. John C. Polking (Rice University).",
                 "footerLicense": "100% Open Source project licensed under <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -430,6 +539,7 @@
                 "f3Title": "Integración Tiempo-Fase", "f3Desc": "Abre paneles auxiliares para observar la evolución temporal exacta de las poblaciones simultáneamente con la órbita de fase.",
                 "f4Title": "Expansión Didáctica Global", "f4Desc": "Totalmente internacionalizado en 9 idiomas. Incluye guías tutoriales detalladas que describen las formulaciones matemáticas.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Simulador web interactivo para sistemas dinámicos discretos 1D y 2D: diagramas de telaraña (Cobweb), bifurcaciones, exponente de Lyapunov y retratos de fase planos directamente en el navegador.", "btnLaunchWeb": "Abrir Simulador Web", "btnRepo": "Repositorio GitHub",
+                "citeTitle": "Publicación y Cómo Citar", "citeLabel": "Cita recomendada:", "citeText": sharedCitation, "copyBib": "Copiar BibTeX", "copiedBib": "¡Copiado!",
                 "footerDev": "Desarrollado por el Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidad Federal de Paraná (UFPR)",
                 "footerPolking": "Basado en el trabajo original (dfield y pplane) del Prof. John C. Polking (Rice University).",
                 "footerLicense": "Proyecto 100% Open Source bajo licencia <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -449,6 +559,7 @@
                 "f3Title": "Intégration Temps-Phase", "f3Desc": "Ouvrez des panneaux auxiliaires pour observer l'évolution temporelle exacte des populations simultanément à l'orbite de phase.",
                 "f4Title": "Expansion Éducative Mondiale", "f4Desc": "Entièrement internationalisé en 9 langues. Comprend des guides tutoriels détaillés décrivant les formulations mathématiques.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Simulateur web interactif pour systèmes dynamiques discrets 1D et 2D : diagrammes en toile d'araignée, bifurcations, exposant de Lyapunov et portraits de phase directement dans le navigateur.", "btnLaunchWeb": "Lancer le Simulateur Web", "btnRepo": "Dépôt GitHub",
+                "citeTitle": "Publication et Comment Citer", "citeLabel": "Citation recommandée :", "citeText": sharedCitation, "copyBib": "Copier BibTeX", "copiedBib": "Copié !",
                 "footerDev": "Développé par le Prof. Luiz Antonio Ribeiro de Santana | DMAT - Université Fédérale du Paraná (UFPR)",
                 "footerPolking": "Basé sur le travail original (dfield et pplane) du Prof. John C. Polking (Rice University).",
                 "footerLicense": "Projet 100% Open Source sous licence <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -468,6 +579,7 @@
                 "f3Title": "Integrazione Tempo-Fase", "f3Desc": "Vai oltre il piano 2D. Apri pannelli ausiliari per osservare l'esatta evoluzione temporale delle popolazioni.",
                 "f4Title": "Espansione Didattica Globale", "f4Desc": "L'ecosistema è completamente internazionalizzato in 9 lingue.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Simulatore web interattivo per sistemi dinamici discreti 1D e 2D: diagrammi a ragnatela, biforcazioni, esponente di Lyapunov e ritratti di fase planari direttamente nel browser.", "btnLaunchWeb": "Apri Simulatore Web", "btnRepo": "Repository GitHub",
+                "citeTitle": "Pubblicazione e Come Citare", "citeLabel": "Citazione consigliata:", "citeText": sharedCitation, "copyBib": "Copia BibTeX", "copiedBib": "Copiato!",
                 "footerDev": "Sviluppato dal Prof. Luiz Antonio Ribeiro de Santana | DMAT - Università Federale del Paraná (UFPR)",
                 "footerPolking": "Basato sul lavoro originale (dfield e pplane) del Prof. John C. Polking (Rice University).",
                 "footerLicense": "Progetto 100% Open Source con licenza <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -487,6 +599,7 @@
                 "f3Title": "Zeit-Phasen-Integration", "f3Desc": "Gehen Sie über die 2D-Ebene hinaus. Öffnen Sie Hilfspanels, um die genaue zeitliche Entwicklung von Populationen zu beobachten.",
                 "f4Title": "Globale didaktische Erweiterung", "f4Desc": "Das Ökosystem ist in 9 Sprachen vollständig internationalisiert.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Interaktiver Web-Simulator für diskrete dynamische 1D- und 2D-Systeme: Spinnennetzdiagramme, Bifurkationen, Lyapunov-Exponenten und planare Phasenporträts direkt im Browser.", "btnLaunchWeb": "Web-Simulator starten", "btnRepo": "GitHub-Repository",
+                "citeTitle": "Publikation & Zitierweise", "citeLabel": "Empfohlene Zitierweise:", "citeText": sharedCitation, "copyBib": "BibTeX kopieren", "copiedBib": "Kopiert!",
                 "footerDev": "Entwickelt von Prof. Luiz Antonio Ribeiro de Santana | DMAT - Bundesuniversität von Paraná (UFPR)",
                 "footerPolking": "Basierend auf der ursprünglichen Arbeit (dfield und pplane) von Prof. John C. Polking (Rice University).",
                 "footerLicense": "100% Open Source Projekt lizenziert unter <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -506,6 +619,7 @@
                 "f3Title": "Интеграция Время-Фаза", "f3Desc": "Откройте вспомогательные панели, чтобы наблюдать точную временную эволюцию популяций одновременно с фазовой орбитой.",
                 "f4Title": "Глобальное Дидактическое Расширение", "f4Desc": "Экосистема полностью интернационализирована на 9 языков.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Интерактивный веб-симулятор дискретных динамических 1D- и 2D-систем: диаграммы Ламерея, бифуркации, показатель Ляпунова и фазовые портреты прямо в браузере.", "btnLaunchWeb": "Открыть веб-симулятор", "btnRepo": "Репозиторий GitHub",
+                "citeTitle": "Публикация и Цитирование", "citeLabel": "Рекомендуемое цитирование:", "citeText": sharedCitation, "copyBib": "Копировать BibTeX", "copiedBib": "Скопировано!",
                 "footerDev": "Разработано проф. Луисом Антонио Рибейро де Сантана | DMAT - Федеральный университет Параны (UFPR)",
                 "footerPolking": "Основано на оригинальной работе (dfield и pplane) проф. Джона Ч. Полкинга (Rice University).",
                 "footerLicense": "100% Open Source проект под лицензией <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -525,6 +639,7 @@
                 "f3Title": "Интеграция Време-Фаза", "f3Desc": "Отворете допълнителни панели, за да наблюдавате точната времева еволюция на популациите.",
                 "f4Title": "Глобално Дидактично Разширение", "f4Desc": "Екосистемата е напълно интернационализирана на 9 езика.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Интерактивен уеб симулатор за дискретни динамични 1D и 2D системи: диаграми на паяжина, бифуркации, експонент на Ляпунов и фазови портрети директно в браузъра.", "btnLaunchWeb": "Отвори уеб симулатора", "btnRepo": "GitHub хранилище",
+                "citeTitle": "Публикация и Цитиране", "citeLabel": "Препоръчително цитиране:", "citeText": sharedCitation, "copyBib": "Копирай BibTeX", "copiedBib": "Копирано!",
                 "footerDev": "Разработено от проф. Луис Антонио Рибейро де Сантана | DMAT - Федерален университет на Парана (UFPR)",
                 "footerPolking": "Основано на оригиналната работа (dfield и pplane) на проф. Джон Ч. Полкинг (Rice University).",
                 "footerLicense": "100% Open Source проект, лицензиран под <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
@@ -542,8 +657,9 @@
                 "f1Title": "Рушій \"My Models\"", "f1Desc": "Наш <em>Custom ODE Engine</em> дозволяє вводити довільні нелінійні системи.",
                 "f2Title": "Контурування Marching Squares", "f2Desc": "Метод ізоклін реалізовано за допомогою передових алгоритмів векторного контурування.",
                 "f3Title": "Інтеграція Час-Фаза", "f3Desc": "Відкрийте допоміжні панелі, щоб спостерігати точну часову еволюцію популяцій.",
-                "f4Title": "Глобальне Дидактичне Розширение", "f4Desc": "Екосистема повністю інтернаціоналізована на 9 мов.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Інтерактивний веб-симулятор дискретних динамічних 1D- та 2D-систем: діаграми Ламерея, біфуркації, показник Ляпунова та фазові портрети безпосередньо у браузері.", "btnLaunchWeb": "Відкрити веб-симулятор", "btnRepo": "Репозиторій GitHub",
+                "f4Title": "Глобальне Дидактичне Розширення", "f4Desc": "Екосистема повністю інтернаціоналізована на 9 мов.",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v1.0 • Web)</span>", "teaserDesc": "Інтерактивний веб-симулятор дискретних динамічних 1D- та 2D-систем: діаграми Ламерея, біфуркації, показник Ляпунова та фазові портрети безпосередньо у браузері.", "btnLaunchWeb": "Відкрити веб-симулятор", "btnRepo": "Репозиторий GitHub",
+                "citeTitle": "Публікація та Цитування", "citeLabel": "Рекомендоване цитування:", "citeText": sharedCitation, "copyBib": "Копіювати BibTeX", "copiedBib": "Скопійовано!",
                 "footerDev": "Розроблено проф. Луїсом Антоніо Рібейро де Сантана | DMAT - Федеральний університет Парани (UFPR)",
                 "footerPolking": "Засновано на оригінальній роботі (dfield та pplane) проф. Джона Ч. Полкінга (Rice University).",
                 "footerLicense": "100% Open Source проект за ліцензією <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>."
