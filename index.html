@@ -223,6 +223,8 @@
             <option value="ru">🇷🇺 RU</option>
             <option value="bg">🇧🇬 BG</option>
             <option value="uk">🇺🇦 UK</option>
+            <option value="ja">🇯🇵 JA</option>
+            <option value="zh">🇨🇳 ZH</option>
         </select>
 
         <h1 data-i18n="h1">Suíte de Análise de EDOs</h1>
@@ -258,8 +260,8 @@
                     <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
                     <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
                     <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-win.jar" style="color:var(--text-muted);">Windows</a> ·
-                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-aarch64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
-                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac.jar" style="color:var(--text-muted);">macOS (Intel)</a>
+                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-arm64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
+                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-intel.jar" style="color:var(--text-muted);">macOS (Intel)</a>
                 </div>
             </div>
 
@@ -278,8 +280,8 @@
                     <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
                     <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
                     <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-win.jar" style="color:var(--text-muted);">Windows</a> ·
-                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-aarch64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
-                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac.jar" style="color:var(--text-muted);">macOS (Intel)</a>
+                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-arm64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
+                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-intel.jar" style="color:var(--text-muted);">macOS (Intel)</a>
                 </div>
             </div>
         </div>
@@ -317,7 +319,7 @@
                 <div class="feature-img" style="border:none; box-shadow:none;"><img src="intl-banner.jpg" alt="9 Idiomas" style="border:none;"></div>
                 <div class="feature-text">
                     <h3 data-i18n="f4Title">Expansão Didática Global</h3>
-                    <p data-i18n="f4Desc">O ecossistema é totalmente internacionalizado em 9 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.</p>
+                    <p data-i18n="f4Desc">O ecossistema é totalmente internacionalizado em 11 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.</p>
                 </div>
             </div>
         </section>
@@ -398,8 +400,8 @@
                     } catch (e) {}
                 }
                 return isArm
-                    ? { os: "macOS (Apple Silicon)", suffix: "mac-aarch64", temurinOs: "mac", temurinArch: "aarch64" }
-                    : { os: "macOS (Intel)", suffix: "mac", temurinOs: "mac", temurinArch: "x64" };
+                    ? { os: "macOS (Apple Silicon)", suffix: "mac-arm64", temurinOs: "mac", temurinArch: "aarch64" }
+                    : { os: "macOS (Intel)", suffix: "mac-intel", temurinOs: "mac", temurinArch: "x64" };
             }
             const isLinuxArm = /aarch64|arm64/i.test(ua + " " + platform);
             return {
@@ -417,7 +419,7 @@
                 const flagsToGlobe = {
                     "🇧🇷": "🌐", "🇺🇸": "🌐", "🇪🇸": "🌐",
                     "🇫🇷": "🌐", "🇮🇹": "🌐", "🇩🇪": "🌐",
-                    "🇷🇺": "🌐", "🇧🇬": "🌐", "🇺🇦": "🌐"
+                    "🇷🇺": "🌐", "🇧🇬": "🌐", "🇺🇦": "🌐", "🇯🇵": "🌐", "🇨🇳": "🌐"
                 };
                 document.querySelectorAll("#langSelect option").forEach(opt => {
                     for (const flag in flagsToGlobe) {
@@ -497,7 +499,7 @@
                 "f1Title": "Motor Numérico \"My Models\"", "f1Desc": "Não se limite a modelos engessados. Nossa <em>Custom ODE Engine</em> permite inserir sistemas arbitrários não lineares. O algoritmo identifica automaticamente equilíbrios complexos e repulsores.",
                 "f2Title": "Contorno por Marching Squares", "f2Desc": "O método das Isóclinas foi implementado utilizando algoritmos avançados de contorno vetorial. Mapeie a topologia analítica da EDO de forma interativa.",
                 "f3Title": "Integração Tempo-Fase", "f3Desc": "Vá além do plano 2D. Abra painéis auxiliares para observar a evolução temporal exata das populações simultaneamente à órbita de fase.",
-                "f4Title": "Expansão Didática Global", "f4Desc": "O ecossistema é totalmente internacionalizado em 9 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.",
+                "f4Title": "Expansão Didática Global", "f4Desc": "O ecossistema é totalmente internacionalizado em 11 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Laboratório web interativo para sistemas dinâmicos discretos 1D e 2D (incluindo equações personalizadas): diagramas de teia (Cobweb), bifurcações com zoom local, espectro de Lyapunov 2D, pontos fixos via Jacobiana, modo multi-órbita e exportação SVG/PNG.", "btnLaunchWeb": "Acessar Simulador Web", "btnRepo": "Repositório GitHub",
                 "citeTitle": "Publicação e Como Citar", "citeLabel": "Citação recomendada:", "citeText": sharedCitation, "copyBib": "Copiar BibTeX", "copiedBib": "Copiado!",
                 "footerDev": "Desenvolvido pelo Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidade Federal do Paraná (UFPR)",
@@ -517,7 +519,7 @@
                 "f1Title": "\"My Models\" Engine", "f1Desc": "Go beyond rigid templates. Our <em>Custom ODE Engine</em> allows inputting arbitrary nonlinear systems. The algorithm automatically identifies complex equilibria.",
                 "f2Title": "Marching Squares Contouring", "f2Desc": "The Isoclines method is implemented using advanced vector contouring algorithms. Interactively map the ODE's analytical topology.",
                 "f3Title": "Time-Phase Integration", "f3Desc": "Go beyond the 2D plane. Open auxiliary panels to observe the exact temporal evolution of populations simultaneously with the phase orbit.",
-                "f4Title": "Global Educational Expansion", "f4Desc": "Fully internationalized across 9 languages. Includes detailed tutorial guides describing mathematical formulations.",
+                "f4Title": "Global Educational Expansion", "f4Desc": "Fully internationalized across 11 languages. Includes detailed tutorial guides describing mathematical formulations.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Interactive web laboratory for 1D and 2D discrete dynamical systems (including custom equations): cobweb plots, box-zoom bifurcation diagrams, 2D Lyapunov spectrum, Jacobian fixed-point analysis, multi-orbit mode, and SVG/PNG export.", "btnLaunchWeb": "Launch Web Simulator", "btnRepo": "GitHub Repository",
                 "citeTitle": "Publication & How to Cite", "citeLabel": "Recommended citation:", "citeText": sharedCitation, "copyBib": "Copy BibTeX", "copiedBib": "Copied!",
                 "footerDev": "Developed by Prof. Luiz Antonio Ribeiro de Santana | DMAT - Federal University of Paraná (UFPR)",
@@ -537,7 +539,7 @@
                 "f1Title": "Motor Numérico \"My Models\"", "f1Desc": "Nuestra <em>Custom ODE Engine</em> permite ingresar sistemas no lineales arbitrarios. El algoritmo identifica automáticamente equilibrios complejos.",
                 "f2Title": "Contorno por Marching Squares", "f2Desc": "El método de Isoclinas se implementa mediante algoritmos avanzados de contorno vectorial. Mapea la topología analítica de forma interactiva.",
                 "f3Title": "Integración Tiempo-Fase", "f3Desc": "Abre paneles auxiliares para observar la evolución temporal exacta de las poblaciones simultáneamente con la órbita de fase.",
-                "f4Title": "Expansión Didáctica Global", "f4Desc": "Totalmente internacionalizado en 9 idiomas. Incluye guías tutoriales detalladas que describen las formulaciones matemáticas.",
+                "f4Title": "Expansión Didáctica Global", "f4Desc": "Totalmente internacionalizado en 11 idiomas. Incluye guías tutoriales detalladas que describen las formulaciones matemáticas.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Laboratorio web interactivo para sistemas dinámicos discretos 1D y 2D (incluyendo ecuaciones personalizadas): diagramas de telaraña (Cobweb), bifurcaciones con zoom local, espectro de Lyapunov 2D, puntos fijos por Jacobiana, multi-órbita y exportación SVG/PNG.", "btnLaunchWeb": "Abrir Simulador Web", "btnRepo": "Repositorio GitHub",
                 "citeTitle": "Publicación y Cómo Citar", "citeLabel": "Cita recomendada:", "citeText": sharedCitation, "copyBib": "Copiar BibTeX", "copiedBib": "¡Copiado!",
                 "footerDev": "Desarrollado por el Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidad Federal de Paraná (UFPR)",
@@ -557,7 +559,7 @@
                 "f1Title": "Moteur Numérique \"My Models\"", "f1Desc": "Notre <em>Custom ODE Engine</em> permet de saisir des systèmes non linéaires arbitraires. L'algorithme identifie automatiquement les équilibres complexes.",
                 "f2Title": "Contour par Marching Squares", "f2Desc": "La méthode des Isoclines est implémentée à l'aide d'algorithmes de contour vectoriel avancés. Cartographiez la topologie analytique de manière interactive.",
                 "f3Title": "Intégration Temps-Phase", "f3Desc": "Ouvrez des panneaux auxiliaires pour observer l'évolution temporelle exacte des populations simultanément à l'orbite de phase.",
-                "f4Title": "Expansion Éducative Mondiale", "f4Desc": "Entièrement internationalisé en 9 langues. Comprend des guides tutoriels détaillés décrivant les formulations mathématiques.",
+                "f4Title": "Expansion Éducative Mondiale", "f4Desc": "Entièrement internationalisé en 11 langues. Comprend des guides tutoriels détaillés décrivant les formulations mathématiques.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Laboratoire web interactif pour systèmes dynamiques discrets 1D et 2D (équations personnalisées incluses) : diagrammes en toile d'araignée, bifurcations avec zoom local, spectre de Lyapunov 2D, points fixes par Jacobienne, mode multi-orbite et exportation SVG/PNG.", "btnLaunchWeb": "Lancer le Simulateur Web", "btnRepo": "Dépôt GitHub",
                 "citeTitle": "Publication et Comment Citer", "citeLabel": "Citation recommandée :", "citeText": sharedCitation, "copyBib": "Copier BibTeX", "copiedBib": "Copié !",
                 "footerDev": "Développé par le Prof. Luiz Antonio Ribeiro de Santana | DMAT - Université Fédérale du Paraná (UFPR)",
@@ -577,7 +579,7 @@
                 "f1Title": "Motore Numerico \"My Models\"", "f1Desc": "Non limitarti a modelli rigidi. La nostra <em>Custom ODE Engine</em> permette di inserire sistemi non lineari arbitrari.",
                 "f2Title": "Contorno tramite Marching Squares", "f2Desc": "Il metodo delle Isocline è implementato utilizzando algoritmi avanzati di contorno vettoriale.",
                 "f3Title": "Integrazione Tempo-Fase", "f3Desc": "Vai oltre il piano 2D. Apri pannelli ausiliari per osservare l'esatta evoluzione temporale delle popolazioni.",
-                "f4Title": "Espansione Didattica Globale", "f4Desc": "L'ecosistema è completamente internazionalizzato in 9 lingue.",
+                "f4Title": "Espansione Didattica Globale", "f4Desc": "L'ecosistema è completamente internazionalizzato in 11 lingue.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Laboratorio web interattivo per sistemi dinamici discreti 1D e 2D (incluse equazioni personalizzate): diagrammi a ragnatela, biforcazioni con zoom locale, spettro di Lyapunov 2D, punti fissi tramite Jacobiana, modalità multi-orbita ed esportazione SVG/PNG.", "btnLaunchWeb": "Apri Simulatore Web", "btnRepo": "Repository GitHub",
                 "citeTitle": "Pubblicazione e Come Citare", "citeLabel": "Citazione consigliata:", "citeText": sharedCitation, "copyBib": "Copia BibTeX", "copiedBib": "Copiato!",
                 "footerDev": "Sviluppato dal Prof. Luiz Antonio Ribeiro de Santana | DMAT - Università Federale del Paraná (UFPR)",
@@ -597,7 +599,7 @@
                 "f1Title": "\"My Models\" Engine", "f1Desc": "Gehen Sie über starre Vorlagen hinaus. Unsere <em>Custom ODE Engine</em> ermöglicht die Eingabe beliebiger nichtlinearer Systeme.",
                 "f2Title": "Marching Squares Konturierung", "f2Desc": "Die Isoklinen-Methode wird mit fortschrittlichen Vektorkontur-Algorithmen implementiert.",
                 "f3Title": "Zeit-Phasen-Integration", "f3Desc": "Gehen Sie über die 2D-Ebene hinaus. Öffnen Sie Hilfspanels, um die genaue zeitliche Entwicklung von Populationen zu beobachten.",
-                "f4Title": "Globale didaktische Erweiterung", "f4Desc": "Das Ökosystem ist in 9 Sprachen vollständig internationalisiert.",
+                "f4Title": "Globale didaktische Erweiterung", "f4Desc": "Das Ökosystem ist in 11 Sprachen vollständig internationalisiert.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Interaktives Web-Labor für diskrete dynamische 1D- und 2D-Systeme (inkl. benutzerdefinierter Gleichungen): Spinnennetzdiagramme, Bifurkationen mit lokalem Zoom, 2D-Ljapunow-Spektrum, Fixpunktanalyse per Jacobi-Matrix, Multi-Orbit-Modus und SVG/PNG-Export.", "btnLaunchWeb": "Web-Simulator starten", "btnRepo": "GitHub-Repository",
                 "citeTitle": "Publikation & Zitierweise", "citeLabel": "Empfohlene Zitierweise:", "citeText": sharedCitation, "copyBib": "BibTeX kopieren", "copiedBib": "Kopiert!",
                 "footerDev": "Entwickelt von Prof. Luiz Antonio Ribeiro de Santana | DMAT - Bundesuniversität von Paraná (UFPR)",
@@ -617,7 +619,7 @@
                 "f1Title": "Движок \"My Models\"", "f1Desc": "Выйдите за рамки жестких шаблонов. Наш <em>Custom ODE Engine</em> позволяет вводить произвольные нелинейные системы.",
                 "f2Title": "Контурирование Marching Squares", "f2Desc": "Метод изоклин реализован с использованием передовых алгоритмов векторного контурирования.",
                 "f3Title": "Интеграция Время-Фаза", "f3Desc": "Откройте вспомогательные панели, чтобы наблюдать точную временную эволюцию популяций одновременно с фазовой орбитой.",
-                "f4Title": "Глобальное Дидактическое Расширение", "f4Desc": "Экосистема полностью интернационализирована на 9 языков.",
+                "f4Title": "Глобальное Дидактическое Расширение", "f4Desc": "Экосистема полностью интернационализирована на 11 языков.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Интерактивная веб-лаборатория дискретных динамических 1D- и 2D-систем (включая пользовательские уравнения): диаграммы Ламерея, бифуркации с локальным масштабированием, 2D-спектр Ляпунова, поиск неподвижных точек по матрице Якоби, мульти-орбиты и экспорт SVG/PNG.", "btnLaunchWeb": "Открыть веб-симулятор", "btnRepo": "Репозиторий GitHub",
                 "citeTitle": "Публикация и Цитирование", "citeLabel": "Рекомендуемое цитирование:", "citeText": sharedCitation, "copyBib": "Копировать BibTeX", "copiedBib": "Скопировано!",
                 "footerDev": "Разработано проф. Луисом Антонио Рибейро де Сантана | DMAT - Федеральный университет Параны (UFPR)",
@@ -637,7 +639,7 @@
                 "f1Title": "Двигател \"My Models\"", "f1Desc": "Нашият <em>Custom ODE Engine</em> позволява въвеждане на произволни нелинейни системи.",
                 "f2Title": "Контуриране чрез Marching Squares", "f2Desc": "Методът на изоклините е внедрен с помощта на усъвършенствани алгоритми за векторно контуриране.",
                 "f3Title": "Интеграция Време-Фаза", "f3Desc": "Отворете допълнителни панели, за да наблюдавате точната времева еволюция на популациите.",
-                "f4Title": "Глобално Дидактично Разширение", "f4Desc": "Екосистемата е напълно интернационализирана на 9 езика.",
+                "f4Title": "Глобално Дидактично Разширение", "f4Desc": "Екосистемата е напълно интернационализирана на 11 езика.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Интерактивна уеб лаборатория за дискретни динамични 1D и 2D системи (включително потребителски уравнения): диаграми на паяжина, бифуркации с локално мащабиране, 2D спектър на Ляпунов, неподвижни точки чрез Якобиан, мулти-орбита и експорт в SVG/PNG.", "btnLaunchWeb": "Отвори уеб симулатора", "btnRepo": "GitHub хранилище",
                 "citeTitle": "Публикация и Цитиране", "citeLabel": "Препоръчително цитиране:", "citeText": sharedCitation, "copyBib": "Копирай BibTeX", "copiedBib": "Копирано!",
                 "footerDev": "Разработено от проф. Луис Антонио Рибейро де Сантана | DMAT - Федерален университет на Парана (UFPR)",
@@ -657,7 +659,7 @@
                 "f1Title": "Рушій \"My Models\"", "f1Desc": "Наш <em>Custom ODE Engine</em> дозволяє вводити довільні нелінійні системи.",
                 "f2Title": "Контурування Marching Squares", "f2Desc": "Метод ізоклін реалізовано за допомогою передових алгоритмів векторного контурування.",
                 "f3Title": "Інтеграція Час-Фаза", "f3Desc": "Відкрийте допоміжні панелі, щоб спостерігати точну часову еволюцію популяцій.",
-                "f4Title": "Глобальне Дидактичне Розширення", "f4Desc": "Екосистема повністю інтернаціоналізована на 9 мов.",
+                "f4Title": "Глобальне Дидактичне Розширення", "f4Desc": "Екосистема повністю інтернаціоналізована на 11 мов.",
                 "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Інтерактивна веб-лабораторія дискретних динамічних 1D- та 2D-систем (включно з власними рівняннями): діаграми Ламерея, біфуркації з локальним масштабуванням, 2D-спектр Ляпунова, пошук нерухомих точок за матрицею Якобі, мульти-орбіти та експорт у SVG/PNG.", "btnLaunchWeb": "Відкрити веб-симулятор", "btnRepo": "Репозиторий GitHub",
                 "citeTitle": "Публікація та Цитування", "citeLabel": "Рекомендоване цитування:", "citeText": sharedCitation, "copyBib": "Копіювати BibTeX", "copiedBib": "Скопійовано!",
                 "footerDev": "Розроблено проф. Луїсом Антоніо Рібейро де Сантана | DMAT - Федеральний університет Парани (UFPR)",
