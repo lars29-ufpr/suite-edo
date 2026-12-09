@@ -144,8 +144,12 @@
             border-radius: 12px;
             padding: 2rem;
             max-width: 860px;
+            width: 100%;
+            box-sizing: border-box;
             margin: 0 auto;
             box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
         .cite-box h2 {
             margin-top: 0;
@@ -155,11 +159,14 @@
         }
         .cite-paper-link {
             display: inline-block;
+            max-width: 100%;
             font-size: 1.15rem;
             font-weight: 600;
             color: #63d49c;
             text-decoration: none;
             margin-bottom: 1rem;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
         .cite-paper-link:hover {
             text-decoration: underline;
@@ -170,8 +177,20 @@
             border-radius: 8px;
             padding: 0.9rem 1rem;
             font-size: 0.95rem;
+            line-height: 1.55;
             color: #d4d4d4;
             margin-bottom: 1.25rem;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        @media (max-width: 640px) {
+            .cite-box { padding: 1.2rem; }
+            .cite-box h2 { font-size: 1.35rem; }
+            .cite-paper-link { font-size: 1rem; }
+            .cite-recommended { font-size: 0.88rem; padding: 0.75rem 0.85rem; }
+            .bibtex-pre { padding: 2.6rem 0.85rem 0.85rem 0.85rem; font-size: 0.78rem; }
         }
         .bibtex-wrap {
             position: relative;
@@ -328,8 +347,8 @@
     <section class="section">
         <div class="teaser">
             <img src="dplane-icon.jpg" alt="dplane icon">
-            <h2 data-i18n="teaserTitle">dplane <span style="color:var(--accent-dplane); font-size:1.1rem; vertical-align:middle;">(v2.0 • Web)</span></h2>
-            <p data-i18n="teaserDesc">Simulador web interativo para sistemas dinâmicos discretos 1D e 2D: diagramas de teia (Cobweb), cascatas de bifurcação, Expoente de Lyapunov e retratos de fase planares direto no navegador.</p>
+            <h2 data-i18n="teaserTitle">dplane <span style="color:var(--accent-dplane); font-size:1.1rem; vertical-align:middle;">(v2.2 • Web)</span></h2>
+            <p data-i18n="teaserDesc">Simulador web interativo para sistemas dinâmicos discretos 1D, 2D e no plano complexo: diagramas de teia (Cobweb), cascatas de bifurcação, retratos de fase e Fractais & Bacias de Atração (Newton, Halley, Mandelbrot e Julia) em 11 idiomas.</p>
             <div class="buttons">
                 <a href="https://lars29-ufpr.github.io/dplane/" target="_blank" rel="noopener noreferrer" class="btn btn-dplane" data-i18n="btnLaunchWeb">Acessar Simulador Web</a>
                 <a href="https://github.com/lars29-ufpr/dplane" target="_blank" rel="noopener noreferrer" class="btn btn-dev" data-i18n="btnRepo">Repositório GitHub</a>
@@ -501,7 +520,7 @@
                 "f2Title": "Contorno por Marching Squares", "f2Desc": "O método das Isóclinas foi implementado utilizando algoritmos avançados de contorno vetorial. Mapeie a topologia analítica da EDO de forma interativa.",
                 "f3Title": "Integração Tempo-Fase", "f3Desc": "Vá além do plano 2D. Abra painéis auxiliares para observar a evolução temporal exata das populações simultaneamente à órbita de fase.",
                 "f4Title": "Expansão Didática Global", "f4Desc": "O ecossistema é totalmente internacionalizado em 11 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Laboratório web interativo para sistemas dinâmicos discretos 1D e 2D (incluindo equações personalizadas): diagramas de teia (Cobweb), bifurcações com zoom local, espectro de Lyapunov 2D, pontos fixos via Jacobiana, modo multi-órbita e exportação SVG/PNG.", "btnLaunchWeb": "Acessar Simulador Web", "btnRepo": "Repositório GitHub",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "Laboratório web interativo para sistemas dinâmicos discretos 1D e 2D (incluindo equações personalizadas): diagramas de teia (Cobweb), bifurcações com zoom local, espectro de Lyapunov 2D, pontos fixos via Jacobiana, modo multi-órbita e exportação SVG/PNG.", "btnLaunchWeb": "Acessar Simulador Web", "btnRepo": "Repositório GitHub",
                 "citeTitle": "Publicação e Como Citar", "citeLabel": "Citação recomendada:", "citeText": sharedCitation, "copyBib": "Copiar BibTeX", "copiedBib": "Copiado!",
                 "footerDev": "Desenvolvido pelo Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidade Federal do Paraná (UFPR)",
                 "footerPolking": "Baseado no trabalho original (dfield e pplane) do Prof. John C. Polking (Rice University).",
@@ -522,7 +541,7 @@
                 "f2Title": "Marching Squares Contouring", "f2Desc": "The Isoclines method is implemented using advanced vector contouring algorithms. Interactively map the ODE's analytical topology.",
                 "f3Title": "Time-Phase Integration", "f3Desc": "Go beyond the 2D plane. Open auxiliary panels to observe the exact temporal evolution of populations simultaneously with the phase orbit.",
                 "f4Title": "Global Educational Expansion", "f4Desc": "Fully internationalized across 11 languages. Includes detailed tutorial guides describing mathematical formulations.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Interactive web laboratory for 1D and 2D discrete dynamical systems (including custom equations): cobweb plots, box-zoom bifurcation diagrams, 2D Lyapunov spectrum, Jacobian fixed-point analysis, multi-orbit mode, and SVG/PNG export.", "btnLaunchWeb": "Launch Web Simulator", "btnRepo": "GitHub Repository",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "Interactive web laboratory for 1D and 2D discrete dynamical systems (including custom equations): cobweb plots, box-zoom bifurcation diagrams, 2D Lyapunov spectrum, Jacobian fixed-point analysis, multi-orbit mode, and SVG/PNG export.", "btnLaunchWeb": "Launch Web Simulator", "btnRepo": "GitHub Repository",
                 "citeTitle": "Publication & How to Cite", "citeLabel": "Recommended citation:", "citeText": sharedCitation, "copyBib": "Copy BibTeX", "copiedBib": "Copied!",
                 "footerDev": "Developed by Prof. Luiz Antonio Ribeiro de Santana | DMAT - Federal University of Paraná (UFPR)",
                 "footerPolking": "Based on the original work (dfield and pplane) by Prof. John C. Polking (Rice University).",
@@ -543,7 +562,7 @@
                 "f2Title": "Contorno por Marching Squares", "f2Desc": "El método de Isoclinas se implementa mediante algoritmos avanzados de contorno vectorial. Mapea la topología analítica de forma interactiva.",
                 "f3Title": "Integración Tiempo-Fase", "f3Desc": "Abre paneles auxiliares para observar la evolución temporal exacta de las poblaciones simultáneamente con la órbita de fase.",
                 "f4Title": "Expansión Didáctica Global", "f4Desc": "Totalmente internacionalizado en 11 idiomas. Incluye guías tutoriales detalladas que describen las formulaciones matemáticas.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Laboratorio web interactivo para sistemas dinámicos discretos 1D y 2D (incluyendo ecuaciones personalizadas): diagramas de telaraña (Cobweb), bifurcaciones con zoom local, espectro de Lyapunov 2D, puntos fijos por Jacobiana, multi-órbita y exportación SVG/PNG.", "btnLaunchWeb": "Abrir Simulador Web", "btnRepo": "Repositorio GitHub",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "Laboratorio web interactivo para sistemas dinámicos discretos 1D y 2D (incluyendo ecuaciones personalizadas): diagramas de telaraña (Cobweb), bifurcaciones con zoom local, espectro de Lyapunov 2D, puntos fijos por Jacobiana, multi-órbita y exportación SVG/PNG.", "btnLaunchWeb": "Abrir Simulador Web", "btnRepo": "Repositorio GitHub",
                 "citeTitle": "Publicación y Cómo Citar", "citeLabel": "Cita recomendada:", "citeText": sharedCitation, "copyBib": "Copiar BibTeX", "copiedBib": "¡Copiado!",
                 "footerDev": "Desarrollado por el Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidad Federal de Paraná (UFPR)",
                 "footerPolking": "Basado en el trabajo original (dfield y pplane) del Prof. John C. Polking (Rice University).",
@@ -564,7 +583,7 @@
                 "f2Title": "Contour par Marching Squares", "f2Desc": "La méthode des Isoclines est implémentée à l'aide d'algorithmes de contour vectoriel avancés. Cartographiez la topologie analytique de manière interactive.",
                 "f3Title": "Intégration Temps-Phase", "f3Desc": "Ouvrez des panneaux auxiliaires pour observer l'évolution temporelle exacte des populations simultanément à l'orbite de phase.",
                 "f4Title": "Expansion Éducative Mondiale", "f4Desc": "Entièrement internationalisé en 11 langues. Comprend des guides tutoriels détaillés décrivant les formulations mathématiques.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Laboratoire web interactif pour systèmes dynamiques discrets 1D et 2D (équations personnalisées incluses) : diagrammes en toile d'araignée, bifurcations avec zoom local, spectre de Lyapunov 2D, points fixes par Jacobienne, mode multi-orbite et exportation SVG/PNG.", "btnLaunchWeb": "Lancer le Simulateur Web", "btnRepo": "Dépôt GitHub",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "Laboratoire web interactif pour systèmes dynamiques discrets 1D et 2D (équations personnalisées incluses) : diagrammes en toile d'araignée, bifurcations avec zoom local, spectre de Lyapunov 2D, points fixes par Jacobienne, mode multi-orbite et exportation SVG/PNG.", "btnLaunchWeb": "Lancer le Simulateur Web", "btnRepo": "Dépôt GitHub",
                 "citeTitle": "Publication et Comment Citer", "citeLabel": "Citation recommandée :", "citeText": sharedCitation, "copyBib": "Copier BibTeX", "copiedBib": "Copié !",
                 "footerDev": "Développé par le Prof. Luiz Antonio Ribeiro de Santana | DMAT - Université Fédérale du Paraná (UFPR)",
                 "footerPolking": "Basé sur le travail original (dfield et pplane) du Prof. John C. Polking (Rice University).",
@@ -585,7 +604,7 @@
                 "f2Title": "Contorno tramite Marching Squares", "f2Desc": "Il metodo delle Isocline è implementato utilizzando algoritmi avanzati di contorno vettoriale.",
                 "f3Title": "Integrazione Tempo-Fase", "f3Desc": "Vai oltre il piano 2D. Apri pannelli ausiliari per osservare l'esatta evoluzione temporale delle popolazioni.",
                 "f4Title": "Espansione Didattica Globale", "f4Desc": "L'ecosistema è completamente internazionalizzato in 11 lingue.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Laboratorio web interattivo per sistemi dinamici discreti 1D e 2D (incluse equazioni personalizzate): diagrammi a ragnatela, biforcazioni con zoom locale, spettro di Lyapunov 2D, punti fissi tramite Jacobiana, modalità multi-orbita ed esportazione SVG/PNG.", "btnLaunchWeb": "Apri Simulatore Web", "btnRepo": "Repository GitHub",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "Laboratorio web interattivo per sistemi dinamici discreti 1D e 2D (incluse equazioni personalizzate): diagrammi a ragnatela, biforcazioni con zoom locale, spettro di Lyapunov 2D, punti fissi tramite Jacobiana, modalità multi-orbita ed esportazione SVG/PNG.", "btnLaunchWeb": "Apri Simulatore Web", "btnRepo": "Repository GitHub",
                 "citeTitle": "Pubblicazione e Come Citare", "citeLabel": "Citazione consigliata:", "citeText": sharedCitation, "copyBib": "Copia BibTeX", "copiedBib": "Copiato!",
                 "footerDev": "Sviluppato dal Prof. Luiz Antonio Ribeiro de Santana | DMAT - Università Federale del Paraná (UFPR)",
                 "footerPolking": "Basato sul lavoro originale (dfield e pplane) del Prof. John C. Polking (Rice University).",
@@ -606,7 +625,7 @@
                 "f2Title": "Marching Squares Konturierung", "f2Desc": "Die Isoklinen-Methode wird mit fortschrittlichen Vektorkontur-Algorithmen implementiert.",
                 "f3Title": "Zeit-Phasen-Integration", "f3Desc": "Gehen Sie über die 2D-Ebene hinaus. Öffnen Sie Hilfspanels, um die genaue zeitliche Entwicklung von Populationen zu beobachten.",
                 "f4Title": "Globale didaktische Erweiterung", "f4Desc": "Das Ökosystem ist in 11 Sprachen vollständig internationalisiert.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Interaktives Web-Labor für diskrete dynamische 1D- und 2D-Systeme (inkl. benutzerdefinierter Gleichungen): Spinnennetzdiagramme, Bifurkationen mit lokalem Zoom, 2D-Ljapunow-Spektrum, Fixpunktanalyse per Jacobi-Matrix, Multi-Orbit-Modus und SVG/PNG-Export.", "btnLaunchWeb": "Web-Simulator starten", "btnRepo": "GitHub-Repository",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "Interaktives Web-Labor für diskrete dynamische 1D- und 2D-Systeme (inkl. benutzerdefinierter Gleichungen): Spinnennetzdiagramme, Bifurkationen mit lokalem Zoom, 2D-Ljapunow-Spektrum, Fixpunktanalyse per Jacobi-Matrix, Multi-Orbit-Modus und SVG/PNG-Export.", "btnLaunchWeb": "Web-Simulator starten", "btnRepo": "GitHub-Repository",
                 "citeTitle": "Publikation & Zitierweise", "citeLabel": "Empfohlene Zitierweise:", "citeText": sharedCitation, "copyBib": "BibTeX kopieren", "copiedBib": "Kopiert!",
                 "footerDev": "Entwickelt von Prof. Luiz Antonio Ribeiro de Santana | DMAT - Bundesuniversität von Paraná (UFPR)",
                 "footerPolking": "Basierend auf der ursprünglichen Arbeit (dfield und pplane) von Prof. John C. Polking (Rice University).",
@@ -627,7 +646,7 @@
                 "f2Title": "Контурирование Marching Squares", "f2Desc": "Метод изоклин реализован с использованием передовых алгоритмов векторного контурирования.",
                 "f3Title": "Интеграция Время-Фаза", "f3Desc": "Откройте вспомогательные панели, чтобы наблюдать точную временную эволюцию популяций одновременно с фазовой орбитой.",
                 "f4Title": "Глобальное Дидактическое Расширение", "f4Desc": "Экосистема полностью интернационализирована на 11 языков.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Интерактивная веб-лаборатория дискретных динамических 1D- и 2D-систем (включая пользовательские уравнения): диаграммы Ламерея, бифуркации с локальным масштабированием, 2D-спектр Ляпунова, поиск неподвижных точек по матрице Якоби, мульти-орбиты и экспорт SVG/PNG.", "btnLaunchWeb": "Открыть веб-симулятор", "btnRepo": "Репозиторий GitHub",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "Интерактивная веб-лаборатория дискретных динамических 1D- и 2D-систем (включая пользовательские уравнения): диаграммы Ламерея, бифуркации с локальным масштабированием, 2D-спектр Ляпунова, поиск неподвижных точек по матрице Якоби, мульти-орбиты и экспорт SVG/PNG.", "btnLaunchWeb": "Открыть веб-симулятор", "btnRepo": "Репозиторий GitHub",
                 "citeTitle": "Публикация и Цитирование", "citeLabel": "Рекомендуемое цитирование:", "citeText": sharedCitation, "copyBib": "Копировать BibTeX", "copiedBib": "Скопировано!",
                 "footerDev": "Разработано проф. Луисом Антонио Рибейро де Сантана | DMAT - Федеральный университет Параны (UFPR)",
                 "footerPolking": "Основано на оригинальной работе (dfield и pplane) проф. Джона Ч. Полкинга (Rice University).",
@@ -648,7 +667,7 @@
                 "f2Title": "Контуриране чрез Marching Squares", "f2Desc": "Методът на изоклините е внедрен с помощта на усъвършенствани алгоритми за векторно контуриране.",
                 "f3Title": "Интеграция Време-Фаза", "f3Desc": "Отворете допълнителни панели, за да наблюдавате точната времева еволюция на популациите.",
                 "f4Title": "Глобално Дидактично Разширение", "f4Desc": "Екосистемата е напълно интернационализирана на 11 езика.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Интерактивна уеб лаборатория за дискретни динамични 1D и 2D системи (включително потребителски уравнения): диаграми на паяжина, бифуркации с локално мащабиране, 2D спектър на Ляпунов, неподвижни точки чрез Якобиан, мулти-орбита и експорт в SVG/PNG.", "btnLaunchWeb": "Отвори уеб симулатора", "btnRepo": "GitHub хранилище",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "Интерактивна уеб лаборатория за дискретни динамични 1D и 2D системи (включително потребителски уравнения): диаграми на паяжина, бифуркации с локално мащабиране, 2D спектър на Ляпунов, неподвижни точки чрез Якобиан, мулти-орбита и експорт в SVG/PNG.", "btnLaunchWeb": "Отвори уеб симулатора", "btnRepo": "GitHub хранилище",
                 "citeTitle": "Публикация и Цитиране", "citeLabel": "Препоръчително цитиране:", "citeText": sharedCitation, "copyBib": "Копирай BibTeX", "copiedBib": "Копирано!",
                 "footerDev": "Разработено от проф. Луис Антонио Рибейро де Сантана | DMAT - Федерален университет на Парана (UFPR)",
                 "footerPolking": "Основано на оригиналната работа (dfield и pplane) на проф. Джон Ч. Полкинг (Rice University).",
@@ -669,7 +688,7 @@
                 "f2Title": "Контурування Marching Squares", "f2Desc": "Метод ізоклін реалізовано за допомогою передових алгоритмів векторного контурування.",
                 "f3Title": "Інтеграція Час-Фаза", "f3Desc": "Відкрийте допоміжні панелі, щоб спостерігати точну часову еволюцію популяцій.",
                 "f4Title": "Глобальне Дидактичне Розширення", "f4Desc": "Екосистема повністю інтернаціоналізована на 11 мов.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "Інтерактивна веб-лабораторія дискретних динамічних 1D- та 2D-систем (включно з власними рівняннями): діаграми Ламерея, біфуркації з локальним масштабуванням, 2D-спектр Ляпунова, пошук нерухомих точок за матрицею Якобі, мульти-орбіти та експорт у SVG/PNG.", "btnLaunchWeb": "Відкрити веб-симулятор", "btnRepo": "Репозиторий GitHub",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "Інтерактивна веб-лабораторія дискретних динамічних 1D- та 2D-систем (включно з власними рівняннями): діаграми Ламерея, біфуркації з локальним масштабуванням, 2D-спектр Ляпунова, пошук нерухомих точок за матрицею Якобі, мульти-орбіти та експорт у SVG/PNG.", "btnLaunchWeb": "Відкрити веб-симулятор", "btnRepo": "Репозиторий GitHub",
                 "citeTitle": "Публікація та Цитування", "citeLabel": "Рекомендоване цитування:", "citeText": sharedCitation, "copyBib": "Копіювати BibTeX", "copiedBib": "Скопійовано!",
                 "footerDev": "Розроблено проф. Луїсом Антоніо Рібейро де Сантана | DMAT - Федеральний університет Парани (UFPR)",
                 "footerPolking": "Засновано на оригінальній роботі (dfield та pplane) проф. Джона Ч. Полкінга (Rice University).",
@@ -690,7 +709,7 @@
                 "f2Title": "Marching Squares 等高線描画", "f2Desc": "等傾線法を高度なベクター等高線アルゴリズムで実装し、ODE の解析的位相構造を対話的にマッピングします。",
                 "f3Title": "時間・位相の同時積分", "f3Desc": "2次元相平面にとどまらず、補助パネルで相軌道と同時に個体群などの時間変化を精密に観察できます。",
                 "f4Title": "グローバルな教育展開", "f4Desc": "11 言語に完全対応。数理モデルを解説する詳細なチュートリアルガイドを備えています。",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "1次元および2次元離散力学系（カスタム方程式を含む）向けの対話型 Web 実験室：クモの巣図（Cobweb）、局所ズーム分岐図、2次元リアプノフスペクトル、ヤコビ行列による不動点解析、マルチ軌道モード、SVG/PNG 書き出しに対応。", "btnLaunchWeb": "Web シミュレータを開く", "btnRepo": "GitHub リポジトリ",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "1次元および2次元離散力学系（カスタム方程式を含む）向けの対話型 Web 実験室：クモの巣図（Cobweb）、局所ズーム分岐図、2次元リアプノフスペクトル、ヤコビ行列による不動点解析、マルチ軌道モード、SVG/PNG 書き出しに対応。", "btnLaunchWeb": "Web シミュレータを開く", "btnRepo": "GitHub リポジトリ",
                 "citeTitle": "論文と引用方法", "citeLabel": "推奨される引用：", "citeText": sharedCitation, "copyBib": "BibTeX をコピー", "copiedBib": "コピーしました！",
                 "footerDev": "開発：Luiz Antonio Ribeiro de Santana 教授 | DMAT - パラナ連邦大学（UFPR）",
                 "footerPolking": "John C. Polking 教授（ライス大学）によるオリジナル作品（dfield および pplane）に基づいています。",
@@ -711,7 +730,7 @@
                 "f2Title": "Marching Squares 等值线轮廓", "f2Desc": "采用先进矢量等值线算法实现等倾线方法，交互式呈现 ODE 的解析拓扑结构。",
                 "f3Title": "时间—相平面联合积分", "f3Desc": "超越二维相平面，打开辅助面板即可在观察相轨线的同时查看时间演化过程。",
                 "f4Title": "全球教学拓展", "f4Desc": "全面支持 11 种语言，配备详细教程指南说明数学建模公式。",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.0 • Web)</span>", "teaserDesc": "面向一维与二维离散动力系统（支持自定义方程）的交互式 Web 实验室：蛛网图（Cobweb）、局部放大分岔图、二维 Lyapunov 谱、雅可比矩阵不动点分析、多轨道模式及 SVG/PNG 导出。", "btnLaunchWeb": "打开 Web 模拟器", "btnRepo": "GitHub 仓库",
+                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v2.2 • Web)</span>", "teaserDesc": "面向一维与二维离散动力系统（支持自定义方程）的交互式 Web 实验室：蛛网图（Cobweb）、局部放大分岔图、二维 Lyapunov 谱、雅可比矩阵不动点分析、多轨道模式及 SVG/PNG 导出。", "btnLaunchWeb": "打开 Web 模拟器", "btnRepo": "GitHub 仓库",
                 "citeTitle": "发表论文与引用方式", "citeLabel": "推荐引用：", "citeText": sharedCitation, "copyBib": "复制 BibTeX", "copiedBib": "已复制！",
                 "footerDev": "由 Luiz Antonio Ribeiro de Santana 教授开发 | DMAT - 巴拉那联邦大学（UFPR）",
                 "footerPolking": "基于莱斯大学 John C. Polking 教授的原始工作（dfield 与 pplane）。",
