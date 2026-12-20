@@ -105,10 +105,58 @@
             border: none; border-radius: 6px; color: white;
             font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s;
         }
-        .btn-use { background-color: var(--btn-use); }
+        .btn-use { background-color: #4ade80;
+            white-space: nowrap; }
         .btn-use:hover { background-color: var(--btn-use-hover); }
-        .btn-dev { background-color: var(--btn-dev); }
+        .btn-dev { background-color: #c084fc; }
         .btn-dev:hover { background-color: var(--btn-dev-hover); }
+        .badge-web {
+            color: var(--btn-use);
+            font-size: 0.95rem;
+            font-weight: 600;
+            vertical-align: middle;
+        }
+        .legacy-block {
+            margin-top: 0.9rem;
+            padding-top: 0.7rem;
+            border-top: 1px dashed rgba(128, 128, 128, 0.35);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .legacy-block summary {
+            padding: 0.3rem 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            list-style-position: inside;
+            text-align: center;
+        }
+        .legacy-note {
+            margin: 0.45rem 0;
+            font-size: 0.82rem;
+            text-align: center;
+        }
+        .legacy-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            align-items: center;
+            margin: 0.45rem 0 0.5rem;
+        }
+        .btn-legacy {
+            display: inline-block;
+            padding: 0.35rem 0.7rem;
+            border: 1px solid var(--btn-use);
+            border-radius: 6px;
+            color: var(--btn-use);
+            text-decoration: none;
+            font-size: 0.82rem;
+        }
+        .btn-legacy-link {
+            color: var(--btn-dev);
+            text-decoration: none;
+            font-size: 0.82rem;
+        }
 
         .feature-block {
             display: flex; flex-wrap: wrap; align-items: center; gap: 2rem;
@@ -271,56 +319,64 @@
     </header>
 
     <section class="section">
-        <h2 class="section-title" data-i18n="sec1Title">Ferramentas Essenciais (Java 21 LTS)</h2>
-        <p class="java-req" data-i18n="javaReq">⚠ Requer Java 21 ou superior instalado no seu sistema.</p>
-        <div id="linux-java-cmd" style="display:none; text-align:left; font-size:0.85rem; color:var(--text-main); background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:0.75rem 1.1rem; max-width:660px; margin:-0.5rem auto 1.25rem; line-height:1.65;">
-            <div style="margin-bottom:0.25rem;" data-i18n="linuxTitle">🐧 <strong>Instalar via terminal (Linux):</strong></div>
-            <div>• <strong>Ubuntu / Debian / Mint:</strong> <code>sudo apt install openjdk-21-jre</code></div>
-            <div>• <strong>Fedora / RHEL:</strong> <code>sudo dnf install java-21-openjdk</code></div>
-            <div>• <strong>Arch / Manjaro:</strong> <code>sudo pacman -S jre21-openjdk</code></div>
-            <div>• <strong>openSUSE:</strong> <code>sudo zypper install java-21-openjdk</code></div>
-        </div>
-        <p class="java-hint" data-i18n="javaHint" style="text-align:center; font-size:0.88rem; color:var(--text-muted); margin:-0.75rem auto 1.75rem;">💡 Para abrir: dê duplo clique no arquivo <code>.jar</code> baixado ou execute <code>java -jar arquivo.jar</code> no terminal.</p>
+        <h2 class="section-title" data-i18n="sec1Title">Ferramentas Essenciais (Web v2.0)</h2>
+
 
         <div class="grid">
             <div class="card">
                 <div class="card-header">
                     <img src="dfieldx-icon.jpg" alt="dfieldX Icon">
-                    <h2>dfieldX</h2>
+                    <h2>dfieldX <span class="badge-web">(v2.0 • Web)</span></h2>
                 </div>
                 <img src="dfieldx-print.jpg" alt="dfieldX Interface" class="screenshot">
                 <p data-i18n="dfDesc">Visualização de campos de direções e análise de EDOs de 1ª ordem. Alta definição vetorial e integração adaptativa.</p>
                 <div class="buttons">
-                    <a id="dl-dfieldX" data-repo="dfieldX" data-prefix="dfieldX" href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-linux.jar" class="btn btn-use"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
-                    <a href="https://github.com/lars29-ufpr/dfieldX/archive/refs/heads/master.zip" class="btn btn-dev" data-i18n="btnCode">Código-fonte (.zip)</a>
+                    <a href="https://lars29-ufpr.github.io/dfieldX/" target="_blank" rel="noopener noreferrer" class="btn btn-use" data-i18n="btnLaunchWeb2">Acessar Web (v2.0)</a>
+                    <a href="https://github.com/lars29-ufpr/dfieldX" target="_blank" rel="noopener noreferrer" class="btn btn-dev" data-i18n="btnRepo">Repositório GitHub</a>
                 </div>
-                <div class="platform-links" style="margin-top:0.75rem; font-size:0.85rem; color:var(--text-muted); text-align:center;">
-                    <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
-                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
-                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-win.jar" style="color:var(--text-muted);">Windows</a> ·
-                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-arm64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
-                    <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-intel.jar" style="color:var(--text-muted);">macOS (Intel)</a>
-                </div>
+                <details class="legacy-block">
+                    <summary data-i18n="legacySummaryDfield">Versão Legacy · Desktop Java 21 (v1.3)</summary>
+                    <p class="legacy-note" data-i18n="legacyNote">Mantida para estudo do código-fonte e uso offline em Java.</p>
+                    <div class="legacy-actions">
+                        <a id="dl-legacy-dfieldX" data-repo="dfieldX" data-prefix="dfieldX" href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-linux.jar" class="btn-legacy"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
+                        <a href="https://github.com/lars29-ufpr/dfieldX/archive/refs/heads/master.zip" class="btn-legacy-link" data-i18n="btnCode">Código-fonte (.zip)</a>
+                    </div>
+                    <div class="platform-links" style="font-size:0.82rem; color:var(--text-muted); text-align:center;">
+                        <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
+                        <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
+                        <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-win.jar" style="color:var(--text-muted);">Windows</a> ·
+                        <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-arm64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
+                        <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-intel.jar" style="color:var(--text-muted);">macOS (Intel)</a>
+                    </div>
+                </details>
             </div>
 
             <div class="card">
                 <div class="card-header">
                     <img src="pplanex-icon.jpg" alt="pplaneX Icon">
-                    <h2>pplaneX</h2>
+                    <h2>pplaneX <span class="badge-web">(v2.0 • Web)</span></h2>
                 </div>
                 <img src="pplanex-print.jpg" alt="pplaneX Interface" class="screenshot">
                 <p data-i18n="ppDesc">Plano de fase completo para sistemas planares. Essencial para o estudo qualitativo em biomatemática e sistemas dinâmicos.</p>
                 <div class="buttons">
-                    <a id="dl-pplaneX" data-repo="pplane-java" data-prefix="pplaneX" href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-linux.jar" class="btn btn-use"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
-                    <a href="https://github.com/lars29-ufpr/pplane-java/archive/refs/heads/master.zip" class="btn btn-dev" data-i18n="btnCode">Código-fonte (.zip)</a>
+                    <a href="https://lars29-ufpr.github.io/pplaneX-web/" target="_blank" rel="noopener noreferrer" class="btn btn-use" data-i18n="btnLaunchWeb2">Acessar Web (v2.0)</a>
+                    <a href="https://github.com/lars29-ufpr/pplaneX-web" target="_blank" rel="noopener noreferrer" class="btn btn-dev" data-i18n="btnRepo">Repositório GitHub</a>
                 </div>
-                <div class="platform-links" style="margin-top:0.75rem; font-size:0.85rem; color:var(--text-muted); text-align:center;">
-                    <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
-                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
-                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-win.jar" style="color:var(--text-muted);">Windows</a> ·
-                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-arm64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
-                    <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-intel.jar" style="color:var(--text-muted);">macOS (Intel)</a>
-                </div>
+                <details class="legacy-block">
+                    <summary data-i18n="legacySummaryPplane">Versão Legacy · Desktop Java 21 (v1.4)</summary>
+                    <p class="legacy-note" data-i18n="legacyNote">Mantida para estudo do código-fonte e uso offline em Java.</p>
+                    <div class="legacy-actions">
+                        <a id="dl-legacy-pplaneX" data-repo="pplane-java" data-prefix="pplaneX" href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-linux.jar" class="btn-legacy"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
+                        <a href="https://github.com/lars29-ufpr/pplane-java/archive/refs/heads/master.zip" class="btn-legacy-link" data-i18n="btnCode">Código-fonte (.zip)</a>
+                    </div>
+                    <div class="platform-links" style="font-size:0.82rem; color:var(--text-muted); text-align:center;">
+                        <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
+                        <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
+                        <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-win.jar" style="color:var(--text-muted);">Windows</a> ·
+                        <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-arm64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
+                        <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-intel.jar" style="color:var(--text-muted);">macOS (Intel)</a>
+                    </div>
+                </details>
             </div>
         </div>
     </section>
@@ -483,7 +539,7 @@
                     temurinLink.href = "https://adoptium.net/";
                 }
             }
-            if (linuxCmdBox) {
+            if (typeof linuxCmdBox !== "undefined" && linuxCmdBox) {
                 linuxCmdBox.style.display = (target.temurinOs === "linux") ? "block" : "none";
             }
 
@@ -532,9 +588,9 @@
                 "linuxTitle": "🐧 <strong>Instalar via terminal (Linux):</strong>",
                 "javaHint": "💡 Para abrir: dê duplo clique no arquivo <code>.jar</code> baixado ou execute <code>java -jar arquivo.jar</code> no terminal.",
                 "h1": "Suíte de Análise de EDOs", "slogan": "Análise numérica, qualitativa e visual de EDOs e Planos de Fase.",
-                "sec1Title": "Ferramentas Essenciais (Java 21 LTS)",
+                "sec1Title": "Ferramentas Essenciais (Web v2.0)",
                 "javaReq": `⚠ Requer Java 21 ou superior instalado no seu sistema (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Baixar Eclipse Temurin</a>).`,
-                "otherPlatforms": "Outras versões (.jar):", "btnCode": "Código-fonte (.zip)", "btnDown": "Baixar", "btnMobile": "Disponível para Desktop",
+                "btnLaunchWeb2": "Acessar Web (v2.0)", "legacySummaryDfield": "Versão Legacy · Desktop Java 21 (v1.3)", "legacySummaryPplane": "Versão Legacy · Desktop Java 21 (v1.4)", "legacyNote": "Mantida para estudo do código-fonte e uso offline em Java.", "otherPlatforms": "Outras versões (.jar):", "btnCode": "Código-fonte (.zip)", "btnDown": "Baixar", "btnMobile": "Disponível para Desktop",
                 "dfDesc": "Visualização de campos de direções e análise de EDOs de 1ª ordem. Alta definição vetorial e integração adaptativa.",
                 "ppDesc": "Plano de fase completo para sistemas planares. Essencial para o estudo qualitativo em biomatemática e sistemas dinâmicos.",
                 "sec2Title": "Capacidades Analíticas",
@@ -553,9 +609,9 @@
                 "linuxTitle": "🐧 <strong>Install via terminal (Linux):</strong>",
                 "javaHint": "💡 How to run: double-click the downloaded <code>.jar</code> file or run <code>java -jar file.jar</code> in your terminal.",
                 "h1": "ODE Analysis Suite", "slogan": "Numerical, qualitative, and visual analysis of ODEs and Phase Planes.",
-                "sec1Title": "Core Tools (Java 21 LTS)",
+                "sec1Title": "Core Tools (Web v2.0)",
                 "javaReq": `⚠ Requires Java 21 or higher installed on your system (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Download Eclipse Temurin</a>).`,
-                "otherPlatforms": "Other builds (.jar):", "btnCode": "Source Code (.zip)", "btnDown": "Download", "btnMobile": "Available for Desktop",
+                "btnLaunchWeb2": "Launch Web (v2.0)", "legacySummaryDfield": "Legacy Version · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy Version · Java 21 Desktop (v1.4)", "legacyNote": "Kept for source-code study and offline Java use.", "otherPlatforms": "Other builds (.jar):", "btnCode": "Source Code (.zip)", "btnDown": "Download", "btnMobile": "Available for Desktop",
                 "dfDesc": "Direction fields visualization and analysis of 1st-order ODEs. High-definition vector rendering and adaptive integration.",
                 "ppDesc": "Comprehensive phase plane for planar systems. Essential for qualitative study in biomathematics and dynamical systems.",
                 "sec2Title": "Analytical Capabilities",
@@ -574,9 +630,9 @@
                 "linuxTitle": "🐧 <strong>Instalar mediante terminal (Linux):</strong>",
                 "javaHint": "💡 Cómo abrir: haga doble clic en el archivo <code>.jar</code> descargado o ejecute <code>java -jar archivo.jar</code> en la terminal.",
                 "h1": "Suite de Análisis de EDO", "slogan": "Análisis numérico, cualitativo y visual de EDOs y Planos de Fase.",
-                "sec1Title": "Herramientas Básicas (Java 21 LTS)",
+                "sec1Title": "Herramientas Básicas (Web v2.0)",
                 "javaReq": `⚠ Requiere Java 21 o superior instalado en su sistema (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Descargar Eclipse Temurin</a>).`,
-                "otherPlatforms": "Otras versiones (.jar):", "btnCode": "Código Fuente (.zip)", "btnDown": "Descargar", "btnMobile": "Disponible para Desktop",
+                "btnLaunchWeb2": "Abrir Web (v2.0)", "legacySummaryDfield": "Versión Legacy · Java 21 Escritorio (v1.3)", "legacySummaryPplane": "Versión Legacy · Java 21 Escritorio (v1.4)", "legacyNote": "Mantenida para estudio del código fuente y uso sin conexión en Java.", "otherPlatforms": "Otras versiones (.jar):", "btnCode": "Código Fuente (.zip)", "btnDown": "Descargar", "btnMobile": "Disponible para Desktop",
                 "dfDesc": "Visualización de campos de direcciones y análisis de EDOs de 1er orden. Renderizado vectorial de alta definición.",
                 "ppDesc": "Plano de fase completo para sistemas planos. Esencial para el estudio en biomatemáticas y sistemas dinámicos.",
                 "sec2Title": "Capacidades Analíticas",
@@ -595,9 +651,9 @@
                 "linuxTitle": "🐧 <strong>Installer via le terminal (Linux) :</strong>",
                 "javaHint": "💡 Comment ouvrir : double-cliquez sur le fichier <code>.jar</code> téléchargé ou exécutez <code>java -jar fichier.jar</code> dans le terminal.",
                 "h1": "Suite d'Analyse d'EDO", "slogan": "Analyse numérique, qualitative et visuelle des EDO et des plans de phase.",
-                "sec1Title": "Outils Essentiels (Java 21 LTS)",
+                "sec1Title": "Outils Essentiels (Web v2.0)",
                 "javaReq": `⚠ Nécessite Java 21 ou supérieur installé sur votre système (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Télécharger Eclipse Temurin</a>).`,
-                "otherPlatforms": "Autres versions (.jar):", "btnCode": "Code Source (.zip)", "btnDown": "Télécharger", "btnMobile": "Disponible pour Desktop",
+                "btnLaunchWeb2": "Ouvrir Web (v2.0)", "legacySummaryDfield": "Version Legacy · Java 21 Bureau (v1.3)", "legacySummaryPplane": "Version Legacy · Java 21 Bureau (v1.4)", "legacyNote": "Conservée pour l’étude du code source et l’usage Java hors ligne.", "otherPlatforms": "Autres versions (.jar):", "btnCode": "Code Source (.zip)", "btnDown": "Télécharger", "btnMobile": "Disponible pour Desktop",
                 "dfDesc": "Visualisation de champs de vecteurs et analyse d'EDO du 1er ordre. Rendu vectoriel haute définition et intégration adaptative.",
                 "ppDesc": "Plan de phase complet pour les systèmes plans. Indispensable pour l'étude qualitative en biomathématiques.",
                 "sec2Title": "Capacités Analytiques",
@@ -616,9 +672,9 @@
                 "linuxTitle": "🐧 <strong>Installa tramite terminale (Linux):</strong>",
                 "javaHint": "💡 Come aprire: fai doppio clic sul file <code>.jar</code> scaricato oppure esegui <code>java -jar file.jar</code> nel terminale.",
                 "h1": "Suite di Analisi di EDO", "slogan": "Analisi numerica, qualitativa e visiva di EDO e Piani di Fase.",
-                "sec1Title": "Strumenti Essenziali (Java 21 LTS)",
+                "sec1Title": "Strumenti Essenziali (Web v2.0)",
                 "javaReq": `⚠ Richiede Java 21 o superiore installato sul tuo sistema (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Scarica Eclipse Temurin</a>).`,
-                "otherPlatforms": "Altre versioni (.jar):", "btnCode": "Codice Sorgente (.zip)", "btnDown": "Scarica", "btnMobile": "Disponibile per Desktop",
+                "btnLaunchWeb2": "Apri Web (v2.0)", "legacySummaryDfield": "Versione Legacy · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Versione Legacy · Java 21 Desktop (v1.4)", "legacyNote": "Mantenuta per studio del codice sorgente e uso offline in Java.", "otherPlatforms": "Altre versioni (.jar):", "btnCode": "Codice Sorgente (.zip)", "btnDown": "Scarica", "btnMobile": "Disponibile per Desktop",
                 "dfDesc": "Visualizzazione di campi di direzioni e analisi di EDO del 1° ordine. Alta definizione vettoriale e integrazione adattiva.",
                 "ppDesc": "Piano di fase completo per sistemi planari. Essenziale per lo studio qualitativo in biomatematica e sistemi dinamici.",
                 "sec2Title": "Capacità Analitiche",
@@ -637,9 +693,9 @@
                 "linuxTitle": "🐧 <strong>Installation über das Terminal (Linux):</strong>",
                 "javaHint": "💡 Zum Starten: Doppelklicken Sie auf die heruntergeladene <code>.jar</code>-Datei oder führen Sie <code>java -jar datei.jar</code> im Terminal aus.",
                 "h1": "DGL-Analyse-Suite", "slogan": "Numerische, qualitative und visuelle Analyse von DGLs und Phasenporträts.",
-                "sec1Title": "Kernwerkzeuge (Java 21 LTS)",
+                "sec1Title": "Kernwerkzeuge (Web v2.0)",
                 "javaReq": `⚠ Erfordert Java 21 oder höher auf Ihrem System (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Eclipse Temurin herunterladen</a>).`,
-                "otherPlatforms": "Weitere Versionen (.jar):", "btnCode": "Quellcode (.zip)", "btnDown": "Herunterladen", "btnMobile": "Verfügbar für Desktop",
+                "btnLaunchWeb2": "Web öffnen (v2.0)", "legacySummaryDfield": "Legacy-Version · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy-Version · Java 21 Desktop (v1.4)", "legacyNote": "Für Quellcode-Studium und Offline-Nutzung in Java erhalten.", "otherPlatforms": "Weitere Versionen (.jar):", "btnCode": "Quellcode (.zip)", "btnDown": "Herunterladen", "btnMobile": "Verfügbar für Desktop",
                 "dfDesc": "Visualisierung von Richtungsfeldern und Analyse von DGLs 1. Ordnung. Hochauflösendes Vektor-Rendering und adaptive Integration.",
                 "ppDesc": "Umfassendes Phasenporträt für planare Systeme. Unverzichtbar für das qualitative Studium in Biomathematik.",
                 "sec2Title": "Analytische Fähigkeiten",
@@ -658,9 +714,9 @@
                 "linuxTitle": "🐧 <strong>Установка через терминал (Linux):</strong>",
                 "javaHint": "💡 Как запустить: дважды щелкните скачанный файл <code>.jar</code> или выполните <code>java -jar file.jar</code> в терминале.",
                 "h1": "Пакет Анализа ОДУ", "slogan": "Численный, качественный и визуальный анализ ОДУ и фазовых плоскостей.",
-                "sec1Title": "Основные Инструменты (Java 21 LTS)",
+                "sec1Title": "Основные Инструменты (Web v2.0)",
                 "javaReq": `⚠ Требуется установленная Java 21 или выше в вашей системе (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Скачать Eclipse Temurin</a>).`,
-                "otherPlatforms": "Другие сборки (.jar):", "btnCode": "Исходный код (.zip)", "btnDown": "Скачать", "btnMobile": "Доступно для Desktop",
+                "btnLaunchWeb2": "Открыть Web (v2.0)", "legacySummaryDfield": "Legacy-версия · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy-версия · Java 21 Desktop (v1.4)", "legacyNote": "Сохранена для изучения исходного кода и офлайн-работы в Java.", "otherPlatforms": "Другие сборки (.jar):", "btnCode": "Исходный код (.zip)", "btnDown": "Скачать", "btnMobile": "Доступно для Desktop",
                 "dfDesc": "Визуализация полей направлений и анализ ОДУ 1-го порядка. Векторный рендеринг высокого разрешения.",
                 "ppDesc": "Комплексная фазовая плоскость для планарных систем. Незаменим для качественного изучения в биоматематике.",
                 "sec2Title": "Аналитические Возможности",
@@ -679,9 +735,9 @@
                 "linuxTitle": "🐧 <strong>Инсталиране чрез терминал (Linux):</strong>",
                 "javaHint": "💡 Как да стартирате: щракнете двукратно върху изтегления <code>.jar</code> файл или изпълнете <code>java -jar file.jar</code> в терминала.",
                 "h1": "Пакет за Анализ на ОДУ", "slogan": "Числено, качествено и визуално анализиране на ОДУ и фазови равнини.",
-                "sec1Title": "Основни Инструменти (Java 21 LTS)",
+                "sec1Title": "Основни Инструменти (Web v2.0)",
                 "javaReq": `⚠ Изисква инсталирана Java 21 или по-нова версия на вашата система (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Изтегли Eclipse Temurin</a>).`,
-                "otherPlatforms": "Други версии (.jar):", "btnCode": "Изходен код (.zip)", "btnDown": "Изтегли", "btnMobile": "Налично за Desktop",
+                "btnLaunchWeb2": "Отвори Web (v2.0)", "legacySummaryDfield": "Legacy версия · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy версия · Java 21 Desktop (v1.4)", "legacyNote": "Запазена за изучаване на изходния код и офлайн работа с Java.", "otherPlatforms": "Други версии (.jar):", "btnCode": "Изходен код (.zip)", "btnDown": "Изтегли", "btnMobile": "Налично за Desktop",
                 "dfDesc": "Визуализация на полета от направления и анализ на ОДУ от 1-ви ред.",
                 "ppDesc": "Изчерпателна фазова равнина за планарни системи. От съществено значение за качествено изследване в биоматематиката.",
                 "sec2Title": "Аналитични Възможности",
@@ -700,9 +756,9 @@
                 "linuxTitle": "🐧 <strong>Встановлення через термінал (Linux):</strong>",
                 "javaHint": "💡 Як запустити: двічі клацніть завантажений файл <code>.jar</code> або виконайте <code>java -jar file.jar</code> у терміналі.",
                 "h1": "Пакет Аналізу ЗДУ", "slogan": "Чисельний, якісний та візуальний аналіз ЗДУ та фазових площин.",
-                "sec1Title": "Основні Інструменти (Java 21 LTS)",
+                "sec1Title": "Основні Інструменти (Web v2.0)",
                 "javaReq": `⚠ Потрібна встановлена Java 21 або новіша версія у вашій системі (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Завантажити Eclipse Temurin</a>).`,
-                "otherPlatforms": "Інші збірки (.jar):", "btnCode": "Вихідний код (.zip)", "btnDown": "Завантажити", "btnMobile": "Доступно для Desktop",
+                "btnLaunchWeb2": "Відкрити Web (v2.0)", "legacySummaryDfield": "Legacy-версія · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy-версія · Java 21 Desktop (v1.4)", "legacyNote": "Збережена для вивчення вихідного коду та офлайн-роботи в Java.", "otherPlatforms": "Інші збірки (.jar):", "btnCode": "Вихідний код (.zip)", "btnDown": "Завантажити", "btnMobile": "Доступно для Desktop",
                 "dfDesc": "Візуалізація полів напрямків та аналіз ЗДУ 1-го порядку.",
                 "ppDesc": "Комплексна фазова площина для планарних систем. Необхідно для якісного вивчення в біоматематиці.",
                 "sec2Title": "Аналітичні Можливості",
@@ -721,9 +777,9 @@
                 "linuxTitle": "🐧 <strong>ターミナルからインストール（Linux）：</strong>",
                 "javaHint": "💡 実行方法：ダウンロードした <code>.jar</code> ファイルをダブルクリックするか、ターミナルで <code>java -jar file.jar</code> を実行してください。",
                 "h1": "常微分方程式（ODE）解析スイート", "slogan": "常微分方程式と相平面の数値・定性・視覚的解析。",
-                "sec1Title": "主要ツール（Java 21 LTS）",
+                "sec1Title": "主要ツール（Web v2.0）",
                 "javaReq": `⚠ システムに Java 21 以上がインストールされている必要があります（<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Eclipse Temurin をダウンロード</a>）。`,
-                "otherPlatforms": "その他のビルド（.jar）：", "btnCode": "ソースコード（.zip）", "btnDown": "ダウンロード", "btnMobile": "デスクトップ版で利用可能",
+                "btnLaunchWeb2": "Web版を開く (v2.0)", "legacySummaryDfield": "Legacy版 · Java 21 デスクトップ (v1.3)", "legacySummaryPplane": "Legacy版 · Java 21 デスクトップ (v1.4)", "legacyNote": "ソースコード学習およびオフラインJava利用のために維持しています。", "otherPlatforms": "その他のビルド（.jar）：", "btnCode": "ソースコード（.zip）", "btnDown": "ダウンロード", "btnMobile": "デスクトップ版で利用可能",
                 "dfDesc": "1階常微分方程式の方向場可視化と解析。高精細ベクター描画と適応型数値積分に対応。",
                 "ppDesc": "平面系向けの完全な相平面ツール。数理生物学や力学系の定性解析に不可欠です。",
                 "sec2Title": "解析機能",
@@ -742,9 +798,9 @@
                 "linuxTitle": "🐧 <strong>通过终端安装（Linux）：</strong>",
                 "javaHint": "💡 运行方式：双击下载的 <code>.jar</code> 文件，或在终端中运行 <code>java -jar file.jar</code>。",
                 "h1": "常微分方程（ODE）分析套件", "slogan": "常微分方程与相平面的数值、定性与可视化分析。",
-                "sec1Title": "核心工具（Java 21 LTS）",
+                "sec1Title": "核心工具（Web v2.0）",
                 "javaReq": `⚠ 需要系统已安装 Java 21 或更高版本（<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">下载 Eclipse Temurin</a>）。`,
-                "otherPlatforms": "其他构建版本（.jar）：", "btnCode": "源代码（.zip）", "btnDown": "下载", "btnMobile": "适用于桌面端",
+                "btnLaunchWeb2": "打开 Web 版 (v2.0)", "legacySummaryDfield": "Legacy 版本 · Java 21 桌面版 (v1.3)", "legacySummaryPplane": "Legacy 版本 · Java 21 桌面版 (v1.4)", "legacyNote": "保留用于源代码学习和 Java 离线使用。", "otherPlatforms": "其他构建版本（.jar）：", "btnCode": "源代码（.zip）", "btnDown": "下载", "btnMobile": "适用于桌面端",
                 "dfDesc": "一阶常微分方程方向场可视化与分析，支持高清晰度矢量渲染与自适应积分。",
                 "ppDesc": "面向平面系统的完整相平面工具，是数学生物学与动力系统定性分析的重要工具。",
                 "sec2Title": "分析能力",
