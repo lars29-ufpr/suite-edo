@@ -1,452 +1,1246 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suíte EDO | dfieldX, pplaneX & dplane</title>
-    <style>
-        :root {
-            --bg-color: #1a1a24;
-            --bg-alt: #14141c;
-            --card-bg: #252533;
-            --text-main: #e0e0e0;
-            --text-muted: #9e9e9e;
-            --btn-use: #198754;
-            --btn-use-hover: #146c43;
-            --btn-dev: #6f42c1;
-            --btn-dev-hover: #59339d;
-            --accent-dplane: #d63384;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suíte EDO | dfieldX, pplaneX &amp; dplane — DMAT UFPR</title>
+  <meta name="description" content="Suíte educacional open-source da UFPR para análise numérica, qualitativa e visual de EDOs (dfieldX), sistemas planares 2x2 (pplaneX) e sistemas dinâmicos discretos e fractais (dplane), em 11 idiomas." />
+  <meta name="author" content="Prof. Luiz Antonio Ribeiro de Santana — DMAT UFPR" />
 
-        *, *::before, *::after { box-sizing: border-box; }
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lars29-ufpr.github.io/suite-edo/" />
+  <meta property="og:title" content="Suíte EDO | dfieldX, pplaneX & dplane — DMAT UFPR" />
+  <meta property="og:description" content="Análise numérica, qualitativa e visual de EDOs, Planos de Fase, Sistemas Dinâmicos Discretos e Fractais diretamente no navegador, em 11 idiomas." />
+  <meta property="og:image" content="https://lars29-ufpr.github.io/suite-edo/hero-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Suíte EDO | dfieldX, pplaneX & dplane" />
+  <meta name="twitter:description" content="Ferramentas Web open-source da UFPR para EDOs, planos de fase, equações de diferenças e fractais em 11 idiomas." />
 
-        body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0; padding: 0; line-height: 1.6;
-        }
+  <!-- Inline SVG Favicon (fixes 404 on /favicon.ico) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Cpath d='M5 23C10 23 11 9 16 9C21 9 22 23 27 23' fill='none' stroke='%232dd4bf' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M6 15l4-2.5M14 18.5l4-2.5M22 12.5l4-2.5' stroke='%2360a5fa' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='9' r='2.8' fill='%23fb7185'/%3E%3C/svg%3E" />
 
-        header {
-            background-color: var(--bg-alt);
-            padding: 3rem 1rem; text-align: center;
-            border-bottom: 1px solid #333; position: relative;
-        }
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — Academic Ink & Scientific Slate (WCAG AA/AAA Contrast)
+       ===================================================================== */
+    :root,
+    html[data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #131820;
+      --surface: #161b22;
+      --surface-alt: #1c222b;
+      --surface-hover: #212834;
+      --border: #2a313c;
+      --text: #e6edf3;
+      --text-muted: #94a3b8;
+      --code-text: #e2e8f0;
+      --dfield: #0f766e;
+      --dfield-hover: #115e59;
+      --pplane: #1d4ed8;
+      --pplane-hover: #1e40af;
+      --dplane: #be123c;
+      --dplane-hover: #9f1239;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
 
-        .lang-selector {
-            position: absolute; top: 20px; right: 20px; z-index: 1000;
-            padding: 8px 12px; background: var(--card-bg);
-            color: var(--text-main); border: 2px solid var(--btn-dev);
-            border-radius: 8px; font-weight: bold; cursor: pointer;
-            font-size: 1.1rem; transition: 0.3s;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-        }
-        .lang-selector:hover {
-            border-color: var(--accent-dplane);
-            background: var(--bg-alt);
-        }
+    html[data-theme="light"] {
+      --bg: #f8f9fb;
+      --bg-subtle: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --surface-hover: #e8eef5;
+      --border: #dfe5ec;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --code-text: #0f172a;
+      --dfield: #0f766e;
+      --dfield-hover: #115e59;
+      --pplane: #1d4ed8;
+      --pplane-hover: #1e40af;
+      --dplane: #be123c;
+      --dplane-hover: #9f1239;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      color-scheme: light;
+    }
 
-        @media (max-width: 768px) {
-            .lang-selector {
-                position: relative;
-                top: 0; right: 0;
-                margin-bottom: 25px;
-                display: inline-block;
-            }
-        }
+    *, *::before, *::after { box-sizing: border-box; }
 
-        h1 { margin: 0; font-size: 2.5rem; color: #fff; }
-        .slogan { color: var(--text-muted); font-size: 1.2rem; font-style: italic; margin-bottom: 2rem; }
+    html {
+      scroll-behavior: smooth;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
 
-        .hero-banner img {
-            width: 100%; max-width: 800px;
-            border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-        }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
 
-        .section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
-        .section-alt { background-color: var(--bg-alt); width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
 
-        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 0.5rem; color: #fff; }
+    .container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .container-narrow {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
 
-        .java-req {
-            text-align: center;
-            color: #ffd700;
-            margin-top: 0;
-            margin-bottom: 3rem;
-            font-size: 1.1rem;
-            font-weight: 500;
-        }
-        .java-req a {
-            color: #ffd700;
-            text-decoration: underline;
-        }
-        .java-req a:hover {
-            color: #fff3a1;
-        }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
-        .grid { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; }
+    /* =====================================================================
+       STICKY NAVBAR
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+    }
 
-        .card {
-            background-color: var(--card-bg); border-radius: 12px; padding: 2rem;
-            width: 100%; max-width: 500px; box-shadow: 0 6px 12px rgba(0,0,0,0.4);
-            display: flex; flex-direction: column;
-        }
-        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 1rem; }
-        .card-header img { width: 80px; height: 80px; border-radius: 16px; }
-        .card-header h2 { margin: 0; font-size: 2rem; }
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
 
-        .screenshot { width: 100%; border-radius: 8px; border: 1px solid #444; margin-bottom: 1.5rem; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
 
-        .card ul { padding-left: 1.5rem; color: #ccc; margin-bottom: 2rem; }
-        .buttons { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-        .btn {
-            padding: 12px; text-align: center; text-decoration: none;
-            border: none; border-radius: 6px; color: white;
-            font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s;
-        }
-        .btn-use { background-color: #4ade80;
-            white-space: nowrap; }
-        .btn-use:hover { background-color: var(--btn-use-hover); }
-        .btn-dev { background-color: #c084fc; }
-        .btn-dev:hover { background-color: var(--btn-dev-hover); }
-        .badge-web {
-            color: var(--btn-use);
-            font-size: 0.95rem;
-            font-weight: 600;
-            vertical-align: middle;
-        }
-        .legacy-block {
-            margin-top: 0.9rem;
-            padding-top: 0.7rem;
-            border-top: 1px dashed rgba(128, 128, 128, 0.35);
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-        .legacy-block summary {
-            padding: 0.3rem 0.5rem;
-            cursor: pointer;
-            font-weight: 600;
-            list-style-position: inside;
-            text-align: center;
-        }
-        .legacy-note {
-            margin: 0.45rem 0;
-            font-size: 0.82rem;
-            text-align: center;
-        }
-        .legacy-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.6rem;
-            align-items: center;
-            margin: 0.45rem 0 0.5rem;
-        }
-        .btn-legacy {
-            display: inline-block;
-            padding: 0.35rem 0.7rem;
-            border: 1px solid var(--btn-use);
-            border-radius: 6px;
-            color: var(--btn-use);
-            text-decoration: none;
-            font-size: 0.82rem;
-        }
-        .btn-legacy-link {
-            color: var(--btn-dev);
-            text-decoration: none;
-            font-size: 0.82rem;
-        }
+    .brand-title {
+      display: block;
+      font-weight: 650;
+      font-size: 0.95rem;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
 
-        .feature-block {
-            display: flex; flex-wrap: wrap; align-items: center; gap: 2rem;
-            margin-bottom: 4rem;
-        }
-        .feature-block.reverse { flex-direction: row-reverse; }
-        .feature-img { flex: 1; min-width: 300px; }
-        .feature-img img { width: 100%; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.4); border: 1px solid #444; }
-        .feature-text { flex: 1; min-width: 300px; }
-        .feature-text h3 { font-size: 1.8rem; color: #fff; margin-bottom: 1rem; }
-        .feature-text p { font-size: 1.1rem; color: #ccc; }
+    .brand-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
 
-        .teaser {
-            background-color: var(--card-bg);
-            border: 2px solid var(--accent-dplane);
-            text-align: center;
-            padding: 2.5rem 2rem;
-            border-radius: 12px;
-            max-width: 720px;
-            margin: 0 auto;
-            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.25);
-        }
-        .teaser img { width: 100px; border-radius: 20px; margin-bottom: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-        .teaser .buttons { flex-direction: row; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
-        .teaser .btn { min-width: 220px; }
-        .btn-dplane { background-color: var(--accent-dplane); }
-        .btn-dplane:hover { background-color: #b8286f; }
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
 
-        .cite-box {
-            background-color: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-left: 4px solid var(--btn-use);
-            border-radius: 12px;
-            padding: 2rem;
-            max-width: 860px;
-            width: 100%;
-            box-sizing: border-box;
-            margin: 0 auto;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-        .cite-box h2 {
-            margin-top: 0;
-            margin-bottom: 0.75rem;
-            font-size: 1.75rem;
-            color: #fff;
-        }
-        .cite-paper-link {
-            display: inline-block;
-            max-width: 100%;
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: #63d49c;
-            text-decoration: none;
-            margin-bottom: 1rem;
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-        .cite-paper-link:hover {
-            text-decoration: underline;
-        }
-        .cite-recommended {
-            background-color: var(--bg-alt);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 8px;
-            padding: 0.9rem 1rem;
-            font-size: 0.95rem;
-            line-height: 1.55;
-            color: #d4d4d4;
-            margin-bottom: 1.25rem;
-            max-width: 100%;
-            box-sizing: border-box;
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-        @media (max-width: 640px) {
-            .cite-box { padding: 1.2rem; }
-            .cite-box h2 { font-size: 1.35rem; }
-            .cite-paper-link { font-size: 1rem; }
-            .cite-recommended { font-size: 0.88rem; padding: 0.75rem 0.85rem; }
-            .bibtex-pre { padding: 2.6rem 0.85rem 0.85rem 0.85rem; font-size: 0.78rem; }
-        }
-        .bibtex-wrap {
-            background-color: #111118;
-            border: 1px solid #333;
-            border-radius: 8px;
-            overflow: hidden;
-            max-width: 100%;
-        }
-        .bibtex-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 0.5rem 0.85rem;
-            background-color: rgba(255, 255, 255, 0.04);
-            border-bottom: 1px solid #2a2a36;
-        }
-        .bibtex-tag {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #94a3b8;
-            letter-spacing: 0.04em;
-        }
-        .bibtex-pre {
-            background-color: transparent;
-            border: none;
-            border-radius: 0;
-            padding: 0.9rem 1rem;
-            margin: 0;
-            overflow-x: auto;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            color: #e6edf3;
-        }
-        .copy-btn {
-            position: static;
-            padding: 0.38rem 0.8rem;
-            background-color: #7c3aed;
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s, transform 0.1s;
-            white-space: nowrap;
-        }
-        .copy-btn:hover {
-            background-color: #6d28d9;
-        }
+    .main-nav a:hover { color: var(--text); }
 
-        footer { text-align: center; padding: 3rem 1rem; background-color: #111; color: #777; font-size: 0.9rem; }
-        footer a { color: var(--btn-dev); text-decoration: none; }
-    </style>
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn,
+    .lang-select {
+      height: 36px;
+      padding: 0 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover,
+    .lang-select:hover { background: var(--surface-hover); }
+
+    .lang-select:focus-visible,
+    .ctrl-btn:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid var(--dfield);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       BUTTONS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.625rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+      text-align: center;
+    }
+
+    .btn-block { width: 100%; }
+
+    .btn-dfield { background: var(--dfield); color: #ffffff; }
+    .btn-dfield:hover { background: var(--dfield-hover); }
+
+    .btn-pplane { background: var(--pplane); color: #ffffff; }
+    .btn-pplane:hover { background: var(--pplane-hover); }
+
+    .btn-dplane { background: var(--dplane); color: #ffffff; }
+    .btn-dplane:hover { background: var(--dplane-hover); }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+      font-weight: 500;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    /* =====================================================================
+       HERO SECTION
+       ===================================================================== */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding: 2.75rem 0 3.25rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--text-muted);
+      margin: 0 0 0.65rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 750;
+      letter-spacing: -0.028em;
+      line-height: 1.08;
+    }
+
+    .hero-slogan {
+      margin: 0 0 1.5rem;
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+    }
+
+    .quick-launch-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 0.65rem;
+    }
+
+    .quick-launch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ver-sub {
+      font-size: 0.75rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .meta-strip {
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.8125rem;
+    }
+
+    .meta-strip strong {
+      display: block;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .meta-strip span,
+    .meta-strip a {
+      color: var(--text-muted);
+    }
+
+    .meta-strip a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+    .meta-strip a:hover { color: var(--text); }
+
+    /* Interactive Sandbox Panel */
+    .sandbox {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sandbox-bar {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    .sandbox-eq-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .eq-chip {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-subtle);
+    }
+
+    .math-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    .sandbox-foot {
+      padding: 0.6rem 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .sandbox-foot a {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .sandbox-foot a:hover { text-decoration: underline; }
+
+    /* =====================================================================
+       SECTIONS & CARDS
+       ===================================================================== */
+    .section { padding: 3.75rem 0; }
+    .section-alt {
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-alt) 45%, var(--bg));
+    }
+    .section-bordered { border-top: 1px solid var(--border); }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .tool-card {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tool-preview {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .tool-preview canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .formula-tag {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.7rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tool-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tool-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tool-title-row h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .ver-pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .tool-desc {
+      margin: 0 0 1.25rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .legacy-box {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .legacy-box summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    .legacy-box summary::-webkit-details-marker { display: none; }
+    .legacy-box summary:hover { color: var(--text); }
+
+    .chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    .legacy-box[open] .chevron { transform: rotate(180deg); }
+
+    .legacy-content {
+      padding-top: 0.75rem;
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .legacy-content p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .legacy-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .legacy-others {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .legacy-others a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .legacy-others a:hover { color: var(--text); }
+
+    .card-foot-note {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       CAPABILITIES & 11-LANGUAGE GRID
+       ===================================================================== */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .cap-card {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cap-figure {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .cap-figure-bar {
+      padding: 0.45rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .cap-figure-bar span:last-child { color: var(--text); }
+
+    .cap-canvas-wrap {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    .cap-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cap-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .cap-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .lang-box {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .lang-pill {
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lang-pill:hover { background: var(--surface-hover); }
+
+    .lang-pill.active {
+      background: var(--dfield);
+      border-color: var(--dfield);
+      color: #ffffff;
+    }
+
+    .lang-pill span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       CITATION SECTION
+       ===================================================================== */
+    .cite-card {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .cite-paper-link {
+      font-size: 1.0625rem;
+      font-weight: 650;
+      line-height: 1.4;
+      color: var(--text);
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+    .cite-paper-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .cite-quote {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 1rem;
+      font-size: 0.875rem;
+    }
+    .cite-quote strong { display: block; margin-bottom: 0.3rem; }
+    .cite-quote p { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; word-break: break-word; }
+    .cite-quote a { text-decoration: underline; overflow-wrap: anywhere; }
+
+    .bibtex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .bibtex-tag {
+      font-size: 0.75rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .bibtex-pre {
+      margin: 0;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--code-text);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 2.5rem 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer p { margin: 0.35rem 0; }
+    .site-footer .footer-dev { color: var(--text); font-weight: 550; }
+    .site-footer a { color: var(--text); text-decoration: underline; font-weight: 550; }
+    .visitors-line { padding-top: 0.45rem; font-size: 0.78rem; opacity: 0.85; }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (min-width: 640px) {
+      .lang-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cite-card { padding: 1.75rem; }
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .main-nav { display: flex; }
+      .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Institutional Logos (UFPR & DMAT) */
+    .inst-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .inst-logos-footer {
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .inst-logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .inst-logo-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+    .inst-logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .inst-logo-footer-img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .inst-logo-fallback {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #0f172a;
+    }
+
+    @media (min-width: 1024px) {
+      .hero { padding: 4rem 0; }
+      .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 2.75rem; }
+      .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <select class="lang-selector" id="langSelect" onchange="changeLanguage(this.value)">
-            <option value="pt-br">🇧🇷 PT-BR</option>
-            <option value="en">🇺🇸 EN</option>
-            <option value="es">🇪🇸 ES</option>
-            <option value="fr">🇫🇷 FR</option>
-            <option value="it">🇮🇹 IT</option>
-            <option value="de">🇩🇪 DE</option>
-            <option value="ru">🇷🇺 RU</option>
-            <option value="bg">🇧🇬 BG</option>
-            <option value="uk">🇺🇦 UK</option>
-            <option value="ja">🇯🇵 JA</option>
-            <option value="zh">🇨🇳 ZH</option>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17C7 17 8 7 12 7C16 7 17 17 21 17" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M4 11.5L7.5 9.5M10.5 14L13.5 12M16.5 9.5L20 7.5" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="7" r="2.2" fill="#be123c"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Suíte EDO</span>
+          <span class="brand-sub">DMAT · UFPR</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#tools" data-i18n="navTools">Ferramentas</a>
+        <a href="#capabilities" data-i18n="navCapabilities">Recursos</a>
+        <a href="#languages" data-i18n="navLanguages">11 Idiomas</a>
+        <a href="#citation" data-i18n="navCite">Como Citar</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="themeToggleBtn" type="button" class="ctrl-btn" title="Alternar tema claro / escuro" aria-label="Alternar tema claro / escuro">
+          <span id="themeIcon" aria-hidden="true">☀</span>
+          <span data-i18n="themeToggle">Tema</span>
+        </button>
+
+        <label for="langSelect" class="sr-only">Idioma</label>
+        <select id="langSelect" class="lang-select" aria-label="Selecionar idioma">
+          <option value="pt-br">🇧🇷 PT-BR</option>
+          <option value="en">🇺🇸 EN</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="it">🇮🇹 IT</option>
+          <option value="de">🇩🇪 DE</option>
+          <option value="ru">🇷🇺 RU</option>
+          <option value="bg">🇧🇬 BG</option>
+          <option value="uk">🇺🇦 UK</option>
+          <option value="ja">🇯🇵 JA</option>
+          <option value="zh">🇨🇳 ZH</option>
         </select>
-
-        <h1 data-i18n="h1">Suíte de Análise de EDOs</h1>
-        <p class="slogan" data-i18n="slogan">Análise numérica, qualitativa e visual de EDOs e Planos de Fase.</p>
-        <div class="hero-banner"><img src="hero-banner.jpg" alt="DMAT UFPR Novos Softwares"></div>
-    </header>
-
-    <section class="section">
-        <h2 class="section-title" data-i18n="sec1Title">Ferramentas Essenciais (Web v2.0)</h2>
-
-
-        <div class="grid">
-            <div class="card">
-                <div class="card-header">
-                    <img src="dfieldx-icon.jpg" alt="dfieldX Icon">
-                    <h2>dfieldX <span class="badge-web">(v2.0 • Web)</span></h2>
-                </div>
-                <img src="dfieldx-print.jpg" alt="dfieldX Interface" class="screenshot">
-                <p data-i18n="dfDesc">Visualização de campos de direções e análise de EDOs de 1ª ordem. Alta definição vetorial e integração adaptativa.</p>
-                <div class="buttons">
-                    <a href="https://lars29-ufpr.github.io/dfieldX/" target="_blank" rel="noopener noreferrer" class="btn btn-use" data-i18n="btnLaunchWeb2">Acessar Web (v2.0)</a>
-                    <a href="https://github.com/lars29-ufpr/dfieldX" target="_blank" rel="noopener noreferrer" class="btn btn-dev" data-i18n="btnRepo">Repositório GitHub</a>
-                </div>
-                <details class="legacy-block">
-                    <summary data-i18n="legacySummaryDfield">Versão Legacy · Desktop Java 21 (v1.3)</summary>
-                    <p class="legacy-note" data-i18n="legacyNote">Mantida para estudo do código-fonte e uso offline em Java.</p>
-                    <div class="legacy-actions">
-                        <a id="dl-legacy-dfieldX" data-repo="dfieldX" data-prefix="dfieldX" href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-linux.jar" class="btn-legacy"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
-                        <a href="https://github.com/lars29-ufpr/dfieldX/archive/refs/heads/master.zip" class="btn-legacy-link" data-i18n="btnCode">Código-fonte (.zip)</a>
-                    </div>
-                    <div class="platform-links" style="font-size:0.82rem; color:var(--text-muted); text-align:center;">
-                        <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
-                        <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
-                        <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-win.jar" style="color:var(--text-muted);">Windows</a> ·
-                        <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-arm64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
-                        <a href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-mac-intel.jar" style="color:var(--text-muted);">macOS (Intel)</a>
-                    </div>
-                </details>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <img src="pplanex-icon.jpg" alt="pplaneX Icon">
-                    <h2>pplaneX <span class="badge-web">(v2.0 • Web)</span></h2>
-                </div>
-                <img src="pplanex-print.jpg" alt="pplaneX Interface" class="screenshot">
-                <p data-i18n="ppDesc">Plano de fase completo para sistemas planares. Essencial para o estudo qualitativo em biomatemática e sistemas dinâmicos.</p>
-                <div class="buttons">
-                    <a href="https://lars29-ufpr.github.io/pplaneX-web/" target="_blank" rel="noopener noreferrer" class="btn btn-use" data-i18n="btnLaunchWeb2">Acessar Web (v2.0)</a>
-                    <a href="https://github.com/lars29-ufpr/pplaneX-web" target="_blank" rel="noopener noreferrer" class="btn btn-dev" data-i18n="btnRepo">Repositório GitHub</a>
-                </div>
-                <details class="legacy-block">
-                    <summary data-i18n="legacySummaryPplane">Versão Legacy · Desktop Java 21 (v1.4)</summary>
-                    <p class="legacy-note" data-i18n="legacyNote">Mantida para estudo do código-fonte e uso offline em Java.</p>
-                    <div class="legacy-actions">
-                        <a id="dl-legacy-pplaneX" data-repo="pplane-java" data-prefix="pplaneX" href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-linux.jar" class="btn-legacy"><span data-i18n="btnDown">Baixar</span> <span class="os-name">Desktop</span> (.jar)</a>
-                        <a href="https://github.com/lars29-ufpr/pplane-java/archive/refs/heads/master.zip" class="btn-legacy-link" data-i18n="btnCode">Código-fonte (.zip)</a>
-                    </div>
-                    <div class="platform-links" style="font-size:0.82rem; color:var(--text-muted); text-align:center;">
-                        <span data-i18n="otherPlatforms">Outras versões (.jar):</span>
-                        <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-linux.jar" style="color:var(--text-muted);">Linux</a> ·
-                        <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-win.jar" style="color:var(--text-muted);">Windows</a> ·
-                        <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-arm64.jar" style="color:var(--text-muted);">macOS (Apple Silicon)</a> ·
-                        <a href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-mac-intel.jar" style="color:var(--text-muted);">macOS (Intel)</a>
-                    </div>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-alt">
-        <section class="section">
-            <h2 class="section-title" data-i18n="sec2Title">Capacidades Analíticas</h2>
-
-            <div class="feature-block">
-                <div class="feature-img"><img src="pplanex-custom.jpg" alt="Custom ODE Engine"></div>
-                <div class="feature-text">
-                    <h3 data-i18n="f1Title">Motor Numérico "My Models"</h3>
-                    <p data-i18n="f1Desc">Não se limite a modelos engessados. Nossa <em>Custom ODE Engine</em> permite inserir sistemas arbitrários não lineares. O algoritmo identifica automaticamente equilíbrios complexos e repulsores.</p>
-                </div>
-            </div>
-
-            <div class="feature-block reverse">
-                <div class="feature-img"><img src="dfieldx-isoclines.jpg" alt="Método das Isóclinas"></div>
-                <div class="feature-text">
-                    <h3 data-i18n="f2Title">Contorno por Marching Squares</h3>
-                    <p data-i18n="f2Desc">O método das Isóclinas foi implementado utilizando algoritmos avançados de contorno vetorial. Mapeie a topologia analítica da EDO de forma interativa.</p>
-                </div>
-            </div>
-
-            <div class="feature-block">
-                <div class="feature-img"><img src="pplanex-time.jpg" alt="Séries Temporais FHN"></div>
-                <div class="feature-text">
-                    <h3 data-i18n="f3Title">Integração Tempo-Fase</h3>
-                    <p data-i18n="f3Desc">Vá além do plano 2D. Abra painéis auxiliares para observar a evolução temporal exata das populações simultaneamente à órbita de fase.</p>
-                </div>
-            </div>
-
-            <div class="feature-block reverse">
-                <div class="feature-img" style="border:none; box-shadow:none;"><img src="intl-banner.jpg" alt="9 Idiomas" style="border:none;"></div>
-                <div class="feature-text">
-                    <h3 data-i18n="f4Title">Expansão Didática Global</h3>
-                    <p data-i18n="f4Desc">O ecossistema é totalmente internacionalizado em 11 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.</p>
-                </div>
-            </div>
-        </section>
+      </div>
     </div>
+  </header>
 
-    <section class="section">
-        <div class="teaser">
-            <img src="dplane-icon.jpg" alt="dplane icon">
-            <h2 data-i18n="teaserTitle">dplane <span style="color:var(--accent-dplane); font-size:1.1rem; vertical-align:middle;">(v3.0 • Web)</span></h2>
-            <p data-i18n="teaserDesc">Simulador web interativo para sistemas dinâmicos discretos 1D, 2D e no plano complexo: diagramas de teia (Cobweb), cascatas de bifurcação, retratos de fase e Fractais & Bacias de Atração (Newton, Halley, Mandelbrot e Julia — homenagem à Profa. Dra. Elizabeth Wegner Karas) em 11 idiomas.</p>
-            <div class="buttons">
-                <a href="https://lars29-ufpr.github.io/dplane/" target="_blank" rel="noopener noreferrer" class="btn btn-dplane" data-i18n="btnLaunchWeb">Acessar Simulador Web</a>
-                <a href="https://github.com/lars29-ufpr/dplane" target="_blank" rel="noopener noreferrer" class="btn btn-dev" data-i18n="btnRepo">Repositório GitHub</a>
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="inst-logos" aria-label="Links institucionais UFPR e DMAT">
+            <a href="https://ufpr.br/" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Universidade Federal do Paraná (UFPR)" aria-label="Universidade Federal do Paraná (UFPR)">
+              <img src="ufpr_1000.jpg" alt="Logo UFPR" class="inst-logo-img" onerror="this.style.display='none';this.parentElement.querySelector('.inst-logo-fallback').style.display='inline';" />
+              <span class="inst-logo-fallback">UFPR ↗</span>
+            </a>
+            <a href="https://mat.ufpr.br/departamento/index.html" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Departamento de Matemática — UFPR (DMAT)" aria-label="Departamento de Matemática — UFPR (DMAT)">
+              <img src="dmatufpr.png" alt="Logo DMAT UFPR" class="inst-logo-img" onerror="this.style.display='none';this.parentElement.querySelector('.inst-logo-fallback').style.display='inline';" />
+              <span class="inst-logo-fallback">DMAT · UFPR ↗</span>
+            </a>
+          </div>
+          <p class="eyebrow" data-i18n="heroEyebrow">DMAT · Universidade Federal do Paraná (UFPR)</p>
+          <h1 data-i18n="h1">Suíte de Análise de EDOs</h1>
+          <p class="hero-slogan" data-i18n="slogan">Análise numérica, qualitativa e visual de EDOs e Planos de Fase.</p>
+
+          <p class="quick-launch-label" data-i18n="quickLaunchLabel">Acesso direto no navegador — sem instalação</p>
+          <div class="quick-launch-row">
+            <a href="https://lars29-ufpr.github.io/dfieldX/" target="_blank" rel="noopener noreferrer" class="btn btn-dfield">
+              <span>dfieldX</span><span class="ver-sub">v2.0</span><span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://lars29-ufpr.github.io/pplaneX-web/" target="_blank" rel="noopener noreferrer" class="btn btn-pplane">
+              <span>pplaneX</span><span class="ver-sub">v2.0</span><span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://lars29-ufpr.github.io/dplane/" target="_blank" rel="noopener noreferrer" class="btn btn-dplane">
+              <span>dplane</span><span class="ver-sub">v3.0</span><span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="meta-strip">
+            <div>
+              <strong>CODEE Journal</strong>
+              <a href="#citation" data-i18n="statPaper">Vol. 20 · 2026</a>
             </div>
+            <div>
+              <strong>11</strong>
+              <a href="#languages" data-i18n="statLangs">Idiomas nativos</a>
+            </div>
+            <div>
+              <strong>GNU GPL v3.0</strong>
+              <span data-i18n="statOpen">100% Open Source</span>
+            </div>
+          </div>
         </div>
+
+        <!-- Live Interactive Math Sandbox -->
+        <div class="sandbox">
+          <div class="sandbox-bar">
+            <div class="tab-group" role="tablist" aria-label="Demonstração interativa">
+              <button type="button" role="tab" aria-selected="true" data-mode="dfield" class="tab-btn">dfieldX</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="pplane" class="tab-btn">pplaneX</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="dplane" class="tab-btn">dplane</button>
+            </div>
+            <div class="sandbox-eq-wrap">
+              <code id="heroEqLabel" class="eq-chip">y' = y(1 − y/2) − 0.35 sin(x)</code>
+              <button id="heroResetBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="labReset">Resetar</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="heroCanvas" class="math-canvas"></canvas>
+          </div>
+
+          <div class="sandbox-foot">
+            <span id="heroHintText" data-i18n="labHintDfield">Clique em qualquer ponto do plano para integrar uma nova curva solução (RK4).</span>
+            <a id="heroOpenFullLink" href="https://lars29-ufpr.github.io/dfieldX/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="openFullApp">Abrir completo</span> ↗
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section">
-        <div class="cite-box">
-            <h2 data-i18n="citeTitle">Publicação e Como Citar</h2>
-            <a class="cite-paper-link" href="https://scholarship.claremont.edu/codee/vol20/iss1/6/" target="_blank" rel="noopener noreferrer">
-                dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education (CODEE Journal, Vol. 20, Iss. 1, Art. 6, 2026)
-            </a>
-            <div class="cite-recommended">
-                <strong data-i18n="citeLabel">Citação recomendada:</strong>
-                <span data-i18n="citeText">Ribeiro de Santana, Luiz Antonio (2026) "dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education," <em>CODEE Journal</em>: Vol. 20: Iss. 1, Article 6. Available at: https://scholarship.claremont.edu/codee/vol20/iss1/6 | DOI: https://doi.org/10.5642/codee.tijl7487</span>
+    <!-- Unified 3-Tool Suite Section -->
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="toolsEyebrow">Ecossistema Web Unificado</p>
+            <h2 data-i18n="sec1Title">Ferramentas Essenciais (Web v2.0 &amp; v3.0)</h2>
+          </div>
+          <p class="section-sub" data-i18n="toolsSubnote">
+            Três simuladores complementares para equações diferenciais ordinárias, sistemas planares, sistemas discretos e fractais.
+          </p>
+        </div>
+
+        <div class="tools-grid">
+          <!-- dfieldX -->
+          <article class="tool-card">
+            <div class="tool-preview">
+              <canvas id="cardCanvasDfield"></canvas>
+              <code class="formula-tag">dy/dx = f(x, y)</code>
             </div>
-            <div class="bibtex-wrap">
-                <div class="bibtex-toolbar">
-                    <span class="bibtex-tag">BibTeX</span>
-                    <button type="button" class="copy-btn" id="copyBibBtn" onclick="copyBibtex()" data-i18n="copyBib">Copiar BibTeX</button>
+            <div class="tool-body">
+              <div class="tool-title-row">
+                <h3>dfieldX</h3>
+                <code class="ver-pill">v2.0 · Web</code>
+              </div>
+              <p class="tool-desc" data-i18n="dfDesc">
+                Visualização de campos de direções e análise de EDOs de 1ª ordem. Alta definição vetorial e integração adaptativa.
+              </p>
+              <div class="btn-stack">
+                <a href="https://lars29-ufpr.github.io/dfieldX/" target="_blank" rel="noopener noreferrer" class="btn btn-dfield btn-block" data-i18n="btnLaunchWeb2">Acessar Web (v2.0)</a>
+                <a href="https://github.com/lars29-ufpr/dfieldX" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block" data-i18n="btnRepo">Repositório GitHub</a>
+              </div>
+              <details class="legacy-box">
+                <summary>
+                  <span data-i18n="legacySummaryDfield">Versão Legacy · Desktop Java 21 (v1.3)</span>
+                  <svg class="chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+                  </svg>
+                </summary>
+                <div class="legacy-content">
+                  <p data-i18n="legacyNote">Mantida para estudo do código-fonte e uso offline em Java.</p>
+                  <div class="legacy-actions">
+                    <a id="dl-legacy-dfieldX" href="https://github.com/lars29-ufpr/dfieldX/releases/latest/download/dfieldX-win.jar" class="btn btn-secondary btn-sm">
+                      <span data-i18n="btnDown">Baixar</span> <span class="os-label">Windows</span> (.jar)
+                    </a>
+                    <a href="https://github.com/lars29-ufpr/dfieldX/archive/refs/heads/master.zip" class="btn btn-secondary btn-sm" data-i18n="btnCode">Código-fonte (.zip)</a>
+                  </div>
+                  <div>
+                    <strong data-i18n="otherPlatforms" style="display:block; margin-bottom:0.25rem;">Outras versões (.jar):</strong>
+                    <div class="legacy-others" data-tool="dfieldX"></div>
+                  </div>
                 </div>
-                <pre class="bibtex-pre" id="bibtexBlock">@article{santana2026dfieldx,
+              </details>
+            </div>
+          </article>
+
+          <!-- pplaneX -->
+          <article class="tool-card">
+            <div class="tool-preview">
+              <canvas id="cardCanvasPplane"></canvas>
+              <code class="formula-tag">x' = f(x,y), y' = g(x,y)</code>
+            </div>
+            <div class="tool-body">
+              <div class="tool-title-row">
+                <h3>pplaneX</h3>
+                <code class="ver-pill">v2.0 · Web</code>
+              </div>
+              <p class="tool-desc" data-i18n="ppDesc">
+                Plano de fase completo para sistemas planares. Essencial para o estudo qualitativo em biomatemática e sistemas dinâmicos.
+              </p>
+              <div class="btn-stack">
+                <a href="https://lars29-ufpr.github.io/pplaneX-web/" target="_blank" rel="noopener noreferrer" class="btn btn-pplane btn-block" data-i18n="btnLaunchWeb2">Acessar Web (v2.0)</a>
+                <a href="https://github.com/lars29-ufpr/pplaneX-web" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block" data-i18n="btnRepo">Repositório GitHub</a>
+              </div>
+              <details class="legacy-box">
+                <summary>
+                  <span data-i18n="legacySummaryPplane">Versão Legacy · Desktop Java 21 (v1.4)</span>
+                  <svg class="chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+                  </svg>
+                </summary>
+                <div class="legacy-content">
+                  <p data-i18n="legacyNote">Mantida para estudo do código-fonte e uso offline em Java.</p>
+                  <div class="legacy-actions">
+                    <a id="dl-legacy-pplaneX" href="https://github.com/lars29-ufpr/pplane-java/releases/latest/download/pplaneX-win.jar" class="btn btn-secondary btn-sm">
+                      <span data-i18n="btnDown">Baixar</span> <span class="os-label">Windows</span> (.jar)
+                    </a>
+                    <a href="https://github.com/lars29-ufpr/pplane-java/archive/refs/heads/master.zip" class="btn btn-secondary btn-sm" data-i18n="btnCode">Código-fonte (.zip)</a>
+                  </div>
+                  <div>
+                    <strong data-i18n="otherPlatforms" style="display:block; margin-bottom:0.25rem;">Outras versões (.jar):</strong>
+                    <div class="legacy-others" data-tool="pplaneX"></div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- dplane -->
+          <article class="tool-card">
+            <div class="tool-preview">
+              <canvas id="cardCanvasDplane"></canvas>
+              <code class="formula-tag">xₙ₊₁ = F(xₙ) · ℂ</code>
+            </div>
+            <div class="tool-body">
+              <div class="tool-title-row">
+                <h3>dplane</h3>
+                <code class="ver-pill">v3.0 · Web</code>
+              </div>
+              <p class="tool-desc" data-i18n="teaserDesc">
+                Simulador web interativo para sistemas dinâmicos discretos 1D, 2D e no plano complexo: diagramas de teia (Cobweb), cascatas de bifurcação, retratos de fase e Fractais &amp; Bacias de Atração (Newton, Halley, Mandelbrot e Julia — homenagem à Profa. Dra. Elizabeth Wegner Karas) em 11 idiomas.
+              </p>
+              <div class="btn-stack">
+                <a href="https://lars29-ufpr.github.io/dplane/" target="_blank" rel="noopener noreferrer" class="btn btn-dplane btn-block" data-i18n="btnLaunchWeb">Acessar Simulador Web</a>
+                <a href="https://github.com/lars29-ufpr/dplane" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block" data-i18n="btnRepo">Repositório GitHub</a>
+              </div>
+              <div class="card-foot-note">
+                <span data-i18n="dplaneBadge">1D · 2D · Plano Complexo &amp; Fractais</span>
+                <code>Web</code>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytical Capabilities -->
+    <section id="capabilities" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="capEyebrow">Precisão Numérica &amp; Didática</p>
+            <h2 data-i18n="sec2Title">Capacidades Analíticas</h2>
+          </div>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-card">
+            <div class="cap-figure">
+              <div class="cap-figure-bar">
+                <code>Custom ODE Engine</code>
+                <code>x' = x(1−x) − xy/(0.4+x)</code>
+              </div>
+              <div class="cap-canvas-wrap"><canvas id="capCanvasModels"></canvas></div>
+            </div>
+            <div>
+              <h3 data-i18n="f1Title">Motor Numérico "My Models"</h3>
+              <p data-i18n="f1Desc">Não se limite a modelos engessados. Nossa <em>Custom ODE Engine</em> permite inserir sistemas arbitrários não lineares. O algoritmo identifica automaticamente equilíbrios complexos e repulsores.</p>
+            </div>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-figure">
+              <div class="cap-figure-bar">
+                <code>Isoclines · Marching Squares</code>
+                <code>y' = x² − y = c</code>
+              </div>
+              <div class="cap-canvas-wrap"><canvas id="capCanvasIsoclines"></canvas></div>
+            </div>
+            <div>
+              <h3 data-i18n="f2Title">Contorno por Marching Squares</h3>
+              <p data-i18n="f2Desc">O método das Isóclinas foi implementado utilizando algoritmos avançados de contorno vetorial. Mapeie a topologia analítica da EDO de forma interativa.</p>
+            </div>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-figure">
+              <div class="cap-figure-bar">
+                <code>FitzHugh–Nagumo (Phase + Time)</code>
+                <code>(v, w) ↔ v(t), w(t)</code>
+              </div>
+              <div class="cap-canvas-wrap"><canvas id="capCanvasTimePhase"></canvas></div>
+            </div>
+            <div>
+              <h3 data-i18n="f3Title">Integração Tempo-Fase</h3>
+              <p data-i18n="f3Desc">Vá além do plano 2D. Abra painéis auxiliares para observar a evolução temporal exata das populações simultaneamente à órbita de fase.</p>
+            </div>
+          </div>
+
+          <div id="languages" class="cap-card">
+            <div class="lang-box">
+              <p data-i18n="langGridPrompt" style="font-size:0.78rem;">Clique em qualquer idioma para traduzir esta página instantaneamente:</p>
+              <div id="langPillGrid" class="lang-grid"></div>
+            </div>
+            <div>
+              <h3 data-i18n="f4Title">Expansão Didática Global</h3>
+              <p data-i18n="f4Desc">O ecossistema é totalmente internacionalizado em 11 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publication & Citation -->
+    <section id="citation" class="section section-bordered">
+      <div class="container-narrow">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">CODEE Journal · 2026</p>
+            <h2 data-i18n="citeTitle">Publicação e Como Citar</h2>
+          </div>
+        </div>
+
+        <div class="cite-card">
+          <a href="https://scholarship.claremont.edu/codee/vol20/iss1/6/" target="_blank" rel="noopener noreferrer" class="cite-paper-link">
+            <span>dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education (CODEE Journal, Vol. 20, Iss. 1, Art. 6, 2026)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <div class="cite-quote">
+            <strong data-i18n="citeLabel">Citação recomendada:</strong>
+            <p data-i18n="citeText">
+              Ribeiro de Santana, Luiz Antonio (2026) "dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education," <em>CODEE Journal</em>: Vol. 20: Iss. 1, Article 6. Available at: https://scholarship.claremont.edu/codee/vol20/iss1/6 | DOI: https://doi.org/10.5642/codee.tijl7487
+            </p>
+          </div>
+
+          <div>
+            <div class="bibtex-head">
+              <code class="bibtex-tag">BibTeX</code>
+              <button id="copyBibBtn" type="button" class="btn btn-dfield btn-sm">
+                <span id="copyBibLabel" data-i18n="copyBib">Copiar BibTeX</span>
+              </button>
+            </div>
+            <pre id="bibtexBlock" class="bibtex-pre">@article{santana2026dfieldx,
   author  = {Ribeiro de Santana, Luiz Antonio},
   title   = {{dfieldX} and {pplaneX}: Modern Open-Source {Java} Tools for Direction Fields and Phase Plane Analysis in {ODE} Education},
   journal = {CODEE Journal},
@@ -457,400 +1251,1162 @@
   doi     = {10.5642/codee.tijl7487},
   url     = {https://doi.org/10.5642/codee.tijl7487}
 }</pre>
-            </div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <p data-i18n="footerDev">Desenvolvido pelo Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidade Federal do Paraná (UFPR)</p>
-        <p><em data-i18n="footerPolking">Baseado no trabalho original (dfield e pplane) do Prof. John C. Polking (Rice University).</em></p>
-        <p data-i18n="footerLicense">Projeto 100% Open Source licenciado sob a <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">GNU GPL v3.0</a>.</p>
-        <p id="gc-visitors-wrap" style="display:none; font-size:0.85rem; opacity:0.8; margin-top:6px;"><span data-i18n="footerVisitors">Visitantes:</span> <strong id="gc-visitors-count"></strong></p>
-    </footer>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="inst-logos inst-logos-footer" aria-label="Links institucionais UFPR e DMAT">
+        <a href="https://ufpr.br/" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Universidade Federal do Paraná (UFPR)" aria-label="Universidade Federal do Paraná (UFPR)">
+          <img src="ufpr_1000.jpg" alt="Logo UFPR" class="inst-logo-footer-img" onerror="this.style.display='none';this.parentElement.querySelector('.inst-logo-fallback').style.display='inline';" />
+          <span class="inst-logo-fallback">UFPR ↗</span>
+        </a>
+        <a href="https://mat.ufpr.br/departamento/index.html" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Departamento de Matemática — UFPR (DMAT)" aria-label="Departamento de Matemática — UFPR (DMAT)">
+          <img src="dmatufpr.png" alt="Logo DMAT UFPR" class="inst-logo-footer-img" onerror="this.style.display='none';this.parentElement.querySelector('.inst-logo-fallback').style.display='inline';" />
+          <span class="inst-logo-fallback">DMAT · UFPR ↗</span>
+        </a>
+      </div>
+      <p class="footer-dev" data-i18n="footerDev">Desenvolvido pelo Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidade Federal do Paraná (UFPR)</p>
+      <p data-i18n="footerPolking">Baseado no trabalho original (dfield e pplane) do Prof. John C. Polking (Rice University).</p>
+      <p data-i18n="footerLicense">Projeto 100% Open Source licenciado sob a <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.</p>
+      <p id="gc-visitors-wrap" class="visitors-line" style="display:none;">
+        <span data-i18n="footerVisitors">Visitantes:</span> <strong id="gc-visitors-count"></strong>
+      </p>
+    </div>
+  </footer>
 
-    <script>
-        async function getPlatformTarget() {
-            const ua = window.navigator.userAgent || "";
-            const platform = (window.navigator.userAgentData && window.navigator.userAgentData.platform) || window.navigator.platform || "";
+  <script>
+    const LANG_META = [
+      { code: "pt-br", flag: "🇧🇷", native: "Português (BR)" },
+      { code: "en",    flag: "🇺🇸", native: "English" },
+      { code: "es",    flag: "🇪🇸", native: "Español" },
+      { code: "fr",    flag: "🇫🇷", native: "Français" },
+      { code: "it",    flag: "🇮🇹", native: "Italiano" },
+      { code: "de",    flag: "🇩🇪", native: "Deutsch" },
+      { code: "ru",    flag: "🇷🇺", native: "Русский" },
+      { code: "bg",    flag: "🇧🇬", native: "Български" },
+      { code: "uk",    flag: "🇺🇦", native: "Українська" },
+      { code: "ja",    flag: "🇯🇵", native: "日本語" },
+      { code: "zh",    flag: "🇨🇳", native: "中文" }
+    ];
 
-            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile|CriOS|EdgiOS/i.test(ua);
-            const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0);
+    const CITE_TEXT_COMMON = 'Ribeiro de Santana, Luiz Antonio (2026) "dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education," <em>CODEE Journal</em>: Vol. 20: Iss. 1, Article 6. Available at: <a href="https://scholarship.claremont.edu/codee/vol20/iss1/6/" target="_blank" rel="noopener noreferrer">https://scholarship.claremont.edu/codee/vol20/iss1/6</a> | DOI: <a href="https://doi.org/10.5642/codee.tijl7487" target="_blank" rel="noopener noreferrer">https://doi.org/10.5642/codee.tijl7487</a>';
 
-            if (isMobile || (isTouch && window.innerWidth <= 1024)) {
-                return { os: "Mobile", suffix: null, temurinOs: "", temurinArch: "" };
-            }
-            if (/Win/i.test(ua) || /Win/i.test(platform)) {
-                return { os: "Windows", suffix: "win", temurinOs: "windows", temurinArch: "x64" };
-            }
-            if (/Mac|iPhone|iPad|iPod/i.test(ua) || /Mac/i.test(platform)) {
-                let isArm = /arm64|aarch64|apple silicon/i.test(ua + " " + platform);
-                if (!isArm && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-                    try {
-                        const hints = await navigator.userAgentData.getHighEntropyValues(["architecture"]);
-                        if (hints.architecture === "arm") isArm = true;
-                    } catch (e) {}
-                }
-                if (!isArm) {
-                    try {
-                        const gl = document.createElement("canvas").getContext("webgl");
-                        const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
-                        const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "";
-                        if (/Apple M\d|Apple GPU/i.test(renderer)) isArm = true;
-                    } catch (e) {}
-                }
-                return isArm
-                    ? { os: "macOS (Apple Silicon)", suffix: "mac-arm64", temurinOs: "mac", temurinArch: "aarch64" }
-                    : { os: "macOS (Intel)", suffix: "mac-intel", temurinOs: "mac", temurinArch: "x64" };
-            }
-            const isLinuxArm = /aarch64|arm64/i.test(ua + " " + platform);
-            return {
-                os: isLinuxArm ? "Linux (ARM64)" : "Linux",
-                suffix: "linux",
-                temurinOs: "linux",
-                temurinArch: isLinuxArm ? "aarch64" : "x64"
-            };
+    const TRANSLATIONS = {
+      "pt-br": {
+        pageTitle: "Suíte EDO | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navTools: "Ferramentas", navCapabilities: "Recursos", navLanguages: "11 Idiomas", navCite: "Como Citar", themeToggle: "Tema",
+        heroEyebrow: "DMAT · Universidade Federal do Paraná (UFPR)",
+        h1: "Suíte de Análise de EDOs",
+        slogan: "Análise numérica, qualitativa e visual de EDOs e Planos de Fase.",
+        quickLaunchLabel: "Acesso direto no navegador — sem instalação",
+        statPaper: "Vol. 20 · 2026", statLangs: "Idiomas nativos", statOpen: "100% Open Source",
+        labReset: "Resetar",
+        labHintDfield: "Clique em qualquer ponto do plano para integrar uma nova curva solução (RK4).",
+        labHintPplane: "Clique no plano de fase para soltar uma nova órbita rumo ao ciclo limite de Van der Pol.",
+        labHintDplane: "Clique em z₀ na bacia de Newton (z³ − 1 = 0) para traçar a órbita discreta até a raiz.",
+        openFullApp: "Abrir completo",
+        toolsEyebrow: "Ecossistema Web Unificado",
+        sec1Title: "Ferramentas Essenciais (Web v2.0 & v3.0)",
+        toolsSubnote: "Três simuladores complementares para equações diferenciais ordinárias, sistemas planares, sistemas discretos e fractais.",
+        dfDesc: "Visualização de campos de direções e análise de EDOs de 1ª ordem. Alta definição vetorial e integração adaptativa.",
+        ppDesc: "Plano de fase completo para sistemas planares. Essencial para o estudo qualitativo em biomatemática e sistemas dinâmicos.",
+        btnLaunchWeb2: "Acessar Web (v2.0)", btnRepo: "Repositório GitHub",
+        legacySummaryDfield: "Versão Legacy · Desktop Java 21 (v1.3)", legacySummaryPplane: "Versão Legacy · Desktop Java 21 (v1.4)",
+        legacyNote: "Mantida para estudo do código-fonte e uso offline em Java.",
+        btnDown: "Baixar", btnCode: "Código-fonte (.zip)", otherPlatforms: "Outras versões (.jar):",
+        dplaneBadge: "1D · 2D · Plano Complexo & Fractais",
+        capEyebrow: "Precisão Numérica & Didática", sec2Title: "Capacidades Analíticas",
+        f1Title: 'Motor Numérico "My Models"',
+        f1Desc: "Não se limite a modelos engessados. Nossa <em>Custom ODE Engine</em> permite inserir sistemas arbitrários não lineares. O algoritmo identifica automaticamente equilíbrios complexos e repulsores.",
+        f2Title: "Contorno por Marching Squares",
+        f2Desc: "O método das Isóclinas foi implementado utilizando algoritmos avançados de contorno vetorial. Mapeie a topologia analítica da EDO de forma interativa.",
+        f3Title: "Integração Tempo-Fase",
+        f3Desc: "Vá além do plano 2D. Abra painéis auxiliares para observar a evolução temporal exata das populações simultaneamente à órbita de fase.",
+        f4Title: "Expansão Didática Global",
+        f4Desc: "O ecossistema é totalmente internacionalizado em 11 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.",
+        langGridPrompt: "Clique em qualquer idioma para traduzir esta página instantaneamente:",
+        teaserDesc: "Simulador web interativo para sistemas dinâmicos discretos 1D, 2D e no plano complexo: diagramas de teia (Cobweb), cascatas de bifurcação, retratos de fase e Fractais &amp; Bacias de Atração (Newton, Halley, Mandelbrot e Julia — homenagem à Profa. Dra. Elizabeth Wegner Karas) em 11 idiomas.",
+        btnLaunchWeb: "Acessar Simulador Web",
+        citeTitle: "Publicação e Como Citar", citeLabel: "Citação recomendada:", citeText: CITE_TEXT_COMMON,
+        copyBib: "Copiar BibTeX", copiedBib: "Copiado!",
+        footerDev: "Desenvolvido pelo Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidade Federal do Paraná (UFPR)",
+        footerPolking: "Baseado no trabalho original (dfield e pplane) do Prof. John C. Polking (Rice University).",
+        footerLicense: 'Projeto 100% Open Source licenciado sob a <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        footerVisitors: "Visitantes:"
+      },
+      "en": {
+        pageTitle: "ODE Analysis Suite | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navTools: "Tools", navCapabilities: "Capabilities", navLanguages: "11 Languages", navCite: "How to Cite", themeToggle: "Theme",
+        heroEyebrow: "DMAT · Federal University of Paraná (UFPR)",
+        h1: "ODE Analysis Suite",
+        slogan: "Numerical, qualitative, and visual analysis of ODEs and Phase Planes.",
+        quickLaunchLabel: "Launch directly in your browser — no installation required",
+        statPaper: "Vol. 20 · 2026", statLangs: "Native languages", statOpen: "100% Open Source",
+        labReset: "Reset",
+        labHintDfield: "Click anywhere on the plane to integrate a new solution curve (RK4).",
+        labHintPplane: "Click on the phase plane to drop a new orbit toward the Van der Pol limit cycle.",
+        labHintDplane: "Click any z₀ on the Newton basin (z³ − 1 = 0) to trace its discrete orbit to a root.",
+        openFullApp: "Open full app",
+        toolsEyebrow: "Unified Web Ecosystem",
+        sec1Title: "Core Tools (Web v2.0 & v3.0)",
+        toolsSubnote: "Three complementary simulators for ordinary differential equations, planar systems, discrete dynamics, and fractals.",
+        dfDesc: "Direction fields visualization and analysis of 1st-order ODEs. High-definition vector rendering and adaptive integration.",
+        ppDesc: "Comprehensive phase plane for planar systems. Essential for qualitative study in biomathematics and dynamical systems.",
+        btnLaunchWeb2: "Launch Web (v2.0)", btnRepo: "GitHub Repository",
+        legacySummaryDfield: "Legacy Version · Java 21 Desktop (v1.3)", legacySummaryPplane: "Legacy Version · Java 21 Desktop (v1.4)",
+        legacyNote: "Kept for source-code study and offline Java use.",
+        btnDown: "Download", btnCode: "Source Code (.zip)", otherPlatforms: "Other builds (.jar):",
+        dplaneBadge: "1D · 2D · Complex Plane & Fractals",
+        capEyebrow: "Numerical Precision & Pedagogy", sec2Title: "Analytical Capabilities",
+        f1Title: '"My Models" Engine',
+        f1Desc: "Go beyond rigid templates. Our <em>Custom ODE Engine</em> allows inputting arbitrary nonlinear systems. The algorithm automatically identifies complex equilibria.",
+        f2Title: "Marching Squares Contouring",
+        f2Desc: "The Isoclines method is implemented using advanced vector contouring algorithms. Interactively map the ODE's analytical topology.",
+        f3Title: "Time-Phase Integration",
+        f3Desc: "Go beyond the 2D plane. Open auxiliary panels to observe the exact temporal evolution of populations simultaneously with the phase orbit.",
+        f4Title: "Global Educational Expansion",
+        f4Desc: "Fully internationalized across 11 languages. Includes detailed tutorial guides describing mathematical formulations.",
+        langGridPrompt: "Click any language to translate this page immediately:",
+        teaserDesc: "Interactive web simulator for 1D, 2D, and complex-plane discrete dynamical systems: cobweb diagrams, bifurcation cascades, phase portraits, and Fractals &amp; Attraction Basins (Newton, Halley, Mandelbrot &amp; Julia — tribute to Prof. Dr. Elizabeth Wegner Karas) in 11 languages.",
+        btnLaunchWeb: "Launch Web Simulator",
+        citeTitle: "Publication &amp; How to Cite", citeLabel: "Recommended citation:", citeText: CITE_TEXT_COMMON,
+        copyBib: "Copy BibTeX", copiedBib: "Copied!",
+        footerDev: "Developed by Prof. Luiz Antonio Ribeiro de Santana | DMAT - Federal University of Paraná (UFPR)",
+        footerPolking: "Based on the original work (dfield and pplane) by Prof. John C. Polking (Rice University).",
+        footerLicense: '100% Open Source project licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        footerVisitors: "Visitors:"
+      },
+      "es": {
+        pageTitle: "Suite de Análisis de EDO | dfieldX, pplaneX & dplane",
+        navTools: "Herramientas", navCapabilities: "Capacidades", navLanguages: "11 Idiomas", navCite: "Cómo Citar", themeToggle: "Tema",
+        heroEyebrow: "DMAT · Universidad Federal de Paraná (UFPR)",
+        h1: "Suite de Análisis de EDO",
+        slogan: "Análisis numérico, cualitativo y visual de EDOs y Planos de Fase.",
+        quickLaunchLabel: "Acceso directo en el navegador — sin instalación",
+        statPaper: "Vol. 20 · 2026", statLangs: "Idiomas nativos", statOpen: "100% Open Source",
+        labReset: "Reiniciar",
+        labHintDfield: "Haz clic en el plano para integrar una nueva curva solución (RK4).",
+        labHintPplane: "Haz clic en el plano de fase para trazar una órbita hacia el ciclo límite de Van der Pol.",
+        labHintDplane: "Haz clic en z₀ (z³ − 1 = 0) para ver la órbita discreta de Newton hacia la raíz.",
+        openFullApp: "Abrir completa",
+        toolsEyebrow: "Ecosistema Web Unificado",
+        sec1Title: "Herramientas Básicas (Web v2.0 & v3.0)",
+        toolsSubnote: "Tres simuladores complementarios para EDOs, sistemas planos, dinámica discreta y fractales.",
+        dfDesc: "Visualización de campos de direcciones y análisis de EDOs de 1er orden. Renderizado vectorial de alta definición.",
+        ppDesc: "Plano de fase completo para sistemas planos. Esencial para el estudio en biomatemáticas y sistemas dinámicos.",
+        btnLaunchWeb2: "Abrir Web (v2.0)", btnRepo: "Repositorio GitHub",
+        legacySummaryDfield: "Versión Legacy · Java 21 Escritorio (v1.3)", legacySummaryPplane: "Versión Legacy · Java 21 Escritorio (v1.4)",
+        legacyNote: "Mantenida para estudio del código fuente y uso sin conexión en Java.",
+        btnDown: "Descargar", btnCode: "Código Fuente (.zip)", otherPlatforms: "Otras versiones (.jar):",
+        dplaneBadge: "1D · 2D · Plano Complejo y Fractales",
+        capEyebrow: "Precisión Numérica y Didáctica", sec2Title: "Capacidades Analíticas",
+        f1Title: 'Motor Numérico "My Models"',
+        f1Desc: "Nuestra <em>Custom ODE Engine</em> permite ingresar sistemas no lineales arbitrarios. El algoritmo identifica automáticamente equilibrios complejos.",
+        f2Title: "Contorno por Marching Squares",
+        f2Desc: "El método de Isoclinas se implementa mediante algoritmos avanzados de contorno vectorial. Mapea la topología analítica de forma interactiva.",
+        f3Title: "Integración Tiempo-Fase",
+        f3Desc: "Abre paneles auxiliares para observar la evolución temporal exacta de las poblaciones simultáneamente con la órbita de fase.",
+        f4Title: "Expansión Didáctica Global",
+        f4Desc: "Totalmente internacionalizado en 11 idiomas. Incluye guías tutoriales detalladas que describen las formulaciones matemáticas.",
+        langGridPrompt: "Haz clic en cualquier idioma para traducir esta página al instante:",
+        teaserDesc: "Simulador web interactivo para sistemas dinámicos discretos 1D, 2D y en el plano complejo: diagramas Cobweb, bifurcaciones, retratos de fase y Fractales y Cuencas de Atracción (Newton, Halley, Mandelbrot y Julia — homenaje a la Profa. Dra. Elizabeth Wegner Karas) en 11 idiomas.",
+        btnLaunchWeb: "Abrir Simulador Web",
+        citeTitle: "Publicación y Cómo Citar", citeLabel: "Cita recomendada:", citeText: CITE_TEXT_COMMON,
+        copyBib: "Copiar BibTeX", copiedBib: "¡Copiado!",
+        footerDev: "Desarrollado por el Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidad Federal de Paraná (UFPR)",
+        footerPolking: "Basado en el trabajo original (dfield y pplane) del Prof. John C. Polking (Rice University).",
+        footerLicense: 'Proyecto 100% Open Source bajo licencia <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        footerVisitors: "Visitantes:"
+      },
+      "fr": {
+        pageTitle: "Suite d'Analyse d'EDO | dfieldX, pplaneX & dplane",
+        navTools: "Outils", navCapabilities: "Capacités", navLanguages: "11 Langues", navCite: "Citer", themeToggle: "Thème",
+        heroEyebrow: "DMAT · Université Fédérale du Paraná (UFPR)",
+        h1: "Suite d'Analyse d'EDO",
+        slogan: "Analyse numérique, qualitative et visuelle des EDO et des plans de phase.",
+        quickLaunchLabel: "Accès direct dans le navigateur — sans installation",
+        statPaper: "Vol. 20 · 2026", statLangs: "Langues natives", statOpen: "100% Open Source",
+        labReset: "Réinitialiser",
+        labHintDfield: "Cliquez sur le plan pour intégrer une nouvelle courbe solution (RK4).",
+        labHintPplane: "Cliquez dans le plan de phase pour tracer une orbite vers le cycle limite de Van der Pol.",
+        labHintDplane: "Cliquez sur z₀ (z³ − 1 = 0) pour suivre l’orbite discrète de Newton vers la racine.",
+        openFullApp: "Ouvrir en entier",
+        toolsEyebrow: "Écosystème Web Unifié",
+        sec1Title: "Outils Essentiels (Web v2.0 & v3.0)",
+        toolsSubnote: "Trois simulateurs complémentaires pour les EDO, systèmes plans, systèmes discrets et fractales.",
+        dfDesc: "Visualisation de champs de vecteurs et analyse d'EDO du 1er ordre. Rendu vectoriel haute définition et intégration adaptative.",
+        ppDesc: "Plan de phase complet pour les systèmes plans. Indispensable pour l'étude qualitative en biomathématiques.",
+        btnLaunchWeb2: "Ouvrir Web (v2.0)", btnRepo: "Dépôt GitHub",
+        legacySummaryDfield: "Version Legacy · Java 21 Bureau (v1.3)", legacySummaryPplane: "Version Legacy · Java 21 Bureau (v1.4)",
+        legacyNote: "Conservée pour l’étude du code source et l’usage Java hors ligne.",
+        btnDown: "Télécharger", btnCode: "Code Source (.zip)", otherPlatforms: "Autres versions (.jar):",
+        dplaneBadge: "1D · 2D · Plan Complexe & Fractales",
+        capEyebrow: "Précision Numérique & Pédagogie", sec2Title: "Capacités Analytiques",
+        f1Title: 'Moteur Numérique "My Models"',
+        f1Desc: "Notre <em>Custom ODE Engine</em> permet de saisir des systèmes non linéaires arbitraires. L'algorithme identifie automatiquement les équilibres complexes.",
+        f2Title: "Contour par Marching Squares",
+        f2Desc: "La méthode des Isoclines est implémentée à l'aide d'algorithmes de contour vectoriel avancés. Cartographiez la topologie analytique de manière interactive.",
+        f3Title: "Intégration Temps-Phase",
+        f3Desc: "Ouvrez des panneaux auxiliaires pour observer l'évolution temporelle exacte des populations simultanément à l'orbite de phase.",
+        f4Title: "Expansion Éducative Mondiale",
+        f4Desc: "Entièrement internationalisé en 11 langues. Comprend des guides tutoriels détaillés décrivant les formulations mathématiques.",
+        langGridPrompt: "Cliquez sur une langue pour traduire cette page instantanément :",
+        teaserDesc: "Simulateur web interactif pour systèmes dynamiques discrets 1D, 2D et complexes : diagrammes Cobweb, bifurcations, portraits de phase et Fractales &amp; Bassins d’Attraction (Newton, Halley, Mandelbrot et Julia — hommage à la Profe. Dr. Elizabeth Wegner Karas) en 11 langues.",
+        btnLaunchWeb: "Lancer le Simulateur Web",
+        citeTitle: "Publication et Comment Citer", citeLabel: "Citation recommandée :", citeText: CITE_TEXT_COMMON,
+        copyBib: "Copier BibTeX", copiedBib: "Copié !",
+        footerDev: "Développé par le Prof. Luiz Antonio Ribeiro de Santana | DMAT - Université Fédérale du Paraná (UFPR)",
+        footerPolking: "Basé sur le travail original (dfield et pplane) du Prof. John C. Polking (Rice University).",
+        footerLicense: 'Projet 100% Open Source sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        footerVisitors: "Visiteurs :"
+      },
+      "it": {
+        pageTitle: "Suite di Analisi di EDO | dfieldX, pplaneX & dplane",
+        navTools: "Strumenti", navCapabilities: "Capacità", navLanguages: "11 Lingue", navCite: "Come Citare", themeToggle: "Tema",
+        heroEyebrow: "DMAT · Università Federale del Paraná (UFPR)",
+        h1: "Suite di Analisi di EDO",
+        slogan: "Analisi numerica, qualitativa e visiva di EDO e Piani di Fase.",
+        quickLaunchLabel: "Accesso diretto dal browser — nessuna installazione",
+        statPaper: "Vol. 20 · 2026", statLangs: "Lingue native", statOpen: "100% Open Source",
+        labReset: "Ripristina",
+        labHintDfield: "Fai clic sul piano per integrare una nuova curva soluzione (RK4).",
+        labHintPplane: "Fai clic sul piano di fase per tracciare un'orbita verso il ciclo limite di Van der Pol.",
+        labHintDplane: "Fai clic su z₀ (z³ − 1 = 0) per seguire l'orbita discreta di Newton verso la radice.",
+        openFullApp: "Apri app completa",
+        toolsEyebrow: "Ecosistema Web Unificato",
+        sec1Title: "Strumenti Essenziali (Web v2.0 & v3.0)",
+        toolsSubnote: "Tre simulatori complementari per EDO, sistemi planari, sistemi discreti e frattali.",
+        dfDesc: "Visualizzazione di campi di direzioni e analisi di EDO del 1° ordine. Alta definizione vettoriale e integrazione adattiva.",
+        ppDesc: "Piano di fase completo per sistemi planari. Essenziale per lo studio qualitativo in biomatematica e sistemi dinamici.",
+        btnLaunchWeb2: "Apri Web (v2.0)", btnRepo: "Repository GitHub",
+        legacySummaryDfield: "Versione Legacy · Java 21 Desktop (v1.3)", legacySummaryPplane: "Versione Legacy · Java 21 Desktop (v1.4)",
+        legacyNote: "Mantenuta per studio del codice sorgente e uso offline in Java.",
+        btnDown: "Scarica", btnCode: "Codice Sorgente (.zip)", otherPlatforms: "Altre versioni (.jar):",
+        dplaneBadge: "1D · 2D · Piano Complesso & Frattali",
+        capEyebrow: "Precisione Numerica & Didattica", sec2Title: "Capacità Analitiche",
+        f1Title: 'Motore Numerico "My Models"',
+        f1Desc: "Non limitarti a modelli rigidi. La nostra <em>Custom ODE Engine</em> permette di inserire sistemi non lineari arbitrari.",
+        f2Title: "Contorno tramite Marching Squares",
+        f2Desc: "Il metodo delle Isocline è implementato utilizzando algoritmi avanzati di contorno vettoriale.",
+        f3Title: "Integrazione Tempo-Fase",
+        f3Desc: "Vai oltre il piano 2D. Apri pannelli ausiliari per osservare l'esatta evoluzione temporale delle popolazioni.",
+        f4Title: "Espansione Didattica Globale",
+        f4Desc: "L'ecosistema è completamente internazionalizzato in 11 lingue.",
+        langGridPrompt: "Fai clic su una lingua per tradurre subito questa pagina:",
+        teaserDesc: "Simulatore web interattivo per sistemi dinamici discreti 1D, 2D e nel piano complesso: diagrammi Cobweb, biforcazioni, ritratti di fase e Frattali e Bacini di Attrazione (Newton, Halley, Mandelbrot e Julia — omaggio alla Prof.ssa Dr. Elizabeth Wegner Karas) in 11 lingue.",
+        btnLaunchWeb: "Apri Simulatore Web",
+        citeTitle: "Pubblicazione e Come Citare", citeLabel: "Citazione consigliata:", citeText: CITE_TEXT_COMMON,
+        copyBib: "Copia BibTeX", copiedBib: "Copiato!",
+        footerDev: "Sviluppato dal Prof. Luiz Antonio Ribeiro de Santana | DMAT - Università Federale del Paraná (UFPR)",
+        footerPolking: "Basato sul lavoro originale (dfield e pplane) del Prof. John C. Polking (Rice University).",
+        footerLicense: 'Progetto 100% Open Source con licenza <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        footerVisitors: "Visitatori:"
+      },
+      "de": {
+        pageTitle: "DGL-Analyse-Suite | dfieldX, pplaneX & dplane",
+        navTools: "Werkzeuge", navCapabilities: "Funktionen", navLanguages: "11 Sprachen", navCite: "Zitieren", themeToggle: "Design",
+        heroEyebrow: "DMAT · Bundesuniversität von Paraná (UFPR)",
+        h1: "DGL-Analyse-Suite",
+        slogan: "Numerische, qualitative und visuelle Analyse von DGLs und Phasenporträts.",
+        quickLaunchLabel: "Direkt im Browser starten — keine Installation nötig",
+        statPaper: "Vol. 20 · 2026", statLangs: "Sprachen", statOpen: "100% Open Source",
+        labReset: "Zurücksetzen",
+        labHintDfield: "Klicken Sie in die Ebene, um eine neue Lösungskurve (RK4) zu integrieren.",
+        labHintPplane: "Klicken Sie in die Phasenebene, um einen Orbit zum Van-der-Pol-Grenzzyklus zu starten.",
+        labHintDplane: "Klicken Sie auf z₀ (z³ − 1 = 0), um die diskrete Newton-Iteration zur Nullstelle zu sehen.",
+        openFullApp: "Vollversion öffnen",
+        toolsEyebrow: "Einheitliches Web-Ökosystem",
+        sec1Title: "Kernwerkzeuge (Web v2.0 & v3.0)",
+        toolsSubnote: "Drei komplementäre Simulatoren für gewöhnliche DGLs, planare Systeme, diskrete Dynamik und Fraktale.",
+        dfDesc: "Visualisierung von Richtungsfeldern und Analyse von DGLs 1. Ordnung. Hochauflösendes Vektor-Rendering und adaptive Integration.",
+        ppDesc: "Umfassendes Phasenporträt für planare Systeme. Unverzichtbar für das qualitative Studium in Biomathematik.",
+        btnLaunchWeb2: "Web öffnen (v2.0)", btnRepo: "GitHub-Repository",
+        legacySummaryDfield: "Legacy-Version · Java 21 Desktop (v1.3)", legacySummaryPplane: "Legacy-Version · Java 21 Desktop (v1.4)",
+        legacyNote: "Für Quellcode-Studium und Offline-Nutzung in Java erhalten.",
+        btnDown: "Herunterladen", btnCode: "Quellcode (.zip)", otherPlatforms: "Weitere Versionen (.jar):",
+        dplaneBadge: "1D · 2D · Komplexe Ebene & Fraktale",
+        capEyebrow: "Numerische Präzision & Didaktik", sec2Title: "Analytische Fähigkeiten",
+        f1Title: '"My Models" Engine',
+        f1Desc: "Gehen Sie über starre Vorlagen hinaus. Unsere <em>Custom ODE Engine</em> ermöglicht die Eingabe beliebiger nichtlinearer Systeme.",
+        f2Title: "Marching Squares Konturierung",
+        f2Desc: "Die Isoklinen-Methode wird mit fortschrittlichen Vektorkontur-Algorithmen implementiert.",
+        f3Title: "Zeit-Phasen-Integration",
+        f3Desc: "Gehen Sie über die 2D-Ebene hinaus. Öffnen Sie Hilfspanels, um die genaue zeitliche Entwicklung von Populationen zu beobachten.",
+        f4Title: "Globale didaktische Erweiterung",
+        f4Desc: "Das Ökosystem ist in 11 Sprachen vollständig internationalisiert.",
+        langGridPrompt: "Klicken Sie auf eine Sprache, um diese Seite sofort zu übersetzen:",
+        teaserDesc: "Interaktiver Web-Simulator für diskrete dynamische Systeme in 1D, 2D und der komplexen Ebene: Cobweb-Diagramme, Bifurkationen, Phasenporträts sowie Fraktale &amp; Einzugsgebiete (Newton, Halley, Mandelbrot &amp; Julia — Hommage an Prof. Dr. Elizabeth Wegner Karas) in 11 Sprachen.",
+        btnLaunchWeb: "Web-Simulator starten",
+        citeTitle: "Publikation &amp; Zitierweise", citeLabel: "Empfohlene Zitierweise:", citeText: CITE_TEXT_COMMON,
+        copyBib: "BibTeX kopieren", copiedBib: "Kopiert!",
+        footerDev: "Entwickelt von Prof. Luiz Antonio Ribeiro de Santana | DMAT - Bundesuniversität von Paraná (UFPR)",
+        footerPolking: "Basierend auf der ursprünglichen Arbeit (dfield und pplane) von Prof. John C. Polking (Rice University).",
+        footerLicense: '100% Open Source Projekt lizenziert unter <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        footerVisitors: "Besucher:"
+      },
+      "ru": {
+        pageTitle: "Пакет Анализа ОДУ | dfieldX, pplaneX & dplane",
+        navTools: "Инструменты", navCapabilities: "Возможности", navLanguages: "11 языков", navCite: "Цитирование", themeToggle: "Тема",
+        heroEyebrow: "DMAT · Федеральный университет Параны (UFPR)",
+        h1: "Пакет Анализа ОДУ",
+        slogan: "Численный, качественный и визуальный анализ ОДУ и фазовых плоскостей.",
+        quickLaunchLabel: "Запуск прямо в браузере — без установки",
+        statPaper: "Том 20 · 2026", statLangs: "Языков интерфейса", statOpen: "100% Open Source",
+        labReset: "Сбросить",
+        labHintDfield: "Нажмите на плоскость, чтобы построить новую интегральную кривую (RK4).",
+        labHintPplane: "Нажмите на фазовую плоскость, чтобы запустить орбиту к предельному циклу Ван дер Поля.",
+        labHintDplane: "Нажмите на z₀ (z³ − 1 = 0), чтобы увидеть дискретную орбиту метода Ньютона.",
+        openFullApp: "Открыть полностью",
+        toolsEyebrow: "Единая Веб-Экосистема",
+        sec1Title: "Основные Инструменты (Web v2.0 & v3.0)",
+        toolsSubnote: "Три взаимодополняющих симулятора для ОДУ, планарных систем, дискретной динамики и фракталов.",
+        dfDesc: "Визуализация полей направлений и анализ ОДУ 1-го порядка. Векторный рендеринг высокого разрешения.",
+        ppDesc: "Комплексная фазовая плоскость для планарных систем. Незаменим для качественного изучения в биоматематике.",
+        btnLaunchWeb2: "Открыть Web (v2.0)", btnRepo: "Репозиторий GitHub",
+        legacySummaryDfield: "Legacy-версия · Java 21 Desktop (v1.3)", legacySummaryPplane: "Legacy-версия · Java 21 Desktop (v1.4)",
+        legacyNote: "Сохранена для изучения исходного кода и офлайн-работы в Java.",
+        btnDown: "Скачать", btnCode: "Исходный код (.zip)", otherPlatforms: "Другие сборки (.jar):",
+        dplaneBadge: "1D · 2D · Комплексная плоскость и Фракталы",
+        capEyebrow: "Численная точность и педагогика", sec2Title: "Аналитические Возможности",
+        f1Title: 'Движок "My Models"',
+        f1Desc: "Выйдите за рамки жестких шаблонов. Наш <em>Custom ODE Engine</em> позволяет вводить произвольные нелинейные системы.",
+        f2Title: "Контурирование Marching Squares",
+        f2Desc: "Метод изоклин реализован с использованием передовых алгоритмов векторного контурирования.",
+        f3Title: "Интеграция Время-Фаза",
+        f3Desc: "Откройте вспомогательные панели, чтобы наблюдать точную временную эволюцию популяций одновременно с фазовой орбитой.",
+        f4Title: "Глобальное Дидактическое Расширение",
+        f4Desc: "Экосистема полностью интернационализирована на 11 языков.",
+        langGridPrompt: "Нажмите на любой язык, чтобы мгновенно перевести страницу:",
+        teaserDesc: "Интерактивный веб-симулятор дискретных динамических систем 1D, 2D и на комплексной плоскости: диаграммы Ламерея (Cobweb), бифуркации, фазовые портреты, а также Фракталы и бассейны притяжения (Ньютон, Галлей, Мандельброт и Жюлиа — посвящается проф. Элизабет Вегнер Карас) на 11 языках.",
+        btnLaunchWeb: "Открыть веб-симулятор",
+        citeTitle: "Публикация и Цитирование", citeLabel: "Рекомендуемое цитирование:", citeText: CITE_TEXT_COMMON,
+        copyBib: "Копировать BibTeX", copiedBib: "Скопировано!",
+        footerDev: "Разработано проф. Луисом Антонио Рибейро де Сантана | DMAT - Федеральный университет Параны (UFPR)",
+        footerPolking: "Основано на оригинальной работе (dfield и pplane) проф. Джона Ч. Полкинга (Rice University).",
+        footerLicense: '100% Open Source проект под лицензией <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        footerVisitors: "Посетители:"
+      },
+      "bg": {
+        pageTitle: "Пакет за Анализ на ОДУ | dfieldX, pplaneX & dplane",
+        navTools: "Инструменти", navCapabilities: "Възможности", navLanguages: "11 езика", navCite: "Цитиране", themeToggle: "Тема",
+        heroEyebrow: "DMAT · Федерален университет на Парана (UFPR)",
+        h1: "Пакет за Анализ на ОДУ",
+        slogan: "Числено, качествено и визуално анализиране на ОДУ и фазови равнини.",
+        quickLaunchLabel: "Директен достъп в браузъра — без инсталация",
+        statPaper: "Том 20 · 2026", statLangs: "Езика", statOpen: "100% Open Source",
+        labReset: "Нулиране",
+        labHintDfield: "Кликнете в равнината, за да интегрирате нова интегрална крива (RK4).",
+        labHintPplane: "Кликнете във фазовата равнина, за да проследите орбита към граничния цикъл на Ван дер Пол.",
+        labHintDplane: "Кликнете върху z₀ (z³ − 1 = 0), за да проследите дискретната орбита на Нютон.",
+        openFullApp: "Отвори пълната версия",
+        toolsEyebrow: "Единна уеб екосистема",
+        sec1Title: "Основни Инструменти (Web v2.0 & v3.0)",
+        toolsSubnote: "Три допълващи се симулатора за ОДУ, планарни системи, дискретни системи и фрактали.",
+        dfDesc: "Визуализация на полета от направления и анализ на ОДУ от 1-ви ред.",
+        ppDesc: "Изчерпателна фазова равнина за планарни системи. От съществено значение за качествено изследване в биоматематиката.",
+        btnLaunchWeb2: "Отвори Web (v2.0)", btnRepo: "GitHub хранилище",
+        legacySummaryDfield: "Legacy версия · Java 21 Desktop (v1.3)", legacySummaryPplane: "Legacy версия · Java 21 Desktop (v1.4)",
+        legacyNote: "Запазена за изучаване на изходния код и офлайн работа с Java.",
+        btnDown: "Изтегли", btnCode: "Изходен код (.zip)", otherPlatforms: "Други версии (.jar):",
+        dplaneBadge: "1D · 2D · Комплексна равнина и Фрактали",
+        capEyebrow: "Числена прецизност и дидактика", sec2Title: "Аналитични Възможности",
+        f1Title: 'Двигател "My Models"',
+        f1Desc: "Нашият <em>Custom ODE Engine</em> позволява въвеждане на произволни нелинейни системи.",
+        f2Title: "Контуриране чрез Marching Squares",
+        f2Desc: "Методът на изоклините е внедрен с помощта на усъвършенствани алгоритми за векторно контуриране.",
+        f3Title: "Интеграция Време-Фаза",
+        f3Desc: "Отворете допълнителни панели, за да наблюдавате точната времева еволюция на популациите.",
+        f4Title: "Глобално Дидактично Разширение",
+        f4Desc: "Екосистемата е напълно интернационализирана на 11 езика.",
+        langGridPrompt: "Кликнете върху език, за да преведете страницата незабавно:",
+        teaserDesc: "Интерактивен уеб симулатор за дискретни динамични системи в 1D, 2D и комплексната равнина: диаграми Cobweb, бифуркации, фазови портрети и Фрактали и басейни на привличане (Нютон, Халей, Манделброт и Жулиа — в чест на проф. Елизабет Вегнер Карас) на 11 езика.",
+        btnLaunchWeb: "Отвори уеб симулатора",
+        citeTitle: "Публикация и Цитиране", citeLabel: "Препоръчително цитиране:", citeText: CITE_TEXT_COMMON,
+        copyBib: "Копирай BibTeX", copiedBib: "Копирано!",
+        footerDev: "Разработено от проф. Луис Антонио Рибейро де Сантана | DMAT - Федерален университет на Парана (UFPR)",
+        footerPolking: "Основано на оригиналната работа (dfield и pplane) на проф. Джон Ч. Полкинг (Rice University).",
+        footerLicense: '100% Open Source проект, лицензиран под <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        footerVisitors: "Посетители:"
+      },
+      "uk": {
+        pageTitle: "Пакет Аналізу ЗДУ | dfieldX, pplaneX & dplane",
+        navTools: "Інструменти", navCapabilities: "Можливості", navLanguages: "11 мов", navCite: "Цитування", themeToggle: "Тема",
+        heroEyebrow: "DMAT · Федеральний університет Парани (UFPR)",
+        h1: "Пакет Аналізу ЗДУ",
+        slogan: "Чисельний, якісний та візуальний аналіз ЗДУ та фазових площин.",
+        quickLaunchLabel: "Запуск прямо в браузері — без встановлення",
+        statPaper: "Том 20 · 2026", statLangs: "Мов інтерфейсу", statOpen: "100% Open Source",
+        labReset: "Скинути",
+        labHintDfield: "Натисніть на площину, щоб інтегрувати нову криву розв'язку (RK4).",
+        labHintPplane: "Натисніть на фазову площину, щоб запустити орбіту до граничного циклу Ван дер Поля.",
+        labHintDplane: "Натисніть на z₀ (z³ − 1 = 0), щоб простежити дискретну орбіту методу Ньютона.",
+        openFullApp: "Відкрити повністю",
+        toolsEyebrow: "Єдина веб-екосистема",
+        sec1Title: "Основні Інструменти (Web v2.0 & v3.0)",
+        toolsSubnote: "Три взаємодоповнюючі симулятори для ЗДУ, планарних систем, дискретної динаміки та фракталів.",
+        dfDesc: "Візуалізація полів напрямків та аналіз ЗДУ 1-го порядку.",
+        ppDesc: "Комплексна фазова площина для планарних систем. Необхідно для якісного вивчення в біоматематиці.",
+        btnLaunchWeb2: "Відкрити Web (v2.0)", btnRepo: "Репозиторій GitHub",
+        legacySummaryDfield: "Legacy-версія · Java 21 Desktop (v1.3)", legacySummaryPplane: "Legacy-версія · Java 21 Desktop (v1.4)",
+        legacyNote: "Збережена для вивчення вихідного коду та офлайн-роботи в Java.",
+        btnDown: "Завантажити", btnCode: "Вихідний код (.zip)", otherPlatforms: "Інші збірки (.jar):",
+        dplaneBadge: "1D · 2D · Комплексна площина та Фрактали",
+        capEyebrow: "Чисельна точність та дидактика", sec2Title: "Аналітичні Можливості",
+        f1Title: 'Рушій "My Models"',
+        f1Desc: "Наш <em>Custom ODE Engine</em> дозволяє вводити довільні нелінійні системи.",
+        f2Title: "Контурування Marching Squares",
+        f2Desc: "Метод ізоклін реалізовано за допомогою передових алгоритмів векторного контурування.",
+        f3Title: "Інтеграція Час-Фаза",
+        f3Desc: "Відкрийте допоміжні панелі, щоб спостерігати точну часову еволюцію популяцій.",
+        f4Title: "Глобальне Дидактичне Розширення",
+        f4Desc: "Екосистема повністю інтернаціоналізована на 11 мов.",
+        langGridPrompt: "Натисніть на будь-яку мову, щоб миттєво перекласти сторінку:",
+        teaserDesc: "Інтерактивний вебсимулятор дискретних динамічних систем 1D, 2D та на комплексній площині: діаграми Cobweb, біфуркації, фазові портрети, а також Фрактали та басейни притягання (Ньютон, Галлей, Мандельброт і Жуліа — присвячено проф. Елізабет Вегнер Карас) 11 мовами.",
+        btnLaunchWeb: "Відкрити веб-симулятор",
+        citeTitle: "Публікація та Цитування", citeLabel: "Рекомендоване цитування:", citeText: CITE_TEXT_COMMON,
+        copyBib: "Копіювати BibTeX", copiedBib: "Скопійовано!",
+        footerDev: "Розроблено проф. Луїсом Антоніо Рібейро де Сантана | DMAT - Федеральний університет Парани (UFPR)",
+        footerPolking: "Засновано на оригінальній роботі (dfield та pplane) проф. Джона Ч. Полкінга (Rice University).",
+        footerLicense: '100% Open Source проект за ліцензією <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        footerVisitors: "Відвідувачі:"
+      },
+      "ja": {
+        pageTitle: "常微分方程式（ODE）解析スイート | dfieldX, pplaneX & dplane",
+        navTools: "ツール", navCapabilities: "解析機能", navLanguages: "11 言語", navCite: "引用方法", themeToggle: "テーマ",
+        heroEyebrow: "DMAT · パラナ連邦大学（UFPR）",
+        h1: "常微分方程式（ODE）解析スイート",
+        slogan: "常微分方程式と相平面の数値・定性・視覚的解析。",
+        quickLaunchLabel: "インストール不要・ブラウザから直接起動",
+        statPaper: "第20巻 · 2026", statLangs: "対応言語", statOpen: "100% オープンソース",
+        labReset: "リセット",
+        labHintDfield: "平面上をクリックすると新しい解曲線（RK4）を積分描画します。",
+        labHintPplane: "相平面をクリックするとファン・デル・ポール極限閉軌道への軌跡を描画します。",
+        labHintDplane: "z₀（z³ − 1 = 0）をクリックするとニュートン法の離散軌道を描画します。",
+        openFullApp: "フル版を開く",
+        toolsEyebrow: "統合 Web エコシステム",
+        sec1Title: "主要ツール（Web v2.0 & v3.0）",
+        toolsSubnote: "常微分方程式、平面力学系、離散力学系とフラクタルのための3つのシミュレータ。",
+        dfDesc: "1階常微分方程式の方向場可視化と解析。高精細ベクター描画と適応型数値積分に対応。",
+        ppDesc: "平面系向けの完全な相平面ツール。数理生物学や力学系の定性解析に不可欠です。",
+        btnLaunchWeb2: "Web版を開く (v2.0)", btnRepo: "GitHub リポジトリ",
+        legacySummaryDfield: "Legacy版 · Java 21 デスクトップ (v1.3)", legacySummaryPplane: "Legacy版 · Java 21 デスクトップ (v1.4)",
+        legacyNote: "ソースコード学習およびオフラインJava利用のために維持しています。",
+        btnDown: "ダウンロード", btnCode: "ソースコード（.zip）", otherPlatforms: "その他のビルド（.jar）：",
+        dplaneBadge: "1D · 2D · 複素平面＆フラクタル",
+        capEyebrow: "数値精度と教育設計", sec2Title: "解析機能",
+        f1Title: "「My Models」数値エンジン",
+        f1Desc: "固定テンプレートを超えて、任意の非線形システムを入力できます。アルゴリズムが複雑な平衡点を自動検出します。",
+        f2Title: "Marching Squares 等高線描画",
+        f2Desc: "等傾線法を高度なベクター等高線アルゴリズムで実装し、ODE の解析的位相構造を対話的にマッピングします。",
+        f3Title: "時間・位相の同時積分",
+        f3Desc: "2次元相平面にとどまらず、補助パネルで相軌道と同時に個体群などの時間変化を精密に観察できます。",
+        f4Title: "グローバルな教育展開",
+        f4Desc: "11 言語に完全対応。数理モデルを解説する詳細なチュートリアルガイドを備えています。",
+        langGridPrompt: "言語をクリックするとページ全体が即座に切り替わります：",
+        teaserDesc: "1D・2D および複素平面上の離散力学系インタラクティブ Web シミュレータ：クモの巣図法、分岐カスケード、位相図、フラクタルと吸引領域（ニュートン法・ハレー法・マンデルブロ・ジュリア集合 — Elizabeth Wegner Karas 教授へのオマージュ）を 11 言語で収録。",
+        btnLaunchWeb: "Web シミュレータを開く",
+        citeTitle: "論文と引用方法", citeLabel: "推奨される引用：", citeText: CITE_TEXT_COMMON,
+        copyBib: "BibTeX をコピー", copiedBib: "コピーしました！",
+        footerDev: "開発：Luiz Antonio Ribeiro de Santana 教授 | DMAT - パラナ連邦大学（UFPR）",
+        footerPolking: "John C. Polking 教授（ライス大学）によるオリジナル作品（dfield および pplane）に基づいています。",
+        footerLicense: '<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a> に基づく 100% オープンソースプロジェクトです。',
+        footerVisitors: "訪問者数:"
+      },
+      "zh": {
+        pageTitle: "常微分方程（ODE）分析套件 | dfieldX, pplaneX & dplane",
+        navTools: "工具", navCapabilities: "分析能力", navLanguages: "11 种语言", navCite: "引用方式", themeToggle: "主题",
+        heroEyebrow: "DMAT · 巴拉那联邦大学（UFPR）",
+        h1: "常微分方程（ODE）分析套件",
+        slogan: "常微分方程与相平面的数值、定性与可视化分析。",
+        quickLaunchLabel: "浏览器直接运行 — 无需安装",
+        statPaper: "第20卷 · 2026", statLangs: "支持语言", statOpen: "100% 开源",
+        labReset: "重置",
+        labHintDfield: "点击平面任意位置即可使用 RK4 积分绘制新的解曲线。",
+        labHintPplane: "点击相平面任意位置，观察轨线收敛至范德波尔极限环。",
+        labHintDplane: "点击牛顿吸引盆中的 z₀（z³ − 1 = 0），追踪离散迭代轨道至根。",
+        openFullApp: "打开完整版",
+        toolsEyebrow: "统一 Web 生态系统",
+        sec1Title: "核心工具（Web v2.0 & v3.0）",
+        toolsSubnote: "三款互补模拟器，覆盖常微分方程、平面系统、离散动力系统与分形。",
+        dfDesc: "一阶常微分方程方向场可视化与分析，支持高清晰度矢量渲染与自适应积分。",
+        ppDesc: "面向平面系统的完整相平面工具，是数学生物学与动力系统定性分析的重要工具。",
+        btnLaunchWeb2: "打开 Web 版 (v2.0)", btnRepo: "GitHub 仓库",
+        legacySummaryDfield: "Legacy 版本 · Java 21 桌面版 (v1.3)", legacySummaryPplane: "Legacy 版本 · Java 21 桌面版 (v1.4)",
+        legacyNote: "保留用于源代码学习和 Java 离线使用。",
+        btnDown: "下载", btnCode: "源代码（.zip）", otherPlatforms: "其他构建版本（.jar）：",
+        dplaneBadge: "1D · 2D · 复平面与分形",
+        capEyebrow: "数值精度与教学设计", sec2Title: "分析能力",
+        f1Title: "“My Models”数值引擎",
+        f1Desc: "突破固定模板限制，支持输入任意非线性系统，算法可自动识别复杂平衡点。",
+        f2Title: "Marching Squares 等值线轮廓",
+        f2Desc: "采用先进矢量等值线算法实现等倾线方法，交互式呈现 ODE 的解析拓扑结构。",
+        f3Title: "时间—相平面联合积分",
+        f3Desc: "超越二维相平面，打开辅助面板即可在观察相轨线的同时查看时间演化过程。",
+        f4Title: "全球教学拓展",
+        f4Desc: "全面支持 11 种语言，配备详细教程指南说明数学建模公式。",
+        langGridPrompt: "点击任意语言即可立即切换整页语言：",
+        teaserDesc: "适用于 1D、2D 及复平面离散动力系统的交互式网页模拟器：包含蛛网图、分岔级联、相图以及分形与吸引盆（牛顿法、哈雷法、曼德博与朱利亚集合——致敬 Elizabeth Wegner Karas 教授），支持 11 种语言。",
+        btnLaunchWeb: "打开 Web 模拟器",
+        citeTitle: "发表论文与引用方式", citeLabel: "推荐引用：", citeText: CITE_TEXT_COMMON,
+        copyBib: "复制 BibTeX", copiedBib: "已复制！",
+        footerDev: "由 Luiz Antonio Ribeiro de Santana 教授开发 | DMAT - 巴拉那联邦大学（UFPR）",
+        footerPolking: "基于莱斯大学 John C. Polking 教授的原始工作（dfield 与 pplane）。",
+        footerLicense: '采用 <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a> 协议许可的 100% 开源项目。',
+        footerVisitors: "访问量："
+      }
+    };
+
+    let currentLang = "pt-br";
+    let heroMode = "dfield";
+
+    function isLightMode() {
+      return document.documentElement.getAttribute("data-theme") === "light";
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem("suite-edo-theme", theme); } catch {}
+      document.getElementById("themeIcon").textContent = theme === "light" ? "☾" : "☀";
+      redrawAllCanvases();
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      setTheme(isLightMode() ? "dark" : "light");
+    });
+
+    function getCanvasPalette() {
+      return isLightMode() ? {
+        bg: "#ffffff", axis: "#cbd5e1", vector: "rgba(71, 85, 105, 0.42)",
+        teal: "#0f766e", blue: "#1d4ed8", rose: "#be123c", amber: "#b45309",
+        orbitA: "#0f766e", orbitB: "#1d4ed8", orbitC: "#be123c", orbitUser: "#b45309",
+        eqStroke: "#0f172a", eqFill: "#ffffff"
+      } : {
+        bg: "#131820", axis: "#334155", vector: "rgba(148, 163, 184, 0.42)",
+        teal: "#2dd4bf", blue: "#60a5fa", rose: "#fb7185", amber: "#fbbf24",
+        orbitA: "#2dd4bf", orbitB: "#60a5fa", orbitC: "#fb7185", orbitUser: "#fbbf24",
+        eqStroke: "#e6edf3", eqFill: "#131820"
+      };
+    }
+
+    function setupLegacyDownloads() {
+      const ua = navigator.userAgent.toLowerCase();
+      let detected = "win";
+      if (ua.includes("mac")) detected = "mac-arm64";
+      else if (ua.includes("linux")) detected = "linux";
+
+      const platforms = [
+        { key: "win",       label: "Windows",               suffix: "-win.jar" },
+        { key: "linux",     label: "Linux",                 suffix: "-linux.jar" },
+        { key: "mac-arm64", label: "macOS (Apple Silicon)", suffix: "-mac-arm64.jar" },
+        { key: "mac-intel", label: "macOS (Intel)",         suffix: "-mac-intel.jar" }
+      ];
+      const configs = [
+        { tool: "dfieldX", repo: "dfieldX",     prefix: "dfieldX", linkId: "dl-legacy-dfieldX" },
+        { tool: "pplaneX", repo: "pplane-java", prefix: "pplaneX", linkId: "dl-legacy-pplaneX" }
+      ];
+      const primary = platforms.find(p => p.key === detected) || platforms[0];
+      const others = platforms.filter(p => p.key !== primary.key);
+
+      configs.forEach(cfg => {
+        const mainLink = document.getElementById(cfg.linkId);
+        if (mainLink) {
+          mainLink.href = `https://github.com/lars29-ufpr/${cfg.repo}/releases/latest/download/${cfg.prefix}${primary.suffix}`;
+          const osSpan = mainLink.querySelector(".os-label");
+          if (osSpan) osSpan.textContent = primary.label;
         }
-
-        async function detectOS() {
-            const target = await getPlatformTarget();
-
-            if (target.os === "Windows") {
-                const flagsToGlobe = {
-                    "🇧🇷": "🌐", "🇺🇸": "🌐", "🇪🇸": "🌐",
-                    "🇫🇷": "🌐", "🇮🇹": "🌐", "🇩🇪": "🌐",
-                    "🇷🇺": "🌐", "🇧🇬": "🌐", "🇺🇦": "🌐", "🇯🇵": "🌐", "🇨🇳": "🌐"
-                };
-                document.querySelectorAll("#langSelect option").forEach(opt => {
-                    for (const flag in flagsToGlobe) {
-                        opt.innerText = opt.innerText.replace(flag, flagsToGlobe[flag]);
-                    }
-                });
-            }
-
-            const temurinLink = document.querySelector(".java-req a");
-            const linuxCmdBox = document.getElementById("linux-java-cmd");
-            if (temurinLink) {
-                if (target.temurinOs === "windows" || target.temurinOs === "mac") {
-                    temurinLink.href = `https://api.adoptium.net/v3/installer/latest/21/ga/${target.temurinOs}/${target.temurinArch}/jre/hotspot/normal/eclipse`;
-                    temurinLink.removeAttribute("target");
-                } else if (target.temurinOs === "linux") {
-                    temurinLink.href = `https://api.adoptium.net/v3/binary/latest/21/ga/linux/${target.temurinArch}/jre/hotspot/normal/eclipse`;
-                    temurinLink.removeAttribute("target");
-                } else {
-                    temurinLink.href = "https://adoptium.net/";
-                }
-            }
-            if (typeof linuxCmdBox !== "undefined" && linuxCmdBox) {
-                linuxCmdBox.style.display = (target.temurinOs === "linux") ? "block" : "none";
-            }
-
-            const currentLang = document.getElementById("langSelect") ? document.getElementById("langSelect").value : "pt-br";
-            const mobileText = (dict[currentLang] && dict[currentLang].btnMobile) || "Disponível para Desktop";
-
-            document.querySelectorAll("a[data-repo]").forEach(btn => {
-                const repo = btn.getAttribute("data-repo");
-                const prefix = btn.getAttribute("data-prefix");
-                const osSpan = btn.querySelector(".os-name");
-
-                if (target.os === "Mobile") {
-                    btn.innerHTML = `<span data-i18n="btnMobile">${mobileText}</span>`;
-                    btn.style.opacity = "0.6";
-                    btn.style.pointerEvents = "none";
-                    btn.removeAttribute("href");
-                } else {
-                    btn.style.opacity = "";
-                    btn.style.pointerEvents = "";
-                    btn.href = `https://github.com/lars29-ufpr/${repo}/releases/latest/download/${prefix}-${target.suffix}.jar`;
-                    if (osSpan) {
-                        osSpan.innerText = target.os;
-                    }
-                }
-            });
+        const otherBox = document.querySelector(`.legacy-others[data-tool="${cfg.tool}"]`);
+        if (otherBox) {
+          otherBox.innerHTML = others.map(p =>
+            `<a href="https://github.com/lars29-ufpr/${cfg.repo}/releases/latest/download/${cfg.prefix}${p.suffix}">${p.label}</a>`
+          ).join("");
         }
+      });
+    }
 
-        function copyBibtex() {
-            const pre = document.getElementById("bibtexBlock");
-            const btn = document.getElementById("copyBibBtn");
-            if (!pre || !btn || !navigator.clipboard) return;
-            const lang = document.getElementById("langSelect")?.value || "pt-br";
-            const originalLabel = dict[lang]?.copyBib || btn.innerText;
-            const copiedLabel = dict[lang]?.copiedBib || "Copied!";
-            navigator.clipboard.writeText(pre.innerText).then(() => {
-                btn.innerText = copiedLabel;
-                setTimeout(() => { btn.innerText = originalLabel; }, 1800);
-            }).catch(() => {});
+    function renderLangGrid() {
+      const grid = document.getElementById("langPillGrid");
+      grid.innerHTML = LANG_META.map(item => `
+        <button type="button" data-lang-pick="${item.code}" class="lang-pill${item.code === currentLang ? " active" : ""}">
+          <span aria-hidden="true">${item.flag}</span>
+          <span>${item.native}</span>
+        </button>
+      `).join("");
+      grid.querySelectorAll("[data-lang-pick]").forEach(btn => {
+        btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang-pick")));
+      });
+    }
+
+    function updateHeroModeLabels() {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS["pt-br"];
+      const eqEl = document.getElementById("heroEqLabel");
+      const hintEl = document.getElementById("heroHintText");
+      const openLink = document.getElementById("heroOpenFullLink");
+      if (heroMode === "dfield") {
+        eqEl.textContent = "y' = y(1 − y/2) − 0.35 sin(x)";
+        hintEl.textContent = dict.labHintDfield;
+        openLink.href = "https://lars29-ufpr.github.io/dfieldX/";
+      } else if (heroMode === "pplane") {
+        eqEl.textContent = "x' = y,  y' = 0.8(1 − x²)y − x";
+        hintEl.textContent = dict.labHintPplane;
+        openLink.href = "https://lars29-ufpr.github.io/pplaneX-web/";
+      } else {
+        eqEl.textContent = "zₙ₊₁ = zₙ − (zₙ³ − 1)/(3zₙ²)";
+        hintEl.textContent = dict.labHintDplane;
+        openLink.href = "https://lars29-ufpr.github.io/dplane/";
+      }
+    }
+
+    function applyLanguage(lang) {
+      if (!TRANSLATIONS[lang]) lang = "pt-br";
+      currentLang = lang;
+      try { localStorage.setItem("suite-edo-lang", lang); } catch {}
+      const dict = TRANSLATIONS[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.pageTitle;
+      const select = document.getElementById("langSelect");
+      if (select.value !== lang) select.value = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      updateHeroModeLabels();
+      renderLangGrid();
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => applyLanguage(e.target.value));
+
+    document.getElementById("copyBibBtn").addEventListener("click", async () => {
+      const text = document.getElementById("bibtexBlock").textContent;
+      const label = document.getElementById("copyBibLabel");
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS["pt-br"];
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      label.textContent = dict.copiedBib;
+      setTimeout(() => { label.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS["pt-br"]).copyBib; }, 1800);
+    });
+
+    // Mathematical Canvas Engine
+    function prepCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(10, Math.round(rect.width));
+      const h = Math.max(10, Math.round(rect.height));
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function makeMapper(w, h, xMin, xMax, yMin, yMax, pad = 16) {
+      return {
+        toX: x => pad + ((x - xMin) / (xMax - xMin)) * (w - 2 * pad),
+        toY: y => h - pad - ((y - yMin) / (yMax - yMin)) * (h - 2 * pad),
+        fromX: px => xMin + ((px - pad) / (w - 2 * pad)) * (xMax - xMin),
+        fromY: py => yMin + ((h - pad - py) / (h - 2 * pad)) * (yMax - yMin)
+      };
+    }
+
+    function drawAxes(ctx, w, h, m, pal) {
+      ctx.save();
+      ctx.strokeStyle = pal.axis;
+      ctx.lineWidth = 1;
+      const x0 = m.toX(0), y0 = m.toY(0);
+      if (y0 >= 0 && y0 <= h) { ctx.beginPath(); ctx.moveTo(10, y0); ctx.lineTo(w - 10, y0); ctx.stroke(); }
+      if (x0 >= 0 && x0 <= w) { ctx.beginPath(); ctx.moveTo(x0, 10); ctx.lineTo(x0, h - 10); ctx.stroke(); }
+      ctx.restore();
+    }
+
+    const heroSeeds = {
+      dfield: [
+        { x: -3.2, y: 0.25, user: false },
+        { x: -3.2, y: 1.15, user: false },
+        { x: -3.2, y: 2.65, user: false },
+        { x: -2.0, y: -0.35, user: false }
+      ],
+      pplane: [
+        { x: 0.28, y: 0.15, user: false },
+        { x: 2.9, y: 1.9, user: false },
+        { x: -2.8, y: -1.7, user: false }
+      ],
+      dplane: [{ x: -0.18, y: 0.85, user: false }]
+    };
+    const defaultHeroSeeds = JSON.parse(JSON.stringify(heroSeeds));
+    let newtonCache = { key: "", canvas: null };
+
+    function renderNewtonFractal(w, h, light) {
+      const key = `${w}x${h}-${light ? "L" : "D"}`;
+      if (newtonCache.key === key && newtonCache.canvas) return newtonCache.canvas;
+      const off = document.createElement("canvas");
+      off.width = w; off.height = h;
+      const ctx = off.getContext("2d");
+      const img = ctx.createImageData(w, h);
+      const data = img.data;
+      const roots = [{ r: 1, i: 0 }, { r: -0.5, i: Math.sqrt(3) / 2 }, { r: -0.5, i: -Math.sqrt(3) / 2 }];
+      const colors = light ? [[15, 118, 110], [29, 78, 216], [190, 18, 60]] : [[20, 148, 138], [48, 108, 224], [204, 46, 94]];
+      const aspect = w / h, ySpan = 1.65, xSpan = ySpan * aspect;
+
+      for (let py = 0; py < h; py++) {
+        const y0 = ySpan - (py / (h - 1)) * (2 * ySpan);
+        for (let px = 0; px < w; px++) {
+          const x0 = -xSpan + (px / (w - 1)) * (2 * xSpan);
+          let zr = x0, zi = y0, iter = 0, hit = 0;
+          for (; iter < 26; iter++) {
+            const z2r = zr * zr - zi * zi, z2i = 2 * zr * zi;
+            const fr = z2r * zr - z2i * zi - 1, fi = z2r * zi + z2i * zr;
+            const dr = 3 * z2r, di = 3 * z2i, denom = dr * dr + di * di;
+            if (denom < 1e-10) break;
+            const sr = (fr * dr + fi * di) / denom, si = (fi * dr - fr * di) / denom;
+            zr -= sr; zi -= si;
+            if (sr * sr + si * si < 1e-6) break;
+          }
+          let bestD = 1e9;
+          for (let k = 0; k < 3; k++) {
+            const d = (zr - roots[k].r) ** 2 + (zi - roots[k].i) ** 2;
+            if (d < bestD) { bestD = d; hit = k; }
+          }
+          const shade = light ? 0.42 + 0.58 * Math.exp(-iter * 0.14) : 0.28 + 0.72 * Math.exp(-iter * 0.13);
+          const bgMix = light ? 248 : 19, c = colors[hit], idx = (py * w + px) * 4;
+          data[idx] = Math.round(bgMix + (c[0] - bgMix) * shade * (light ? 0.52 : 0.85));
+          data[idx + 1] = Math.round(bgMix + (c[1] - bgMix) * shade * (light ? 0.52 : 0.85));
+          data[idx + 2] = Math.round(bgMix + (c[2] - bgMix) * shade * (light ? 0.52 : 0.85));
+          data[idx + 3] = 255;
         }
+      }
+      ctx.putImageData(img, 0, 0);
+      newtonCache = { key, canvas: off };
+      return off;
+    }
 
-        const temurinUrl = "https://adoptium.net/";
-        const sharedCitation = `Ribeiro de Santana, Luiz Antonio (2026) "dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education," <em>CODEE Journal</em>: Vol. 20: Iss. 1, Article 6. Available at: https://scholarship.claremont.edu/codee/vol20/iss1/6 | DOI: https://doi.org/10.5642/codee.tijl7487`;
+    function drawHeroCanvas() {
+      const { ctx, w, h } = prepCanvas(document.getElementById("heroCanvas"));
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
 
-        const dict = {
-            "pt-br": {
-                "linuxTitle": "🐧 <strong>Instalar via terminal (Linux):</strong>",
-                "javaHint": "💡 Para abrir: dê duplo clique no arquivo <code>.jar</code> baixado ou execute <code>java -jar arquivo.jar</code> no terminal.",
-                "h1": "Suíte de Análise de EDOs", "slogan": "Análise numérica, qualitativa e visual de EDOs e Planos de Fase.",
-                "sec1Title": "Ferramentas Essenciais (Web v2.0)",
-                "javaReq": `⚠ Requer Java 21 ou superior instalado no seu sistema (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Baixar Eclipse Temurin</a>).`,
-                "btnLaunchWeb2": "Acessar Web (v2.0)", "legacySummaryDfield": "Versão Legacy · Desktop Java 21 (v1.3)", "legacySummaryPplane": "Versão Legacy · Desktop Java 21 (v1.4)", "legacyNote": "Mantida para estudo do código-fonte e uso offline em Java.", "otherPlatforms": "Outras versões (.jar):", "btnCode": "Código-fonte (.zip)", "btnDown": "Baixar", "btnMobile": "Disponível para Desktop",
-                "dfDesc": "Visualização de campos de direções e análise de EDOs de 1ª ordem. Alta definição vetorial e integração adaptativa.",
-                "ppDesc": "Plano de fase completo para sistemas planares. Essencial para o estudo qualitativo em biomatemática e sistemas dinâmicos.",
-                "sec2Title": "Capacidades Analíticas",
-                "f1Title": "Motor Numérico \"My Models\"", "f1Desc": "Não se limite a modelos engessados. Nossa <em>Custom ODE Engine</em> permite inserir sistemas arbitrários não lineares. O algoritmo identifica automaticamente equilíbrios complexos e repulsores.",
-                "f2Title": "Contorno por Marching Squares", "f2Desc": "O método das Isóclinas foi implementado utilizando algoritmos avançados de contorno vetorial. Mapeie a topologia analítica da EDO de forma interativa.",
-                "f3Title": "Integração Tempo-Fase", "f3Desc": "Vá além do plano 2D. Abra painéis auxiliares para observar a evolução temporal exata das populações simultaneamente à órbita de fase.",
-                "f4Title": "Expansão Didática Global", "f4Desc": "O ecossistema é totalmente internacionalizado em 11 idiomas. Conta com guias tutoriais detalhados que descrevem a formulação matemática.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "Simulador web interativo para sistemas dinâmicos discretos 1D, 2D e no plano complexo: diagramas de teia (Cobweb), cascatas de bifurcação, retratos de fase e Fractais & Bacias de Atração (Newton, Halley, Mandelbrot e Julia — homenagem à Profa. Dra. Elizabeth Wegner Karas) em 11 idiomas.", "btnLaunchWeb": "Acessar Simulador Web", "btnRepo": "Repositório GitHub",
-                "citeTitle": "Publicação e Como Citar", "citeLabel": "Citação recomendada:", "citeText": sharedCitation, "copyBib": "Copiar BibTeX", "copiedBib": "Copiado!",
-                "footerDev": "Desenvolvido pelo Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidade Federal do Paraná (UFPR)",
-                "footerPolking": "Baseado no trabalho original (dfield e pplane) do Prof. John C. Polking (Rice University).",
-                "footerLicense": "Projeto 100% Open Source licenciado sob a <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>.",
-                "footerVisitors": "Visitantes:"
-            },
-            "en": {
-                "linuxTitle": "🐧 <strong>Install via terminal (Linux):</strong>",
-                "javaHint": "💡 How to run: double-click the downloaded <code>.jar</code> file or run <code>java -jar file.jar</code> in your terminal.",
-                "h1": "ODE Analysis Suite", "slogan": "Numerical, qualitative, and visual analysis of ODEs and Phase Planes.",
-                "sec1Title": "Core Tools (Web v2.0)",
-                "javaReq": `⚠ Requires Java 21 or higher installed on your system (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Download Eclipse Temurin</a>).`,
-                "btnLaunchWeb2": "Launch Web (v2.0)", "legacySummaryDfield": "Legacy Version · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy Version · Java 21 Desktop (v1.4)", "legacyNote": "Kept for source-code study and offline Java use.", "otherPlatforms": "Other builds (.jar):", "btnCode": "Source Code (.zip)", "btnDown": "Download", "btnMobile": "Available for Desktop",
-                "dfDesc": "Direction fields visualization and analysis of 1st-order ODEs. High-definition vector rendering and adaptive integration.",
-                "ppDesc": "Comprehensive phase plane for planar systems. Essential for qualitative study in biomathematics and dynamical systems.",
-                "sec2Title": "Analytical Capabilities",
-                "f1Title": "\"My Models\" Engine", "f1Desc": "Go beyond rigid templates. Our <em>Custom ODE Engine</em> allows inputting arbitrary nonlinear systems. The algorithm automatically identifies complex equilibria.",
-                "f2Title": "Marching Squares Contouring", "f2Desc": "The Isoclines method is implemented using advanced vector contouring algorithms. Interactively map the ODE's analytical topology.",
-                "f3Title": "Time-Phase Integration", "f3Desc": "Go beyond the 2D plane. Open auxiliary panels to observe the exact temporal evolution of populations simultaneously with the phase orbit.",
-                "f4Title": "Global Educational Expansion", "f4Desc": "Fully internationalized across 11 languages. Includes detailed tutorial guides describing mathematical formulations.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "Interactive web simulator for 1D, 2D, and complex-plane discrete dynamical systems: cobweb diagrams, bifurcation cascades, phase portraits, and Fractals & Attraction Basins (Newton, Halley, Mandelbrot & Julia — tribute to Prof. Dr. Elizabeth Wegner Karas) in 11 languages.", "btnLaunchWeb": "Launch Web Simulator", "btnRepo": "GitHub Repository",
-                "citeTitle": "Publication & How to Cite", "citeLabel": "Recommended citation:", "citeText": sharedCitation, "copyBib": "Copy BibTeX", "copiedBib": "Copied!",
-                "footerDev": "Developed by Prof. Luiz Antonio Ribeiro de Santana | DMAT - Federal University of Paraná (UFPR)",
-                "footerPolking": "Based on the original work (dfield and pplane) by Prof. John C. Polking (Rice University).",
-                "footerLicense": "100% Open Source project licensed under <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>.",
-                "footerVisitors": "Visitors:"
-            },
-            "es": {
-                "linuxTitle": "🐧 <strong>Instalar mediante terminal (Linux):</strong>",
-                "javaHint": "💡 Cómo abrir: haga doble clic en el archivo <code>.jar</code> descargado o ejecute <code>java -jar archivo.jar</code> en la terminal.",
-                "h1": "Suite de Análisis de EDO", "slogan": "Análisis numérico, cualitativo y visual de EDOs y Planos de Fase.",
-                "sec1Title": "Herramientas Básicas (Web v2.0)",
-                "javaReq": `⚠ Requiere Java 21 o superior instalado en su sistema (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Descargar Eclipse Temurin</a>).`,
-                "btnLaunchWeb2": "Abrir Web (v2.0)", "legacySummaryDfield": "Versión Legacy · Java 21 Escritorio (v1.3)", "legacySummaryPplane": "Versión Legacy · Java 21 Escritorio (v1.4)", "legacyNote": "Mantenida para estudio del código fuente y uso sin conexión en Java.", "otherPlatforms": "Otras versiones (.jar):", "btnCode": "Código Fuente (.zip)", "btnDown": "Descargar", "btnMobile": "Disponible para Desktop",
-                "dfDesc": "Visualización de campos de direcciones y análisis de EDOs de 1er orden. Renderizado vectorial de alta definición.",
-                "ppDesc": "Plano de fase completo para sistemas planos. Esencial para el estudio en biomatemáticas y sistemas dinámicos.",
-                "sec2Title": "Capacidades Analíticas",
-                "f1Title": "Motor Numérico \"My Models\"", "f1Desc": "Nuestra <em>Custom ODE Engine</em> permite ingresar sistemas no lineales arbitrarios. El algoritmo identifica automáticamente equilibrios complejos.",
-                "f2Title": "Contorno por Marching Squares", "f2Desc": "El método de Isoclinas se implementa mediante algoritmos avanzados de contorno vectorial. Mapea la topología analítica de forma interactiva.",
-                "f3Title": "Integración Tiempo-Fase", "f3Desc": "Abre paneles auxiliares para observar la evolución temporal exacta de las poblaciones simultáneamente con la órbita de fase.",
-                "f4Title": "Expansión Didáctica Global", "f4Desc": "Totalmente internacionalizado en 11 idiomas. Incluye guías tutoriales detalladas que describen las formulaciones matemáticas.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "Simulador web interactivo para sistemas dinámicos discretos 1D, 2D y en el plano complejo: diagramas Cobweb, bifurcaciones, retratos de fase y Fractales y Cuencas de Atracción (Newton, Halley, Mandelbrot y Julia — homenaje a la Profa. Dra. Elizabeth Wegner Karas) en 11 idiomas.", "btnLaunchWeb": "Abrir Simulador Web", "btnRepo": "Repositorio GitHub",
-                "citeTitle": "Publicación y Cómo Citar", "citeLabel": "Cita recomendada:", "citeText": sharedCitation, "copyBib": "Copiar BibTeX", "copiedBib": "¡Copiado!",
-                "footerDev": "Desarrollado por el Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidad Federal de Paraná (UFPR)",
-                "footerPolking": "Basado en el trabajo original (dfield y pplane) del Prof. John C. Polking (Rice University).",
-                "footerLicense": "Proyecto 100% Open Source bajo licencia <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>.",
-                "footerVisitors": "Visitantes:"
-            },
-            "fr": {
-                "linuxTitle": "🐧 <strong>Installer via le terminal (Linux) :</strong>",
-                "javaHint": "💡 Comment ouvrir : double-cliquez sur le fichier <code>.jar</code> téléchargé ou exécutez <code>java -jar fichier.jar</code> dans le terminal.",
-                "h1": "Suite d'Analyse d'EDO", "slogan": "Analyse numérique, qualitative et visuelle des EDO et des plans de phase.",
-                "sec1Title": "Outils Essentiels (Web v2.0)",
-                "javaReq": `⚠ Nécessite Java 21 ou supérieur installé sur votre système (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Télécharger Eclipse Temurin</a>).`,
-                "btnLaunchWeb2": "Ouvrir Web (v2.0)", "legacySummaryDfield": "Version Legacy · Java 21 Bureau (v1.3)", "legacySummaryPplane": "Version Legacy · Java 21 Bureau (v1.4)", "legacyNote": "Conservée pour l’étude du code source et l’usage Java hors ligne.", "otherPlatforms": "Autres versions (.jar):", "btnCode": "Code Source (.zip)", "btnDown": "Télécharger", "btnMobile": "Disponible pour Desktop",
-                "dfDesc": "Visualisation de champs de vecteurs et analyse d'EDO du 1er ordre. Rendu vectoriel haute définition et intégration adaptative.",
-                "ppDesc": "Plan de phase complet pour les systèmes plans. Indispensable pour l'étude qualitative en biomathématiques.",
-                "sec2Title": "Capacités Analytiques",
-                "f1Title": "Moteur Numérique \"My Models\"", "f1Desc": "Notre <em>Custom ODE Engine</em> permet de saisir des systèmes non linéaires arbitraires. L'algorithme identifie automatiquement les équilibres complexes.",
-                "f2Title": "Contour par Marching Squares", "f2Desc": "La méthode des Isoclines est implémentée à l'aide d'algorithmes de contour vectoriel avancés. Cartographiez la topologie analytique de manière interactive.",
-                "f3Title": "Intégration Temps-Phase", "f3Desc": "Ouvrez des panneaux auxiliaires pour observer l'évolution temporelle exacte des populations simultanément à l'orbite de phase.",
-                "f4Title": "Expansion Éducative Mondiale", "f4Desc": "Entièrement internationalisé en 11 langues. Comprend des guides tutoriels détaillés décrivant les formulations mathématiques.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "Simulateur web interactif pour systèmes dynamiques discrets 1D, 2D et complexes : diagrammes Cobweb, bifurcations, portraits de phase et Fractales & Bassins d’Attraction (Newton, Halley, Mandelbrot et Julia — hommage à la Profe. Dr. Elizabeth Wegner Karas) en 11 langues.", "btnLaunchWeb": "Lancer le Simulateur Web", "btnRepo": "Dépôt GitHub",
-                "citeTitle": "Publication et Comment Citer", "citeLabel": "Citation recommandée :", "citeText": sharedCitation, "copyBib": "Copier BibTeX", "copiedBib": "Copié !",
-                "footerDev": "Développé par le Prof. Luiz Antonio Ribeiro de Santana | DMAT - Université Fédérale du Paraná (UFPR)",
-                "footerPolking": "Basé sur le travail original (dfield et pplane) du Prof. John C. Polking (Rice University).",
-                "footerLicense": "Projet 100% Open Source sous licence <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>.",
-                "footerVisitors": "Visiteurs :"
-            },
-            "it": {
-                "linuxTitle": "🐧 <strong>Installa tramite terminale (Linux):</strong>",
-                "javaHint": "💡 Come aprire: fai doppio clic sul file <code>.jar</code> scaricato oppure esegui <code>java -jar file.jar</code> nel terminale.",
-                "h1": "Suite di Analisi di EDO", "slogan": "Analisi numerica, qualitativa e visiva di EDO e Piani di Fase.",
-                "sec1Title": "Strumenti Essenziali (Web v2.0)",
-                "javaReq": `⚠ Richiede Java 21 o superiore installato sul tuo sistema (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Scarica Eclipse Temurin</a>).`,
-                "btnLaunchWeb2": "Apri Web (v2.0)", "legacySummaryDfield": "Versione Legacy · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Versione Legacy · Java 21 Desktop (v1.4)", "legacyNote": "Mantenuta per studio del codice sorgente e uso offline in Java.", "otherPlatforms": "Altre versioni (.jar):", "btnCode": "Codice Sorgente (.zip)", "btnDown": "Scarica", "btnMobile": "Disponibile per Desktop",
-                "dfDesc": "Visualizzazione di campi di direzioni e analisi di EDO del 1° ordine. Alta definizione vettoriale e integrazione adattiva.",
-                "ppDesc": "Piano di fase completo per sistemi planari. Essenziale per lo studio qualitativo in biomatematica e sistemi dinamici.",
-                "sec2Title": "Capacità Analitiche",
-                "f1Title": "Motore Numerico \"My Models\"", "f1Desc": "Non limitarti a modelli rigidi. La nostra <em>Custom ODE Engine</em> permette di inserire sistemi non lineari arbitrari.",
-                "f2Title": "Contorno tramite Marching Squares", "f2Desc": "Il metodo delle Isocline è implementato utilizzando algoritmi avanzati di contorno vettoriale.",
-                "f3Title": "Integrazione Tempo-Fase", "f3Desc": "Vai oltre il piano 2D. Apri pannelli ausiliari per osservare l'esatta evoluzione temporale delle popolazioni.",
-                "f4Title": "Espansione Didattica Globale", "f4Desc": "L'ecosistema è completamente internazionalizzato in 11 lingue.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "Simulatore web interattivo per sistemi dinamici discreti 1D, 2D e nel piano complesso: diagrammi Cobweb, biforcazioni, ritratti di fase e Frattali e Bacini di Attrazione (Newton, Halley, Mandelbrot e Julia — omaggio alla Prof.ssa Dr. Elizabeth Wegner Karas) in 11 lingue.", "btnLaunchWeb": "Apri Simulatore Web", "btnRepo": "Repository GitHub",
-                "citeTitle": "Pubblicazione e Come Citare", "citeLabel": "Citazione consigliata:", "citeText": sharedCitation, "copyBib": "Copia BibTeX", "copiedBib": "Copiato!",
-                "footerDev": "Sviluppato dal Prof. Luiz Antonio Ribeiro de Santana | DMAT - Università Federale del Paraná (UFPR)",
-                "footerPolking": "Basato sul lavoro originale (dfield e pplane) del Prof. John C. Polking (Rice University).",
-                "footerLicense": "Progetto 100% Open Source con licenza <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>.",
-                "footerVisitors": "Visitatori:"
-            },
-            "de": {
-                "linuxTitle": "🐧 <strong>Installation über das Terminal (Linux):</strong>",
-                "javaHint": "💡 Zum Starten: Doppelklicken Sie auf die heruntergeladene <code>.jar</code>-Datei oder führen Sie <code>java -jar datei.jar</code> im Terminal aus.",
-                "h1": "DGL-Analyse-Suite", "slogan": "Numerische, qualitative und visuelle Analyse von DGLs und Phasenporträts.",
-                "sec1Title": "Kernwerkzeuge (Web v2.0)",
-                "javaReq": `⚠ Erfordert Java 21 oder höher auf Ihrem System (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Eclipse Temurin herunterladen</a>).`,
-                "btnLaunchWeb2": "Web öffnen (v2.0)", "legacySummaryDfield": "Legacy-Version · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy-Version · Java 21 Desktop (v1.4)", "legacyNote": "Für Quellcode-Studium und Offline-Nutzung in Java erhalten.", "otherPlatforms": "Weitere Versionen (.jar):", "btnCode": "Quellcode (.zip)", "btnDown": "Herunterladen", "btnMobile": "Verfügbar für Desktop",
-                "dfDesc": "Visualisierung von Richtungsfeldern und Analyse von DGLs 1. Ordnung. Hochauflösendes Vektor-Rendering und adaptive Integration.",
-                "ppDesc": "Umfassendes Phasenporträt für planare Systeme. Unverzichtbar für das qualitative Studium in Biomathematik.",
-                "sec2Title": "Analytische Fähigkeiten",
-                "f1Title": "\"My Models\" Engine", "f1Desc": "Gehen Sie über starre Vorlagen hinaus. Unsere <em>Custom ODE Engine</em> ermöglicht die Eingabe beliebiger nichtlinearer Systeme.",
-                "f2Title": "Marching Squares Konturierung", "f2Desc": "Die Isoklinen-Methode wird mit fortschrittlichen Vektorkontur-Algorithmen implementiert.",
-                "f3Title": "Zeit-Phasen-Integration", "f3Desc": "Gehen Sie über die 2D-Ebene hinaus. Öffnen Sie Hilfspanels, um die genaue zeitliche Entwicklung von Populationen zu beobachten.",
-                "f4Title": "Globale didaktische Erweiterung", "f4Desc": "Das Ökosystem ist in 11 Sprachen vollständig internationalisiert.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "Interaktiver Web-Simulator für diskrete dynamische Systeme in 1D, 2D und der komplexen Ebene: Cobweb-Diagramme, Bifurkationen, Phasenporträts sowie Fraktale & Einzugsgebiete (Newton, Halley, Mandelbrot & Julia — Hommage an Prof. Dr. Elizabeth Wegner Karas) in 11 Sprachen.", "btnLaunchWeb": "Web-Simulator starten", "btnRepo": "GitHub-Repository",
-                "citeTitle": "Publikation & Zitierweise", "citeLabel": "Empfohlene Zitierweise:", "citeText": sharedCitation, "copyBib": "BibTeX kopieren", "copiedBib": "Kopiert!",
-                "footerDev": "Entwickelt von Prof. Luiz Antonio Ribeiro de Santana | DMAT - Bundesuniversität von Paraná (UFPR)",
-                "footerPolking": "Basierend auf der ursprünglichen Arbeit (dfield und pplane) von Prof. John C. Polking (Rice University).",
-                "footerLicense": "100% Open Source Projekt lizenziert unter <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>.",
-                "footerVisitors": "Besucher:"
-            },
-            "ru": {
-                "linuxTitle": "🐧 <strong>Установка через терминал (Linux):</strong>",
-                "javaHint": "💡 Как запустить: дважды щелкните скачанный файл <code>.jar</code> или выполните <code>java -jar file.jar</code> в терминале.",
-                "h1": "Пакет Анализа ОДУ", "slogan": "Численный, качественный и визуальный анализ ОДУ и фазовых плоскостей.",
-                "sec1Title": "Основные Инструменты (Web v2.0)",
-                "javaReq": `⚠ Требуется установленная Java 21 или выше в вашей системе (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Скачать Eclipse Temurin</a>).`,
-                "btnLaunchWeb2": "Открыть Web (v2.0)", "legacySummaryDfield": "Legacy-версия · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy-версия · Java 21 Desktop (v1.4)", "legacyNote": "Сохранена для изучения исходного кода и офлайн-работы в Java.", "otherPlatforms": "Другие сборки (.jar):", "btnCode": "Исходный код (.zip)", "btnDown": "Скачать", "btnMobile": "Доступно для Desktop",
-                "dfDesc": "Визуализация полей направлений и анализ ОДУ 1-го порядка. Векторный рендеринг высокого разрешения.",
-                "ppDesc": "Комплексная фазовая плоскость для планарных систем. Незаменим для качественного изучения в биоматематике.",
-                "sec2Title": "Аналитические Возможности",
-                "f1Title": "Движок \"My Models\"", "f1Desc": "Выйдите за рамки жестких шаблонов. Наш <em>Custom ODE Engine</em> позволяет вводить произвольные нелинейные системы.",
-                "f2Title": "Контурирование Marching Squares", "f2Desc": "Метод изоклин реализован с использованием передовых алгоритмов векторного контурирования.",
-                "f3Title": "Интеграция Время-Фаза", "f3Desc": "Откройте вспомогательные панели, чтобы наблюдать точную временную эволюцию популяций одновременно с фазовой орбитой.",
-                "f4Title": "Глобальное Дидактическое Расширение", "f4Desc": "Экосистема полностью интернационализирована на 11 языков.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "Интерактивный веб-симулятор дискретных динамических систем 1D, 2D и на комплексной плоскости: диаграммы Ламерея (Cobweb), бифуркации, фазовые портреты, а также Фракталы и бассейны притяжения (Ньютон, Галлей, Мандельброт и Жюлиа — посвящается проф. Элизабет Вегнер Карас) на 11 языках.", "btnLaunchWeb": "Открыть веб-симулятор", "btnRepo": "Репозиторий GitHub",
-                "citeTitle": "Публикация и Цитирование", "citeLabel": "Рекомендуемое цитирование:", "citeText": sharedCitation, "copyBib": "Копировать BibTeX", "copiedBib": "Скопировано!",
-                "footerDev": "Разработано проф. Луисом Антонио Рибейро де Сантана | DMAT - Федеральный университет Параны (UFPR)",
-                "footerPolking": "Основано на оригинальной работе (dfield и pplane) проф. Джона Ч. Полкинга (Rice University).",
-                "footerLicense": "100% Open Source проект под лицензией <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>.",
-                "footerVisitors": "Посетители:"
-            },
-            "bg": {
-                "linuxTitle": "🐧 <strong>Инсталиране чрез терминал (Linux):</strong>",
-                "javaHint": "💡 Как да стартирате: щракнете двукратно върху изтегления <code>.jar</code> файл или изпълнете <code>java -jar file.jar</code> в терминала.",
-                "h1": "Пакет за Анализ на ОДУ", "slogan": "Числено, качествено и визуално анализиране на ОДУ и фазови равнини.",
-                "sec1Title": "Основни Инструменти (Web v2.0)",
-                "javaReq": `⚠ Изисква инсталирана Java 21 или по-нова версия на вашата система (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Изтегли Eclipse Temurin</a>).`,
-                "btnLaunchWeb2": "Отвори Web (v2.0)", "legacySummaryDfield": "Legacy версия · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy версия · Java 21 Desktop (v1.4)", "legacyNote": "Запазена за изучаване на изходния код и офлайн работа с Java.", "otherPlatforms": "Други версии (.jar):", "btnCode": "Изходен код (.zip)", "btnDown": "Изтегли", "btnMobile": "Налично за Desktop",
-                "dfDesc": "Визуализация на полета от направления и анализ на ОДУ от 1-ви ред.",
-                "ppDesc": "Изчерпателна фазова равнина за планарни системи. От съществено значение за качествено изследване в биоматематиката.",
-                "sec2Title": "Аналитични Възможности",
-                "f1Title": "Двигател \"My Models\"", "f1Desc": "Нашият <em>Custom ODE Engine</em> позволява въвеждане на произволни нелинейни системи.",
-                "f2Title": "Контуриране чрез Marching Squares", "f2Desc": "Методът на изоклините е внедрен с помощта на усъвършенствани алгоритми за векторно контуриране.",
-                "f3Title": "Интеграция Време-Фаза", "f3Desc": "Отворете допълнителни панели, за да наблюдавате точната времева еволюция на популациите.",
-                "f4Title": "Глобално Дидактично Разширение", "f4Desc": "Екосистемата е напълно интернационализирана на 11 езика.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "Интерактивен уеб симулатор за дискретни динамични системи в 1D, 2D и комплексната равнина: диаграми Cobweb, бифуркации, фазови портрети и Фрактали и басейни на привличане (Нютон, Халей, Манделброт и Жулиа — в чест на проф. Елизабет Вегнер Карас) на 11 езика.", "btnLaunchWeb": "Отвори уеб симулатора", "btnRepo": "GitHub хранилище",
-                "citeTitle": "Публикация и Цитиране", "citeLabel": "Препоръчително цитиране:", "citeText": sharedCitation, "copyBib": "Копирай BibTeX", "copiedBib": "Копирано!",
-                "footerDev": "Разработено от проф. Луис Антонио Рибейро де Сантана | DMAT - Федерален университет на Парана (UFPR)",
-                "footerPolking": "Основано на оригиналната работа (dfield и pplane) на проф. Джон Ч. Полкинг (Rice University).",
-                "footerLicense": "100% Open Source проект, лицензиран под <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>.",
-                "footerVisitors": "Посетители:"
-            },
-            "uk": {
-                "linuxTitle": "🐧 <strong>Встановлення через термінал (Linux):</strong>",
-                "javaHint": "💡 Як запустити: двічі клацніть завантажений файл <code>.jar</code> або виконайте <code>java -jar file.jar</code> у терміналі.",
-                "h1": "Пакет Аналізу ЗДУ", "slogan": "Чисельний, якісний та візуальний аналіз ЗДУ та фазових площин.",
-                "sec1Title": "Основні Інструменти (Web v2.0)",
-                "javaReq": `⚠ Потрібна встановлена Java 21 або новіша версія у вашій системі (<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Завантажити Eclipse Temurin</a>).`,
-                "btnLaunchWeb2": "Відкрити Web (v2.0)", "legacySummaryDfield": "Legacy-версія · Java 21 Desktop (v1.3)", "legacySummaryPplane": "Legacy-версія · Java 21 Desktop (v1.4)", "legacyNote": "Збережена для вивчення вихідного коду та офлайн-роботи в Java.", "otherPlatforms": "Інші збірки (.jar):", "btnCode": "Вихідний код (.zip)", "btnDown": "Завантажити", "btnMobile": "Доступно для Desktop",
-                "dfDesc": "Візуалізація полів напрямків та аналіз ЗДУ 1-го порядку.",
-                "ppDesc": "Комплексна фазова площина для планарних систем. Необхідно для якісного вивчення в біоматематиці.",
-                "sec2Title": "Аналітичні Можливості",
-                "f1Title": "Рушій \"My Models\"", "f1Desc": "Наш <em>Custom ODE Engine</em> дозволяє вводити довільні нелінійні системи.",
-                "f2Title": "Контурування Marching Squares", "f2Desc": "Метод ізоклін реалізовано за допомогою передових алгоритмів векторного контурування.",
-                "f3Title": "Інтеграція Час-Фаза", "f3Desc": "Відкрийте допоміжні панелі, щоб спостерігати точну часову еволюцію популяцій.",
-                "f4Title": "Глобальне Дидактичне Розширення", "f4Desc": "Екосистема повністю інтернаціоналізована на 11 мов.",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "Інтерактивний вебсимулятор дискретних динамічних систем 1D, 2D та на комплексній площині: діаграми Cobweb, біфуркації, фазові портрети, а також Фрактали та басейни притягання (Ньютон, Галлей, Мандельброт і Жуліа — присвячено проф. Елізабет Вегнер Карас) 11 мовами.", "btnLaunchWeb": "Відкрити веб-симулятор", "btnRepo": "Репозиторий GitHub",
-                "citeTitle": "Публікація та Цитування", "citeLabel": "Рекомендоване цитування:", "citeText": sharedCitation, "copyBib": "Копіювати BibTeX", "copiedBib": "Скопійовано!",
-                "footerDev": "Розроблено проф. Луїсом Антоніо Рібейро де Сантана | DMAT - Федеральний університет Парани (UFPR)",
-                "footerPolking": "Засновано на оригінальній роботі (dfield та pplane) проф. Джона Ч. Полкінга (Rice University).",
-                "footerLicense": "100% Open Source проект за ліцензією <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a>.",
-                "footerVisitors": "Відвідувачі:"
-            },
-            "ja": {
-                "linuxTitle": "🐧 <strong>ターミナルからインストール（Linux）：</strong>",
-                "javaHint": "💡 実行方法：ダウンロードした <code>.jar</code> ファイルをダブルクリックするか、ターミナルで <code>java -jar file.jar</code> を実行してください。",
-                "h1": "常微分方程式（ODE）解析スイート", "slogan": "常微分方程式と相平面の数値・定性・視覚的解析。",
-                "sec1Title": "主要ツール（Web v2.0）",
-                "javaReq": `⚠ システムに Java 21 以上がインストールされている必要があります（<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">Eclipse Temurin をダウンロード</a>）。`,
-                "btnLaunchWeb2": "Web版を開く (v2.0)", "legacySummaryDfield": "Legacy版 · Java 21 デスクトップ (v1.3)", "legacySummaryPplane": "Legacy版 · Java 21 デスクトップ (v1.4)", "legacyNote": "ソースコード学習およびオフラインJava利用のために維持しています。", "otherPlatforms": "その他のビルド（.jar）：", "btnCode": "ソースコード（.zip）", "btnDown": "ダウンロード", "btnMobile": "デスクトップ版で利用可能",
-                "dfDesc": "1階常微分方程式の方向場可視化と解析。高精細ベクター描画と適応型数値積分に対応。",
-                "ppDesc": "平面系向けの完全な相平面ツール。数理生物学や力学系の定性解析に不可欠です。",
-                "sec2Title": "解析機能",
-                "f1Title": "「My Models」数値エンジン", "f1Desc": "固定テンプレートを超えて、任意の非線形システムを入力できます。アルゴリズムが複雑な平衡点を自動検出します。",
-                "f2Title": "Marching Squares 等高線描画", "f2Desc": "等傾線法を高度なベクター等高線アルゴリズムで実装し、ODE の解析的位相構造を対話的にマッピングします。",
-                "f3Title": "時間・位相の同時積分", "f3Desc": "2次元相平面にとどまらず、補助パネルで相軌道と同時に個体群などの時間変化を精密に観察できます。",
-                "f4Title": "グローバルな教育展開", "f4Desc": "11 言語に完全対応。数理モデルを解説する詳細なチュートリアルガイドを備えています。",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "1D・2D および複素平面上の離散力学系インタラクティブ Web シミュレータ：クモの巣図法、分岐カスケード、位相図、フラクタルと吸引領域（ニュートン法・ハレー法・マンデルブロ・ジュリア集合 — Elizabeth Wegner Karas 教授へのオマージュ）を 11 言語で収録。", "btnLaunchWeb": "Web シミュレータを開く", "btnRepo": "GitHub リポジトリ",
-                "citeTitle": "論文と引用方法", "citeLabel": "推奨される引用：", "citeText": sharedCitation, "copyBib": "BibTeX をコピー", "copiedBib": "コピーしました！",
-                "footerDev": "開発：Luiz Antonio Ribeiro de Santana 教授 | DMAT - パラナ連邦大学（UFPR）",
-                "footerPolking": "John C. Polking 教授（ライス大学）によるオリジナル作品（dfield および pplane）に基づいています。",
-                "footerLicense": "<a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a> に基づく 100% オープンソースプロジェクトです。",
-                "footerVisitors": "訪問者数:"
-            },
-            "zh": {
-                "linuxTitle": "🐧 <strong>通过终端安装（Linux）：</strong>",
-                "javaHint": "💡 运行方式：双击下载的 <code>.jar</code> 文件，或在终端中运行 <code>java -jar file.jar</code>。",
-                "h1": "常微分方程（ODE）分析套件", "slogan": "常微分方程与相平面的数值、定性与可视化分析。",
-                "sec1Title": "核心工具（Web v2.0）",
-                "javaReq": `⚠ 需要系统已安装 Java 21 或更高版本（<a href="${temurinUrl}" target="_blank" rel="noopener noreferrer">下载 Eclipse Temurin</a>）。`,
-                "btnLaunchWeb2": "打开 Web 版 (v2.0)", "legacySummaryDfield": "Legacy 版本 · Java 21 桌面版 (v1.3)", "legacySummaryPplane": "Legacy 版本 · Java 21 桌面版 (v1.4)", "legacyNote": "保留用于源代码学习和 Java 离线使用。", "otherPlatforms": "其他构建版本（.jar）：", "btnCode": "源代码（.zip）", "btnDown": "下载", "btnMobile": "适用于桌面端",
-                "dfDesc": "一阶常微分方程方向场可视化与分析，支持高清晰度矢量渲染与自适应积分。",
-                "ppDesc": "面向平面系统的完整相平面工具，是数学生物学与动力系统定性分析的重要工具。",
-                "sec2Title": "分析能力",
-                "f1Title": "“My Models”数值引擎", "f1Desc": "突破固定模板限制，支持输入任意非线性系统，算法可自动识别复杂平衡点。",
-                "f2Title": "Marching Squares 等值线轮廓", "f2Desc": "采用先进矢量等值线算法实现等倾线方法，交互式呈现 ODE 的解析拓扑结构。",
-                "f3Title": "时间—相平面联合积分", "f3Desc": "超越二维相平面，打开辅助面板即可在观察相轨线的同时查看时间演化过程。",
-                "f4Title": "全球教学拓展", "f4Desc": "全面支持 11 种语言，配备详细教程指南说明数学建模公式。",
-                "teaserTitle": "dplane <span style='color:var(--accent-dplane); font-size:1.1rem;'>(v3.0 • Web)</span>", "teaserDesc": "适用于 1D、2D 及复平面离散动力系统的交互式网页模拟器：包含蛛网图、分岔级联、相图以及分形与吸引盆（牛顿法、哈雷法、曼德博与朱利亚集合——致敬 Elizabeth Wegner Karas 教授），支持 11 种语言。", "btnLaunchWeb": "打开 Web 模拟器", "btnRepo": "GitHub 仓库",
-                "citeTitle": "发表论文与引用方式", "citeLabel": "推荐引用：", "citeText": sharedCitation, "copyBib": "复制 BibTeX", "copiedBib": "已复制！",
-                "footerDev": "由 Luiz Antonio Ribeiro de Santana 教授开发 | DMAT - 巴拉那联邦大学（UFPR）",
-                "footerPolking": "基于莱斯大学 John C. Polking 教授的原始工作（dfield 与 pplane）。",
-                "footerLicense": "采用 <a href='https://www.gnu.org/licenses/gpl-3.0.html' target='_blank' style='color:var(--btn-dev)'>GNU GPL v3.0</a> 协议许可的 100% 开源项目。",
-                "footerVisitors": "访问量："
+      if (heroMode === "dfield") {
+        const xMin = -4, xMax = 4, yMin = -1.3, yMax = 3.1;
+        const m = makeMapper(w, h, xMin, xMax, yMin, yMax, 20);
+        drawAxes(ctx, w, h, m, pal);
+        const f = (x, y) => y * (1 - y / 2) - 0.35 * Math.sin(x);
+        ctx.strokeStyle = pal.vector; ctx.lineWidth = 1.2;
+        for (let i = 0; i <= 22; i++) {
+          const x = xMin + (i / 22) * (xMax - xMin);
+          for (let j = 0; j <= 14; j++) {
+            const y = yMin + (j / 14) * (yMax - yMin);
+            const ang = Math.atan2(-f(x, y) * ((h - 40) / (yMax - yMin)), (w - 40) / (xMax - xMin));
+            const px = m.toX(x), py = m.toY(y);
+            ctx.beginPath(); ctx.moveTo(px - Math.cos(ang) * 7.5, py - Math.sin(ang) * 7.5);
+            ctx.lineTo(px + Math.cos(ang) * 7.5, py + Math.sin(ang) * 7.5); ctx.stroke();
+          }
+        }
+        const cols = [pal.orbitA, pal.orbitB, pal.orbitC];
+        heroSeeds.dfield.forEach((seed, idx) => {
+          const stroke = seed.user ? pal.orbitUser : cols[idx % cols.length];
+          ctx.strokeStyle = stroke; ctx.lineWidth = seed.user ? 2.4 : 2;
+          [-1, 1].forEach(dir => {
+            let x = seed.x, y = seed.y, step = 0.04 * dir;
+            ctx.beginPath(); ctx.moveTo(m.toX(x), m.toY(y));
+            for (let s = 0; s < 260; s++) {
+              const k1 = f(x, y), k2 = f(x + step / 2, y + step * k1 / 2);
+              const k3 = f(x + step / 2, y + step * k2 / 2), k4 = f(x + step, y + step * k3);
+              x += step; y += (step / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+              if (x < xMin - 0.5 || x > xMax + 0.5 || y < yMin - 1.2 || y > yMax + 1.2 || !isFinite(y)) break;
+              ctx.lineTo(m.toX(x), m.toY(y));
             }
-        };
-
-        function changeLanguage(lang) {
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[lang] && dict[lang][key]) el.innerHTML = dict[lang][key];
-            });
-            detectOS();
-        }
-
-        window.onload = () => {
-            let navLang = navigator.language.toLowerCase().substring(0, 2);
-            let startLang = dict[navLang] ? navLang : (navigator.language.toLowerCase() === 'pt-br' ? 'pt-br' : 'en');
-            document.getElementById('langSelect').value = startLang; changeLanguage(startLang);
-        };
-    </script>
-    <script data-goatcounter="https://suite-edo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    <script>
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                fetch('https://suite-edo.goatcounter.com/counter/TOTAL.json')
-                    .then(r => r.ok ? r.json() : null)
-                    .then(data => {
-                        if (data && data.count) {
-                            const el = document.getElementById('gc-visitors-count');
-                            const wrap = document.getElementById('gc-visitors-wrap');
-                            if (el && wrap) {
-                                el.textContent = data.count;
-                                wrap.style.display = '';
-                            }
-                        }
-                    })
-                    .catch(() => {});
-            }, 600);
+            ctx.stroke();
+          });
+          ctx.fillStyle = stroke; ctx.beginPath();
+          ctx.arc(m.toX(seed.x), m.toY(seed.y), seed.user ? 4.2 : 3, 0, Math.PI * 2); ctx.fill();
         });
-    </script>
+      } else if (heroMode === "pplane") {
+        const xMin = -3.6, xMax = 3.6, yMin = -3.2, yMax = 3.2;
+        const m = makeMapper(w, h, xMin, xMax, yMin, yMax, 20);
+        drawAxes(ctx, w, h, m, pal);
+        const mu = 0.8, fx = (x, y) => y, fy = (x, y) => mu * (1 - x * x) * y - x;
+
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.lineWidth = 1.1; ctx.globalAlpha = 0.55;
+        ctx.strokeStyle = pal.rose; ctx.beginPath(); ctx.moveTo(m.toX(xMin), m.toY(0)); ctx.lineTo(m.toX(xMax), m.toY(0)); ctx.stroke();
+        ctx.strokeStyle = pal.teal;
+        [-3.5, -0.92, 1.08].forEach((sx, seg) => {
+          const ex = seg === 0 ? -1.08 : (seg === 1 ? 0.92 : 3.5);
+          ctx.beginPath(); let st = false;
+          for (let x = sx; x <= ex; x += 0.04) {
+            const y = x / (mu * (1 - x * x));
+            if (y < yMin || y > yMax) { st = false; continue; }
+            if (!st) { ctx.moveTo(m.toX(x), m.toY(y)); st = true; } else ctx.lineTo(m.toX(x), m.toY(y));
+          }
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        ctx.strokeStyle = pal.vector; ctx.lineWidth = 1.1;
+        for (let i = 0; i <= 18; i++) {
+          const x = xMin + (i / 18) * (xMax - xMin);
+          for (let j = 0; j <= 12; j++) {
+            const y = yMin + (j / 12) * (yMax - yMin);
+            const vx = fx(x, y), vy = fy(x, y);
+            if (Math.hypot(vx, vy) < 1e-4) continue;
+            const ang = Math.atan2(-vy, vx), px = m.toX(x), py = m.toY(y);
+            ctx.beginPath(); ctx.moveTo(px - Math.cos(ang) * 4.2, py - Math.sin(ang) * 4.2);
+            ctx.lineTo(px + Math.cos(ang) * 4.2, py + Math.sin(ang) * 4.2); ctx.stroke();
+          }
+        }
+        const cols = [pal.orbitA, pal.orbitB, pal.orbitC];
+        heroSeeds.pplane.forEach((seed, idx) => {
+          const stroke = seed.user ? pal.orbitUser : cols[idx % cols.length];
+          ctx.strokeStyle = stroke; ctx.lineWidth = seed.user ? 2.4 : 2;
+          let x = seed.x, y = seed.y, dt = 0.03;
+          ctx.beginPath(); ctx.moveTo(m.toX(x), m.toY(y));
+          for (let s = 0; s < 700; s++) {
+            const k1x = fx(x, y), k1y = fy(x, y);
+            const k2x = fx(x + dt * k1x / 2, y + dt * k1y / 2), k2y = fy(x + dt * k1x / 2, y + dt * k1y / 2);
+            const k3x = fx(x + dt * k2x / 2, y + dt * k2y / 2), k3y = fy(x + dt * k2x / 2, y + dt * k2y / 2);
+            const k4x = fx(x + dt * k3x, y + dt * k3y), k4y = fy(x + dt * k3x, y + dt * k3y);
+            x += (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
+            y += (dt / 6) * (k1y + 2 * k2y + 2 * k3y + k4y);
+            if (Math.abs(x) > 8 || Math.abs(y) > 8) break;
+            ctx.lineTo(m.toX(x), m.toY(y));
+          }
+          ctx.stroke();
+          ctx.fillStyle = stroke; ctx.beginPath();
+          ctx.arc(m.toX(seed.x), m.toY(seed.y), seed.user ? 4.2 : 3, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = pal.eqFill; ctx.strokeStyle = pal.eqStroke; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(m.toX(0), m.toY(0), 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else {
+        const off = renderNewtonFractal(Math.round(w), Math.round(h), isLightMode());
+        ctx.drawImage(off, 0, 0, w, h);
+        const aspect = w / h, ySpan = 1.65, xSpan = ySpan * aspect;
+        const toX = x => ((x + xSpan) / (2 * xSpan)) * w;
+        const toY = y => ((ySpan - y) / (2 * ySpan)) * h;
+        [{ r: 1, i: 0 }, { r: -0.5, i: Math.sqrt(3) / 2 }, { r: -0.5, i: -Math.sqrt(3) / 2 }].forEach(rt => {
+          ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(toX(rt.r), toY(rt.i), 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+        heroSeeds.dplane.forEach(seed => {
+          let zr = seed.x, zi = seed.y;
+          const pts = [{ r: zr, i: zi }];
+          for (let k = 0; k < 14; k++) {
+            const z2r = zr * zr - zi * zi, z2i = 2 * zr * zi;
+            const fr = z2r * zr - z2i * zi - 1, fi = z2r * zi + z2i * zr;
+            const dr = 3 * z2r, di = 3 * z2i, denom = dr * dr + di * di;
+            if (denom < 1e-10) break;
+            zr -= (fr * dr + fi * di) / denom; zi -= (fi * dr - fr * di) / denom;
+            pts.push({ r: zr, i: zi });
+            if (Math.hypot(fr, fi) < 1e-4) break;
+          }
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.2; ctx.beginPath();
+          pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(toX(p.r), toY(p.i)) : ctx.lineTo(toX(p.r), toY(p.i)));
+          ctx.stroke();
+          pts.forEach((p, idx) => {
+            ctx.fillStyle = idx === 0 ? "#fbbf24" : "#ffffff"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(toX(p.r), toY(p.i), idx === 0 ? 5 : 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          });
+        });
+      }
+    }
+
+    document.getElementById("heroCanvas").addEventListener("click", (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const px = e.clientX - rect.left, py = e.clientY - rect.top;
+      if (heroMode === "dfield") {
+        const m = makeMapper(rect.width, rect.height, -4, 4, -1.3, 3.1, 20);
+        heroSeeds.dfield.push({ x: m.fromX(px), y: m.fromY(py), user: true });
+        if (heroSeeds.dfield.length > 14) heroSeeds.dfield.splice(4, 1);
+      } else if (heroMode === "pplane") {
+        const m = makeMapper(rect.width, rect.height, -3.6, 3.6, -3.2, 3.2, 20);
+        heroSeeds.pplane.push({ x: m.fromX(px), y: m.fromY(py), user: true });
+        if (heroSeeds.pplane.length > 10) heroSeeds.pplane.splice(3, 1);
+      } else {
+        const aspect = rect.width / rect.height, ySpan = 1.65, xSpan = ySpan * aspect;
+        heroSeeds.dplane = [{ x: -xSpan + (px / rect.width) * (2 * xSpan), y: ySpan - (py / rect.height) * (2 * ySpan), user: true }];
+      }
+      drawHeroCanvas();
+    });
+
+    document.querySelectorAll("[data-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        heroMode = btn.getAttribute("data-mode");
+        document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        updateHeroModeLabels();
+        drawHeroCanvas();
+      });
+    });
+
+    document.getElementById("heroResetBtn").addEventListener("click", () => {
+      heroSeeds[heroMode] = JSON.parse(JSON.stringify(defaultHeroSeeds[heroMode]));
+      drawHeroCanvas();
+    });
+
+    function drawCardDfield() {
+      const { ctx, w, h } = prepCanvas(document.getElementById("cardCanvasDfield"));
+      const pal = getCanvasPalette(); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+      const xMin = 0, xMax = 6, yMin = -0.25, yMax = 1.35;
+      const m = makeMapper(w, h, xMin, xMax, yMin, yMax, 14);
+      drawAxes(ctx, w, h, m, pal);
+      const f = (x, y) => y * (1 - y) - 0.16;
+      ctx.strokeStyle = pal.vector; ctx.lineWidth = 1.1;
+      for (let i = 0; i <= 16; i++) {
+        const x = xMin + (i / 16) * (xMax - xMin);
+        for (let j = 0; j <= 10; j++) {
+          const y = yMin + (j / 10) * (yMax - yMin);
+          const ang = Math.atan2(-f(x, y) * ((h - 28) / (yMax - yMin)), (w - 28) / (xMax - xMin));
+          const px = m.toX(x), py = m.toY(y);
+          ctx.beginPath(); ctx.moveTo(px - Math.cos(ang) * 6, py - Math.sin(ang) * 6);
+          ctx.lineTo(px + Math.cos(ang) * 6, py + Math.sin(ang) * 6); ctx.stroke();
+        }
+      }
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.rose; ctx.lineWidth = 1.2;
+      [0.2, 0.8].forEach(eq => { ctx.beginPath(); ctx.moveTo(m.toX(xMin), m.toY(eq)); ctx.lineTo(m.toX(xMax), m.toY(eq)); ctx.stroke(); });
+      ctx.restore();
+      [0.14, 0.28, 0.45, 1.22].forEach((y0, idx) => {
+        ctx.strokeStyle = idx === 0 ? pal.rose : pal.teal; ctx.lineWidth = 2;
+        let x = 0, y = y0, dx = 0.04; ctx.beginPath(); ctx.moveTo(m.toX(x), m.toY(y));
+        for (let k = 0; k < 160; k++) {
+          const k1 = f(x, y), k2 = f(x + dx / 2, y + dx * k1 / 2), k3 = f(x + dx / 2, y + dx * k2 / 2), k4 = f(x + dx, y + dx * k3);
+          x += dx; y += (dx / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+          if (y < yMin - 0.5 || y > yMax + 0.5) break;
+          ctx.lineTo(m.toX(x), m.toY(y));
+        }
+        ctx.stroke();
+      });
+    }
+
+    function drawCardPplane() {
+      const { ctx, w, h } = prepCanvas(document.getElementById("cardCanvasPplane"));
+      const pal = getCanvasPalette(); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+      const xMin = -4.6, xMax = 4.6, yMin = -2.8, yMax = 2.8;
+      const m = makeMapper(w, h, xMin, xMax, yMin, yMax, 14);
+      drawAxes(ctx, w, h, m, pal);
+      const fx = (x, y) => y, fy = (x, y) => -Math.sin(x) - 0.24 * y;
+      ctx.strokeStyle = pal.vector; ctx.lineWidth = 1;
+      for (let i = 0; i <= 16; i++) {
+        const x = xMin + (i / 16) * (xMax - xMin);
+        for (let j = 0; j <= 10; j++) {
+          const y = yMin + (j / 10) * (yMax - yMin);
+          const ang = Math.atan2(-fy(x, y), fx(x, y)), px = m.toX(x), py = m.toY(y);
+          ctx.beginPath(); ctx.moveTo(px - Math.cos(ang) * 5.5, py - Math.sin(ang) * 5.5);
+          ctx.lineTo(px + Math.cos(ang) * 5.5, py + Math.sin(ang) * 5.5); ctx.stroke();
+        }
+      }
+      [[-4.2, 2.1, pal.blue], [4.2, -2.1, pal.blue], [-2.7, 1.15, pal.teal], [2.7, -1.15, pal.teal], [-4.2, 1.35, pal.rose]].forEach(([x0, y0, col]) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.9; let x = x0, y = y0, dt = 0.04;
+        ctx.beginPath(); ctx.moveTo(m.toX(x), m.toY(y));
+        for (let k = 0; k < 420; k++) {
+          const k1x = fx(x, y), k1y = fy(x, y), k2x = fx(x + dt * k1x / 2, y + dt * k1y / 2), k2y = fy(x + dt * k1x / 2, y + dt * k1y / 2);
+          const k3x = fx(x + dt * k2x / 2, y + dt * k2y / 2), k3y = fy(x + dt * k2x / 2, y + dt * k2y / 2);
+          const k4x = fx(x + dt * k3x, y + dt * k3y), k4y = fy(x + dt * k3x, y + dt * k3y);
+          x += (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x); y += (dt / 6) * (k1y + 2 * k2y + 2 * k3y + k4y);
+          if (x < xMin - 0.5 || x > xMax + 0.5) break;
+          ctx.lineTo(m.toX(x), m.toY(y));
+        }
+        ctx.stroke();
+      });
+      [-Math.PI, 0, Math.PI].forEach(ex => {
+        ctx.fillStyle = ex === 0 ? pal.blue : pal.eqFill; ctx.strokeStyle = pal.eqStroke; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(m.toX(ex), m.toY(0), 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+    }
+
+    function drawCardDplane() {
+      const { ctx, w, h } = prepCanvas(document.getElementById("cardCanvasDplane"));
+      const pal = getCanvasPalette(); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+      const splitX = Math.round(w * 0.48);
+      const m1 = makeMapper(splitX, h, 0, 1, 0, 1, 16);
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
+      ctx.strokeRect(m1.toX(0), m1.toY(1), m1.toX(1) - m1.toX(0), m1.toY(0) - m1.toY(1));
+      ctx.beginPath(); ctx.moveTo(m1.toX(0), m1.toY(0)); ctx.lineTo(m1.toX(1), m1.toY(1)); ctx.stroke();
+      const r = 3.55;
+      ctx.strokeStyle = pal.blue; ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const x = i / 80, y = r * x * (1 - x);
+        i === 0 ? ctx.moveTo(m1.toX(x), m1.toY(y)) : ctx.lineTo(m1.toX(x), m1.toY(y));
+      }
+      ctx.stroke();
+      ctx.strokeStyle = pal.rose; ctx.lineWidth = 1.3; let x = 0.22;
+      ctx.beginPath(); ctx.moveTo(m1.toX(x), m1.toY(0));
+      for (let k = 0; k < 36; k++) { const y = r * x * (1 - x); ctx.lineTo(m1.toX(x), m1.toY(y)); ctx.lineTo(m1.toX(y), m1.toY(y)); x = y; }
+      ctx.stroke();
+      ctx.strokeStyle = pal.axis; ctx.beginPath(); ctx.moveTo(splitX + 2, 14); ctx.lineTo(splitX + 2, h - 14); ctx.stroke();
+      const rx0 = splitX + 14, rx1 = w - 14, ry0 = 16, ry1 = h - 16, steps = Math.max(60, Math.round(rx1 - rx0));
+      ctx.fillStyle = pal.rose; ctx.globalAlpha = 0.65;
+      for (let i = 0; i < steps; i++) {
+        const rv = 2.8 + (i / steps) * 1.18; let xv = 0.5;
+        for (let t = 0; t < 120; t++) xv = rv * xv * (1 - xv);
+        const px = rx0 + (i / steps) * (rx1 - rx0);
+        for (let t = 0; t < 38; t++) { xv = rv * xv * (1 - xv); ctx.fillRect(px, ry1 - xv * (ry1 - ry0), 1.2, 1.2); }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawCapModels() {
+      const { ctx, w, h } = prepCanvas(document.getElementById("capCanvasModels"));
+      const pal = getCanvasPalette(); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+      const m = makeMapper(w, h, -0.05, 1.15, -0.05, 0.95, 18);
+      drawAxes(ctx, w, h, m, pal);
+      const fx = (x, y) => x * (1 - x) - (x * y) / (0.38 + x), fy = (x, y) => 0.7 * y * (-0.32 + x / (0.38 + x));
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2; ctx.strokeStyle = pal.teal;
+      ctx.beginPath();
+      for (let x = 0; x <= 1.05; x += 0.02) { const y = (1 - x) * (0.38 + x); x === 0 ? ctx.moveTo(m.toX(x), m.toY(y)) : ctx.lineTo(m.toX(x), m.toY(y)); }
+      ctx.stroke();
+      const xEq = (0.32 * 0.38) / 0.68;
+      ctx.strokeStyle = pal.rose; ctx.beginPath(); ctx.moveTo(m.toX(xEq), m.toY(0)); ctx.lineTo(m.toX(xEq), m.toY(0.95)); ctx.stroke();
+      ctx.restore();
+      [[0.16, 0.45, pal.blue], [0.82, 0.14, pal.teal]].forEach(([x0, y0, col]) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 2; let x = x0, y = y0, dt = 0.05;
+        ctx.beginPath(); ctx.moveTo(m.toX(x), m.toY(y));
+        for (let k = 0; k < 750; k++) {
+          const k1x = fx(x, y), k1y = fy(x, y), k2x = fx(x + dt * k1x / 2, y + dt * k1y / 2), k2y = fy(x + dt * k1x / 2, y + dt * k1y / 2);
+          const k3x = fx(x + dt * k2x / 2, y + dt * k2y / 2), k3y = fy(x + dt * k2x / 2, y + dt * k2y / 2);
+          const k4x = fx(x + dt * k3x, y + dt * k3y), k4y = fy(x + dt * k3x, y + dt * k3y);
+          x += (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x); y += (dt / 6) * (k1y + 2 * k2y + 2 * k3y + k4y);
+          ctx.lineTo(m.toX(x), m.toY(y));
+        }
+        ctx.stroke();
+      });
+      [[0, 0], [1, 0], [xEq, (1 - xEq) * (0.38 + xEq)]].forEach(([ex, ey], i) => {
+        ctx.fillStyle = i === 2 ? pal.rose : pal.eqFill; ctx.strokeStyle = pal.eqStroke; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(m.toX(ex), m.toY(ey), 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+    }
+
+    function drawCapIsoclines() {
+      const { ctx, w, h } = prepCanvas(document.getElementById("capCanvasIsoclines"));
+      const pal = getCanvasPalette(); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+      const xMin = -2.4, xMax = 2.4, yMin = -1.6, yMax = 3.2;
+      const m = makeMapper(w, h, xMin, xMax, yMin, yMax, 18);
+      drawAxes(ctx, w, h, m, pal);
+      ctx.strokeStyle = pal.vector; ctx.lineWidth = 1;
+      for (let i = 0; i <= 18; i++) {
+        const x = xMin + (i / 18) * (xMax - xMin);
+        for (let j = 0; j <= 10; j++) {
+          const y = yMin + (j / 10) * (yMax - yMin);
+          const ang = Math.atan2(-(x * x - y) * ((h - 36) / (yMax - yMin)), (w - 36) / (xMax - xMin));
+          const px = m.toX(x), py = m.toY(y);
+          ctx.beginPath(); ctx.moveTo(px - Math.cos(ang) * 5.5, py - Math.sin(ang) * 5.5);
+          ctx.lineTo(px + Math.cos(ang) * 5.5, py + Math.sin(ang) * 5.5); ctx.stroke();
+        }
+      }
+      [{ c: -1, col: pal.blue }, { c: 0, col: pal.rose }, { c: 1, col: pal.teal }, { c: 2, col: pal.amber }].forEach(({ c, col }) => {
+        ctx.strokeStyle = col; ctx.lineWidth = c === 0 ? 2.4 : 1.7; ctx.beginPath(); let st = false;
+        for (let x = xMin; x <= xMax; x += 0.04) {
+          const y = x * x - c;
+          if (y < yMin || y > yMax) { st = false; continue; }
+          if (!st) { ctx.moveTo(m.toX(x), m.toY(y)); st = true; } else ctx.lineTo(m.toX(x), m.toY(y));
+        }
+        ctx.stroke();
+      });
+    }
+
+    function drawCapTimePhase() {
+      const { ctx, w, h } = prepCanvas(document.getElementById("capCanvasTimePhase"));
+      const pal = getCanvasPalette(); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+      const I = 0.5, fv = (v, u) => v - (v * v * v) / 3 - u + I, fw = (v, u) => 0.08 * (v + 0.7 - 0.8 * u);
+      const pts = []; let v = -1.1, u = -0.3, dt = 0.12;
+      for (let k = 0; k < 720; k++) {
+        pts.push({ t: k * dt, v, u });
+        const k1v = fv(v, u), k1u = fw(v, u), k2v = fv(v + dt * k1v / 2, u + dt * k1u / 2), k2u = fw(v + dt * k1v / 2, u + dt * k1u / 2);
+        const k3v = fv(v + dt * k2v / 2, u + dt * k2u / 2), k3u = fw(v + dt * k2v / 2, u + dt * k2u / 2);
+        const k4v = fv(v + dt * k3v, u + dt * k3u), k4u = fw(v + dt * k3v, u + dt * k3u);
+        v += (dt / 6) * (k1v + 2 * k2v + 2 * k3v + k4v); u += (dt / 6) * (k1u + 2 * k2u + 2 * k3u + k4u);
+      }
+      const splitX = Math.round(w * 0.44);
+      const mp = makeMapper(splitX, h, -2.4, 2.4, -0.8, 1.8, 16);
+      drawAxes(ctx, splitX, h, mp, pal);
+      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2; ctx.beginPath();
+      for (let vx = -2.2; vx <= 2.2; vx += 0.05) {
+        const wy = vx - (vx * vx * vx) / 3 + I;
+        vx === -2.2 ? ctx.moveTo(mp.toX(vx), mp.toY(wy)) : ctx.lineTo(mp.toX(vx), mp.toY(wy));
+      }
+      ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = pal.teal; ctx.lineWidth = 2; ctx.beginPath();
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(mp.toX(p.v), mp.toY(p.u)) : ctx.lineTo(mp.toX(p.v), mp.toY(p.u)));
+      ctx.stroke();
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(splitX + 2, 12); ctx.lineTo(splitX + 2, h - 12); ctx.stroke();
+      const rightW = w - splitX - 8, tMax = pts[pts.length - 1].t;
+      const tx = t => splitX + 14 + (t / tMax) * (rightW - 22);
+      const ty = val => h - 18 - ((val + 2.4) / 4.8) * (h - 36);
+      ctx.strokeStyle = pal.axis; ctx.beginPath(); ctx.moveTo(splitX + 14, ty(0)); ctx.lineTo(w - 14, ty(0)); ctx.stroke();
+      ctx.strokeStyle = pal.teal; ctx.lineWidth = 2; ctx.beginPath();
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(tx(p.t), ty(p.v)) : ctx.lineTo(tx(p.t), ty(p.v))); ctx.stroke();
+      ctx.strokeStyle = pal.rose; ctx.lineWidth = 1.7; ctx.beginPath();
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(tx(p.t), ty(p.u)) : ctx.lineTo(tx(p.t), ty(p.u))); ctx.stroke();
+    }
+
+    function redrawAllCanvases() {
+      drawHeroCanvas();
+      drawCardDfield();
+      drawCardPplane();
+      drawCardDplane();
+      drawCapModels();
+      drawCapIsoclines();
+      drawCapTimePhase();
+    }
+
+    // Detect initial language (saved preference -> browser language -> pt-br)
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem("suite-edo-lang");
+        if (saved && TRANSLATIONS[saved]) return saved;
+      } catch {}
+      const nav = (navigator.language || "pt-br").toLowerCase();
+      if (nav.startsWith("pt")) return "pt-br";
+      const base = nav.split("-")[0];
+      return TRANSLATIONS[base] ? base : "pt-br";
+    }
+
+    function detectInitialTheme() {
+      try {
+        const saved = localStorage.getItem("suite-edo-theme");
+        if (saved === "light" || saved === "dark") return saved;
+      } catch {}
+      return "dark";
+    }
+
+    setupLegacyDownloads();
+    applyLanguage(detectInitialLang());
+    setTheme(detectInitialTheme());
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(redrawAllCanvases, 80);
+    });
+  </script>
+  <script data-goatcounter="https://suite-edo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        fetch('https://suite-edo.goatcounter.com/counter/TOTAL.json')
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data && data.count) {
+              const el = document.getElementById('gc-visitors-count');
+              const wrap = document.getElementById('gc-visitors-wrap');
+              if (el && wrap) {
+                el.textContent = data.count;
+                wrap.style.display = '';
+              }
+            }
+          })
+          .catch(() => {});
+      }, 600);
+    });
+  </script>
 </body>
 </html>
