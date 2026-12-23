@@ -122,11 +122,14 @@
     }
 
     .header-inner {
-      height: 64px;
+      min-height: 60px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.5rem 0.75rem;
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
     }
 
     .brand {
@@ -154,6 +157,7 @@
       font-size: 0.95rem;
       letter-spacing: -0.015em;
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .brand-sub {
@@ -161,18 +165,32 @@
       font-size: 0.75rem;
       color: var(--text-muted);
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .main-nav {
-      display: none;
+      order: 3;
+      width: 100%;
+      display: flex;
       align-items: center;
-      gap: 1.5rem;
-      font-size: 0.875rem;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8125rem;
       font-weight: 500;
       color: var(--text-muted);
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-
+    .main-nav::-webkit-scrollbar { display: none; }
+    .main-nav a { white-space: nowrap; }
     .main-nav a:hover { color: var(--text); }
+
+    section[id],
+    div[id="languages"] {
+      scroll-margin-top: 104px;
+    }
 
     .header-controls {
       display: flex;
@@ -833,7 +851,26 @@
     }
 
     @media (min-width: 768px) {
-      .main-nav { display: flex; }
+      .header-inner {
+        height: 64px;
+        flex-wrap: nowrap;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      .main-nav {
+        order: 0;
+        width: auto;
+        justify-content: center;
+        gap: 1.5rem;
+        padding-top: 0;
+        border-top: 0;
+        font-size: 0.875rem;
+        overflow-x: visible;
+      }
+      section[id],
+      div[id="languages"] {
+        scroll-margin-top: 76px;
+      }
       .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -905,12 +942,12 @@
           </svg>
         </span>
         <span>
-          <span class="brand-title">Suíte EDO</span>
+          <span class="brand-title" data-i18n="brandTitle">Suíte EDO</span>
           <span class="brand-sub">DMAT · UFPR</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Navegação principal">
+      <nav class="main-nav" aria-label="Navegação principal" data-i18n-aria="navAria">
         <a href="#tools" data-i18n="navTools">Ferramentas</a>
         <a href="#capabilities" data-i18n="navCapabilities">Recursos</a>
         <a href="#languages" data-i18n="navLanguages">11 Idiomas</a>
@@ -918,13 +955,13 @@
       </nav>
 
       <div class="header-controls">
-        <button id="themeToggleBtn" type="button" class="ctrl-btn" title="Alternar tema claro / escuro" aria-label="Alternar tema claro / escuro">
+        <button id="themeToggleBtn" type="button" class="ctrl-btn" title="Alternar tema claro / escuro" aria-label="Alternar tema claro / escuro" data-i18n-title="themeToggleAria" data-i18n-aria="themeToggleAria">
           <span id="themeIcon" aria-hidden="true">☀</span>
           <span data-i18n="themeToggle">Tema</span>
         </button>
 
-        <label for="langSelect" class="sr-only">Idioma</label>
-        <select id="langSelect" class="lang-select" aria-label="Selecionar idioma">
+        <label for="langSelect" class="sr-only" data-i18n="langSelectAria">Selecionar idioma</label>
+        <select id="langSelect" class="lang-select" aria-label="Selecionar idioma" data-i18n-aria="langSelectAria">
           <option value="pt-br">🇧🇷 PT-BR</option>
           <option value="en">🇺🇸 EN</option>
           <option value="es">🇪🇸 ES</option>
@@ -946,12 +983,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="inst-logos" aria-label="Links institucionais UFPR e DMAT">
-            <a href="https://ufpr.br/" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Universidade Federal do Paraná (UFPR)" aria-label="Universidade Federal do Paraná (UFPR)">
+          <div class="inst-logos" aria-label="Links institucionais UFPR e DMAT" data-i18n-aria="instLogosAria">
+            <a href="https://ufpr.br/" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Universidade Federal do Paraná (UFPR)" aria-label="Universidade Federal do Paraná (UFPR)" data-i18n-title="ufprTitle" data-i18n-aria="ufprTitle">
               <img src="ufpr_1000.jpg" alt="Logo UFPR" class="inst-logo-img" onerror="this.style.display='none';this.parentElement.querySelector('.inst-logo-fallback').style.display='inline';" />
               <span class="inst-logo-fallback">UFPR ↗</span>
             </a>
-            <a href="https://mat.ufpr.br/departamento/index.html" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Departamento de Matemática — UFPR (DMAT)" aria-label="Departamento de Matemática — UFPR (DMAT)">
+            <a href="https://mat.ufpr.br/departamento/index.html" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Departamento de Matemática — UFPR (DMAT)" aria-label="Departamento de Matemática — UFPR (DMAT)" data-i18n-title="dmatTitle" data-i18n-aria="dmatTitle">
               <img src="dmatufpr.png" alt="Logo DMAT UFPR" class="inst-logo-img" onerror="this.style.display='none';this.parentElement.querySelector('.inst-logo-fallback').style.display='inline';" />
               <span class="inst-logo-fallback">DMAT · UFPR ↗</span>
             </a>
@@ -992,7 +1029,7 @@
         <!-- Live Interactive Math Sandbox -->
         <div class="sandbox">
           <div class="sandbox-bar">
-            <div class="tab-group" role="tablist" aria-label="Demonstração interativa">
+            <div class="tab-group" role="tablist" aria-label="Demonstração interativa" data-i18n-aria="labTabsAria">
               <button type="button" role="tab" aria-selected="true" data-mode="dfield" class="tab-btn">dfieldX</button>
               <button type="button" role="tab" aria-selected="false" data-mode="pplane" class="tab-btn">pplaneX</button>
               <button type="button" role="tab" aria-selected="false" data-mode="dplane" class="tab-btn">dplane</button>
@@ -1229,7 +1266,7 @@
           <div class="cite-quote">
             <strong data-i18n="citeLabel">Citação recomendada:</strong>
             <p data-i18n="citeText">
-              Ribeiro de Santana, Luiz Antonio (2026) "dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education," <em>CODEE Journal</em>: Vol. 20: Iss. 1, Article 6. Available at: https://scholarship.claremont.edu/codee/vol20/iss1/6 | DOI: https://doi.org/10.5642/codee.tijl7487
+              Ribeiro de Santana, Luiz Antonio (2026) "dfieldX and pplaneX: Modern Open-Source Java Tools for Direction Fields and Phase Plane Analysis in ODE Education," <em>CODEE Journal</em>: Vol. 20: Iss. 1, Article 6. Available at: <a href="https://scholarship.claremont.edu/codee/vol20/iss1/6/" target="_blank" rel="noopener noreferrer">https://scholarship.claremont.edu/codee/vol20/iss1/6</a> | DOI: <a href="https://doi.org/10.5642/codee.tijl7487" target="_blank" rel="noopener noreferrer">https://doi.org/10.5642/codee.tijl7487</a>
             </p>
           </div>
 
@@ -1260,12 +1297,12 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="inst-logos inst-logos-footer" aria-label="Links institucionais UFPR e DMAT">
-        <a href="https://ufpr.br/" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Universidade Federal do Paraná (UFPR)" aria-label="Universidade Federal do Paraná (UFPR)">
+      <div class="inst-logos inst-logos-footer" aria-label="Links institucionais UFPR e DMAT" data-i18n-aria="instLogosAria">
+        <a href="https://ufpr.br/" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Universidade Federal do Paraná (UFPR)" aria-label="Universidade Federal do Paraná (UFPR)" data-i18n-title="ufprTitle" data-i18n-aria="ufprTitle">
           <img src="ufpr_1000.jpg" alt="Logo UFPR" class="inst-logo-footer-img" onerror="this.style.display='none';this.parentElement.querySelector('.inst-logo-fallback').style.display='inline';" />
           <span class="inst-logo-fallback">UFPR ↗</span>
         </a>
-        <a href="https://mat.ufpr.br/departamento/index.html" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Departamento de Matemática — UFPR (DMAT)" aria-label="Departamento de Matemática — UFPR (DMAT)">
+        <a href="https://mat.ufpr.br/departamento/index.html" target="_blank" rel="noopener noreferrer" class="inst-logo-link" title="Departamento de Matemática — UFPR (DMAT)" aria-label="Departamento de Matemática — UFPR (DMAT)" data-i18n-title="dmatTitle" data-i18n-aria="dmatTitle">
           <img src="dmatufpr.png" alt="Logo DMAT UFPR" class="inst-logo-footer-img" onerror="this.style.display='none';this.parentElement.querySelector('.inst-logo-fallback').style.display='inline';" />
           <span class="inst-logo-fallback">DMAT · UFPR ↗</span>
         </a>
@@ -1298,7 +1335,10 @@
 
     const TRANSLATIONS = {
       "pt-br": {
+        brandTitle: "Suíte EDO",
         pageTitle: "Suíte EDO | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "Navegação principal", themeToggleAria: "Alternar tema claro / escuro", langSelectAria: "Selecionar idioma",
+        instLogosAria: "Links institucionais UFPR e DMAT", ufprTitle: "Universidade Federal do Paraná (UFPR)", dmatTitle: "Departamento de Matemática — UFPR (DMAT)", labTabsAria: "Demonstração interativa",
         navTools: "Ferramentas", navCapabilities: "Recursos", navLanguages: "11 Idiomas", navCite: "Como Citar", themeToggle: "Tema",
         heroEyebrow: "DMAT · Universidade Federal do Paraná (UFPR)",
         h1: "Suíte de Análise de EDOs",
@@ -1340,7 +1380,10 @@
         footerVisitors: "Visitantes:"
       },
       "en": {
+        brandTitle: "ODE Suite",
         pageTitle: "ODE Analysis Suite | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "Main navigation", themeToggleAria: "Toggle light / dark theme", langSelectAria: "Select language",
+        instLogosAria: "UFPR and DMAT institutional links", ufprTitle: "Federal University of Paraná (UFPR)", dmatTitle: "Department of Mathematics — UFPR (DMAT)", labTabsAria: "Interactive demo",
         navTools: "Tools", navCapabilities: "Capabilities", navLanguages: "11 Languages", navCite: "How to Cite", themeToggle: "Theme",
         heroEyebrow: "DMAT · Federal University of Paraná (UFPR)",
         h1: "ODE Analysis Suite",
@@ -1382,7 +1425,10 @@
         footerVisitors: "Visitors:"
       },
       "es": {
-        pageTitle: "Suite de Análisis de EDO | dfieldX, pplaneX & dplane",
+        brandTitle: "Suite EDO",
+        pageTitle: "Suite de Análisis de EDO | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "Navegación principal", themeToggleAria: "Alternar tema claro / oscuro", langSelectAria: "Seleccionar idioma",
+        instLogosAria: "Enlaces institucionales UFPR y DMAT", ufprTitle: "Universidad Federal de Paraná (UFPR)", dmatTitle: "Departamento de Matemáticas — UFPR (DMAT)", labTabsAria: "Demostración interactiva",
         navTools: "Herramientas", navCapabilities: "Capacidades", navLanguages: "11 Idiomas", navCite: "Cómo Citar", themeToggle: "Tema",
         heroEyebrow: "DMAT · Universidad Federal de Paraná (UFPR)",
         h1: "Suite de Análisis de EDO",
@@ -1424,7 +1470,10 @@
         footerVisitors: "Visitantes:"
       },
       "fr": {
-        pageTitle: "Suite d'Analyse d'EDO | dfieldX, pplaneX & dplane",
+        brandTitle: "Suite EDO",
+        pageTitle: "Suite d'Analyse d'EDO | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "Navigation principale", themeToggleAria: "Basculer thème clair / sombre", langSelectAria: "Choisir la langue",
+        instLogosAria: "Liens institutionnels UFPR et DMAT", ufprTitle: "Université Fédérale du Paraná (UFPR)", dmatTitle: "Département de Mathématiques — UFPR (DMAT)", labTabsAria: "Démonstration interactive",
         navTools: "Outils", navCapabilities: "Capacités", navLanguages: "11 Langues", navCite: "Citer", themeToggle: "Thème",
         heroEyebrow: "DMAT · Université Fédérale du Paraná (UFPR)",
         h1: "Suite d'Analyse d'EDO",
@@ -1456,7 +1505,7 @@
         f4Title: "Expansion Éducative Mondiale",
         f4Desc: "Entièrement internationalisé en 11 langues. Comprend des guides tutoriels détaillés décrivant les formulations mathématiques.",
         langGridPrompt: "Cliquez sur une langue pour traduire cette page instantanément :",
-        teaserDesc: "Simulateur web interactif pour systèmes dynamiques discrets 1D, 2D et complexes : diagrammes Cobweb, bifurcations, portraits de phase et Fractales &amp; Bassins d’Attraction (Newton, Halley, Mandelbrot et Julia — hommage à la Profe. Dr. Elizabeth Wegner Karas) en 11 langues.",
+        teaserDesc: "Simulateur web interactif pour systèmes dynamiques discrets 1D, 2D et complexes : diagrammes Cobweb, bifurcations, portraits de phase et Fractales &amp; Bassins d’Attraction (Newton, Halley, Mandelbrot et Julia — hommage à la Prof. Dr. Elizabeth Wegner Karas) en 11 langues.",
         btnLaunchWeb: "Lancer le Simulateur Web",
         citeTitle: "Publication et Comment Citer", citeLabel: "Citation recommandée :", citeText: CITE_TEXT_COMMON,
         copyBib: "Copier BibTeX", copiedBib: "Copié !",
@@ -1466,7 +1515,10 @@
         footerVisitors: "Visiteurs :"
       },
       "it": {
-        pageTitle: "Suite di Analisi di EDO | dfieldX, pplaneX & dplane",
+        brandTitle: "Suite EDO",
+        pageTitle: "Suite di Analisi di EDO | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "Navigazione principale", themeToggleAria: "Cambia tema chiaro / scuro", langSelectAria: "Seleziona lingua",
+        instLogosAria: "Link istituzionali UFPR e DMAT", ufprTitle: "Università Federale del Paraná (UFPR)", dmatTitle: "Dipartimento di Matematica — UFPR (DMAT)", labTabsAria: "Dimostrazione interattiva",
         navTools: "Strumenti", navCapabilities: "Capacità", navLanguages: "11 Lingue", navCite: "Come Citare", themeToggle: "Tema",
         heroEyebrow: "DMAT · Università Federale del Paraná (UFPR)",
         h1: "Suite di Analisi di EDO",
@@ -1508,7 +1560,10 @@
         footerVisitors: "Visitatori:"
       },
       "de": {
-        pageTitle: "DGL-Analyse-Suite | dfieldX, pplaneX & dplane",
+        brandTitle: "DGL-Suite",
+        pageTitle: "DGL-Analyse-Suite | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "Hauptnavigation", themeToggleAria: "Helles / dunkles Design umschalten", langSelectAria: "Sprache auswählen",
+        instLogosAria: "Institutionelle Links UFPR und DMAT", ufprTitle: "Bundesuniversität von Paraná (UFPR)", dmatTitle: "Institut für Mathematik — UFPR (DMAT)", labTabsAria: "Interaktive Demonstration",
         navTools: "Werkzeuge", navCapabilities: "Funktionen", navLanguages: "11 Sprachen", navCite: "Zitieren", themeToggle: "Design",
         heroEyebrow: "DMAT · Bundesuniversität von Paraná (UFPR)",
         h1: "DGL-Analyse-Suite",
@@ -1550,7 +1605,10 @@
         footerVisitors: "Besucher:"
       },
       "ru": {
-        pageTitle: "Пакет Анализа ОДУ | dfieldX, pplaneX & dplane",
+        brandTitle: "Пакет ОДУ",
+        pageTitle: "Пакет Анализа ОДУ | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "Основная навигация", themeToggleAria: "Переключить светлую / тёмную тему", langSelectAria: "Выбрать язык",
+        instLogosAria: "Институциональные ссылки UFPR и DMAT", ufprTitle: "Федеральный университет Параны (UFPR)", dmatTitle: "Факультет математики — UFPR (DMAT)", labTabsAria: "Интерактивная демонстрация",
         navTools: "Инструменты", navCapabilities: "Возможности", navLanguages: "11 языков", navCite: "Цитирование", themeToggle: "Тема",
         heroEyebrow: "DMAT · Федеральный университет Параны (UFPR)",
         h1: "Пакет Анализа ОДУ",
@@ -1592,7 +1650,10 @@
         footerVisitors: "Посетители:"
       },
       "bg": {
-        pageTitle: "Пакет за Анализ на ОДУ | dfieldX, pplaneX & dplane",
+        brandTitle: "Пакет ОДУ",
+        pageTitle: "Пакет за Анализ на ОДУ | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "Основна навигация", themeToggleAria: "Превключване на светла / тъмна тема", langSelectAria: "Избор на език",
+        instLogosAria: "Институционални връзки UFPR и DMAT", ufprTitle: "Федерален университет на Парана (UFPR)", dmatTitle: "Катедра по математика — UFPR (DMAT)", labTabsAria: "Интерактивна демонстрация",
         navTools: "Инструменти", navCapabilities: "Възможности", navLanguages: "11 езика", navCite: "Цитиране", themeToggle: "Тема",
         heroEyebrow: "DMAT · Федерален университет на Парана (UFPR)",
         h1: "Пакет за Анализ на ОДУ",
@@ -1634,7 +1695,10 @@
         footerVisitors: "Посетители:"
       },
       "uk": {
-        pageTitle: "Пакет Аналізу ЗДУ | dfieldX, pplaneX & dplane",
+        brandTitle: "Пакет ЗДУ",
+        pageTitle: "Пакет Аналізу ЗДУ | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "Основна навігація", themeToggleAria: "Перемкнути світлу / темну тему", langSelectAria: "Вибрати мову",
+        instLogosAria: "Інституційні посилання UFPR та DMAT", ufprTitle: "Федеральний університет Парани (UFPR)", dmatTitle: "Департамент математики — UFPR (DMAT)", labTabsAria: "Інтерактивна демонстрація",
         navTools: "Інструменти", navCapabilities: "Можливості", navLanguages: "11 мов", navCite: "Цитування", themeToggle: "Тема",
         heroEyebrow: "DMAT · Федеральний університет Парани (UFPR)",
         h1: "Пакет Аналізу ЗДУ",
@@ -1676,7 +1740,10 @@
         footerVisitors: "Відвідувачі:"
       },
       "ja": {
-        pageTitle: "常微分方程式（ODE）解析スイート | dfieldX, pplaneX & dplane",
+        brandTitle: "ODE スイート",
+        pageTitle: "常微分方程式（ODE）解析スイート | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "メインナビゲーション", themeToggleAria: "ライト / ダークテーマ切替", langSelectAria: "言語を選択",
+        instLogosAria: "UFPR・DMAT 公式リンク", ufprTitle: "パラナ連邦大学（UFPR）", dmatTitle: "数学科 — UFPR（DMAT）", labTabsAria: "インタラクティブデモ",
         navTools: "ツール", navCapabilities: "解析機能", navLanguages: "11 言語", navCite: "引用方法", themeToggle: "テーマ",
         heroEyebrow: "DMAT · パラナ連邦大学（UFPR）",
         h1: "常微分方程式（ODE）解析スイート",
@@ -1715,10 +1782,13 @@
         footerDev: "開発：Luiz Antonio Ribeiro de Santana 教授 | DMAT - パラナ連邦大学（UFPR）",
         footerPolking: "John C. Polking 教授（ライス大学）によるオリジナル作品（dfield および pplane）に基づいています。",
         footerLicense: '<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a> に基づく 100% オープンソースプロジェクトです。',
-        footerVisitors: "訪問者数:"
+        footerVisitors: "訪問者数："
       },
       "zh": {
-        pageTitle: "常微分方程（ODE）分析套件 | dfieldX, pplaneX & dplane",
+        brandTitle: "ODE 套件",
+        pageTitle: "常微分方程（ODE）分析套件 | dfieldX, pplaneX & dplane — DMAT UFPR",
+        navAria: "主导航", themeToggleAria: "切换浅色 / 深色主题", langSelectAria: "选择语言",
+        instLogosAria: "UFPR 与 DMAT 机构链接", ufprTitle: "巴拉那联邦大学（UFPR）", dmatTitle: "数学系 — UFPR（DMAT）", labTabsAria: "交互演示",
         navTools: "工具", navCapabilities: "分析能力", navLanguages: "11 种语言", navCite: "引用方式", themeToggle: "主题",
         heroEyebrow: "DMAT · 巴拉那联邦大学（UFPR）",
         h1: "常微分方程（ODE）分析套件",
@@ -1772,6 +1842,8 @@
       document.documentElement.setAttribute("data-theme", theme);
       try { localStorage.setItem("suite-edo-theme", theme); } catch {}
       document.getElementById("themeIcon").textContent = theme === "light" ? "☾" : "☀";
+      const toggleBtn = document.getElementById("themeToggleBtn");
+      if (toggleBtn) toggleBtn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
       redrawAllCanvases();
     }
 
@@ -1874,14 +1946,23 @@
         const key = el.getAttribute("data-i18n");
         if (dict[key] !== undefined) el.innerHTML = dict[key];
       });
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+        const key = el.getAttribute("data-i18n-aria");
+        if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach(el => {
+        const key = el.getAttribute("data-i18n-title");
+        if (dict[key] !== undefined) el.setAttribute("title", dict[key]);
+      });
       updateHeroModeLabels();
       renderLangGrid();
     }
 
     document.getElementById("langSelect").addEventListener("change", (e) => applyLanguage(e.target.value));
 
+    let copyBibTimer = null;
     document.getElementById("copyBibBtn").addEventListener("click", async () => {
-      const text = document.getElementById("bibtexBlock").textContent;
+      const text = document.getElementById("bibtexBlock").textContent.trim();
       const label = document.getElementById("copyBibLabel");
       const dict = TRANSLATIONS[currentLang] || TRANSLATIONS["pt-br"];
       try {
@@ -1889,13 +1970,19 @@
       } catch {
         const ta = document.createElement("textarea");
         ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
       label.textContent = dict.copiedBib;
-      setTimeout(() => { label.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS["pt-br"]).copyBib; }, 1800);
+      clearTimeout(copyBibTimer);
+      copyBibTimer = setTimeout(() => {
+        label.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS["pt-br"]).copyBib;
+      }, 1800);
     });
 
     // Mathematical Canvas Engine
@@ -2055,13 +2142,14 @@
         ctx.restore();
 
         ctx.strokeStyle = pal.vector; ctx.lineWidth = 1.1;
+        const scaleX = (w - 40) / (xMax - xMin), scaleY = (h - 40) / (yMax - yMin);
         for (let i = 0; i <= 18; i++) {
           const x = xMin + (i / 18) * (xMax - xMin);
           for (let j = 0; j <= 12; j++) {
             const y = yMin + (j / 12) * (yMax - yMin);
             const vx = fx(x, y), vy = fy(x, y);
             if (Math.hypot(vx, vy) < 1e-4) continue;
-            const ang = Math.atan2(-vy, vx), px = m.toX(x), py = m.toY(y);
+            const ang = Math.atan2(-vy * scaleY, vx * scaleX), px = m.toX(x), py = m.toY(y);
             ctx.beginPath(); ctx.moveTo(px - Math.cos(ang) * 4.2, py - Math.sin(ang) * 4.2);
             ctx.lineTo(px + Math.cos(ang) * 4.2, py + Math.sin(ang) * 4.2); ctx.stroke();
           }
@@ -2195,11 +2283,14 @@
       drawAxes(ctx, w, h, m, pal);
       const fx = (x, y) => y, fy = (x, y) => -Math.sin(x) - 0.24 * y;
       ctx.strokeStyle = pal.vector; ctx.lineWidth = 1;
+      const scaleX = (w - 28) / (xMax - xMin), scaleY = (h - 28) / (yMax - yMin);
       for (let i = 0; i <= 16; i++) {
         const x = xMin + (i / 16) * (xMax - xMin);
         for (let j = 0; j <= 10; j++) {
           const y = yMin + (j / 10) * (yMax - yMin);
-          const ang = Math.atan2(-fy(x, y), fx(x, y)), px = m.toX(x), py = m.toY(y);
+          const vx = fx(x, y), vy = fy(x, y);
+          if (Math.hypot(vx, vy) < 1e-4) continue;
+          const ang = Math.atan2(-vy * scaleY, vx * scaleX), px = m.toX(x), py = m.toY(y);
           ctx.beginPath(); ctx.moveTo(px - Math.cos(ang) * 5.5, py - Math.sin(ang) * 5.5);
           ctx.lineTo(px + Math.cos(ang) * 5.5, py + Math.sin(ang) * 5.5); ctx.stroke();
         }
@@ -2259,12 +2350,12 @@
       const pal = getCanvasPalette(); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
       const m = makeMapper(w, h, -0.05, 1.15, -0.05, 0.95, 18);
       drawAxes(ctx, w, h, m, pal);
-      const fx = (x, y) => x * (1 - x) - (x * y) / (0.38 + x), fy = (x, y) => 0.7 * y * (-0.32 + x / (0.38 + x));
+      const fx = (x, y) => x * (1 - x) - (x * y) / (0.4 + x), fy = (x, y) => 0.7 * y * (-0.32 + x / (0.4 + x));
       ctx.save(); ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2; ctx.strokeStyle = pal.teal;
       ctx.beginPath();
-      for (let x = 0; x <= 1.05; x += 0.02) { const y = (1 - x) * (0.38 + x); x === 0 ? ctx.moveTo(m.toX(x), m.toY(y)) : ctx.lineTo(m.toX(x), m.toY(y)); }
+      for (let x = 0; x <= 1.05; x += 0.02) { const y = (1 - x) * (0.4 + x); x === 0 ? ctx.moveTo(m.toX(x), m.toY(y)) : ctx.lineTo(m.toX(x), m.toY(y)); }
       ctx.stroke();
-      const xEq = (0.32 * 0.38) / 0.68;
+      const xEq = (0.32 * 0.4) / 0.68;
       ctx.strokeStyle = pal.rose; ctx.beginPath(); ctx.moveTo(m.toX(xEq), m.toY(0)); ctx.lineTo(m.toX(xEq), m.toY(0.95)); ctx.stroke();
       ctx.restore();
       [[0.16, 0.45, pal.blue], [0.82, 0.14, pal.teal]].forEach(([x0, y0, col]) => {
@@ -2279,7 +2370,7 @@
         }
         ctx.stroke();
       });
-      [[0, 0], [1, 0], [xEq, (1 - xEq) * (0.38 + xEq)]].forEach(([ex, ey], i) => {
+      [[0, 0], [1, 0], [xEq, (1 - xEq) * (0.4 + xEq)]].forEach(([ex, ey], i) => {
         ctx.fillStyle = i === 2 ? pal.rose : pal.eqFill; ctx.strokeStyle = pal.eqStroke; ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.arc(m.toX(ex), m.toY(ey), 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       });
@@ -2392,7 +2483,7 @@
   <script>
     window.addEventListener('load', () => {
       setTimeout(() => {
-        fetch('https://suite-edo.goatcounter.com/counter/TOTAL.json')
+        fetch('https://suite-edo.goatcounter.com/counter/TOTAL.json', { cache: 'no-cache' })
           .then(r => r.ok ? r.json() : null)
           .then(data => {
             if (data && data.count) {
