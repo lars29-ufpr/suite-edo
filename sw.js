@@ -1,4 +1,4 @@
-const CACHE_NAME = "suite-edo-v1";
+const CACHE_NAME = "suite-edo-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,10 @@ const CORE_ASSETS = [
   "./suite-edo-icon-192.png",
   "./suite-edo-icon-512.png",
   "./suite-edo-icon-maskable-512.png",
-  "./apple-touch-icon.png"
+  "./apple-touch-icon.png",
+  "./dfieldx-icon.png",
+  "./pplanex-icon.png",
+  "./dplane-icon.png"
 ];
 
 self.addEventListener("install", (event) => {

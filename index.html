@@ -539,12 +539,37 @@
       flex: 1;
     }
 
+    .quick-app-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
     .tool-title-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .tool-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .tool-app-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     }
 
     .tool-title-row h3 {
@@ -1005,12 +1030,15 @@
           <p class="quick-launch-label" data-i18n="quickLaunchLabel">Acesso direto no navegador — sem instalação</p>
           <div class="quick-launch-row">
             <a href="https://lars29-ufpr.github.io/dfieldX/" target="_blank" rel="noopener noreferrer" class="btn btn-dfield">
+              <img src="dfieldx-icon.png" alt="" class="quick-app-icon" width="22" height="22" aria-hidden="true" />
               <span>dfieldX</span><span class="ver-sub">v2.0</span><span aria-hidden="true">↗</span>
             </a>
             <a href="https://lars29-ufpr.github.io/pplaneX-web/" target="_blank" rel="noopener noreferrer" class="btn btn-pplane">
+              <img src="pplanex-icon.png" alt="" class="quick-app-icon" width="22" height="22" aria-hidden="true" />
               <span>pplaneX</span><span class="ver-sub">v2.0</span><span aria-hidden="true">↗</span>
             </a>
             <a href="https://lars29-ufpr.github.io/dplane/" target="_blank" rel="noopener noreferrer" class="btn btn-dplane">
+              <img src="dplane-icon.png" alt="" class="quick-app-icon" width="22" height="22" aria-hidden="true" />
               <span>dplane</span><span class="ver-sub">v3.0</span><span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -1081,7 +1109,10 @@
             </div>
             <div class="tool-body">
               <div class="tool-title-row">
-                <h3>dfieldX</h3>
+                <div class="tool-brand">
+                  <img src="dfieldx-icon.png" alt="Ícone dfieldX" class="tool-app-icon" width="40" height="40" />
+                  <h3>dfieldX</h3>
+                </div>
                 <code class="ver-pill">v2.0 · Web</code>
               </div>
               <p class="tool-desc" data-i18n="dfDesc">
@@ -1123,7 +1154,10 @@
             </div>
             <div class="tool-body">
               <div class="tool-title-row">
-                <h3>pplaneX</h3>
+                <div class="tool-brand">
+                  <img src="pplanex-icon.png" alt="Ícone pplaneX" class="tool-app-icon" width="40" height="40" />
+                  <h3>pplaneX</h3>
+                </div>
                 <code class="ver-pill">v2.0 · Web</code>
               </div>
               <p class="tool-desc" data-i18n="ppDesc">
@@ -1165,7 +1199,10 @@
             </div>
             <div class="tool-body">
               <div class="tool-title-row">
-                <h3>dplane</h3>
+                <div class="tool-brand">
+                  <img src="dplane-icon.png" alt="Ícone dplane" class="tool-app-icon" width="40" height="40" />
+                  <h3>dplane</h3>
+                </div>
                 <code class="ver-pill">v3.0 · Web</code>
               </div>
               <p class="tool-desc" data-i18n="teaserDesc">
