@@ -670,7 +670,76 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
       font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .roadmap-block {
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .roadmap-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .roadmap-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      font-weight: 720;
+      letter-spacing: -0.015em;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .ver-pill-dev {
+      background: color-mix(in srgb, #f59e0b 16%, transparent);
+      color: #fbbf24;
+      border: 1px solid color-mix(in srgb, #f59e0b 35%, transparent);
+    }
+
+    html[data-theme="light"] .ver-pill-dev {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .tool-role-sub {
+      margin: -0.25rem 0 0.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--pplane);
+    }
+
+    html[data-theme="dark"] .tool-role-sub {
+      color: #60a5fa;
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .tool-tags span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.7rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       color: var(--text-muted);
     }
 
@@ -873,7 +942,8 @@
     @media (min-width: 640px) {
       .lang-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .cite-card { padding: 1.75rem; }
-      .section-head {
+      .section-head,
+      .roadmap-head {
         flex-direction: row;
         align-items: flex-end;
         justify-content: space-between;
@@ -898,10 +968,12 @@
         overflow-x: visible;
       }
       section[id],
-      div[id="languages"] {
+      div[id="languages"],
+      div[id="roadmap"] {
         scroll-margin-top: 76px;
       }
-      .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cap-grid,
+      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     /* Institutional Logos (UFPR & DMAT) */
@@ -1219,6 +1291,83 @@
             </div>
           </article>
         </div>
+
+        <!-- Upcoming Tools Roadmap (In Development) -->
+        <div id="roadmap" class="roadmap-block">
+          <div class="roadmap-head">
+            <div>
+              <p class="eyebrow" data-i18n="roadmapEyebrow">Próximas Ferramentas</p>
+              <h3 class="roadmap-title" data-i18n="roadmapTitle">Em Desenvolvimento</h3>
+            </div>
+            <p class="section-sub" data-i18n="roadmapSubnote">
+              Novos módulos em construção para compactificação no infinito e sistemas dinâmicos 3D/multidimensionais.
+            </p>
+          </div>
+
+          <div class="roadmap-grid">
+            <!-- Retrat -->
+            <article class="tool-card tool-card-dev">
+              <div class="tool-preview">
+                <canvas id="cardCanvasRetrat"></canvas>
+                <code class="formula-tag">x' = P(x,y), y' = Q(x,y) · 𝔻²</code>
+              </div>
+              <div class="tool-body">
+                <div class="tool-title-row">
+                  <div class="tool-brand">
+                    <img src="retrat-icon.png" alt="Ícone Retrat" class="tool-app-icon" width="40" height="40" />
+                    <h3>Retrat</h3>
+                  </div>
+                  <span class="ver-pill ver-pill-dev" data-i18n="inDevBadge">Em desenvolvimento</span>
+                </div>
+                <p class="tool-role-sub" data-i18n="retratRole">Sistemas Polinomiais &amp; Disco de Poincaré</p>
+                <p class="tool-desc" data-i18n="retratDesc">
+                  Exploração interativa de retratos de fase polinomiais planares compactificados no disco de Poincaré, com análise no infinito e interface em 12 idiomas.
+                </p>
+                <div class="tool-tags">
+                  <span>Poincaré Disc</span>
+                  <span>Polynomial Systems</span>
+                  <span>Infinity Equilibria</span>
+                  <span>12 i18n</span>
+                </div>
+                <div class="card-foot-note">
+                  <span data-i18n="retratFoot">Disco de Poincaré · Análise no Infinito</span>
+                  <code>Web · 12 i18n</code>
+                </div>
+              </div>
+            </article>
+
+            <!-- Palantir Dynamica -->
+            <article class="tool-card tool-card-dev">
+              <div class="tool-preview">
+                <canvas id="cardCanvasPalantir"></canvas>
+                <code class="formula-tag">ẋ = F(x, y, z) · ℝ³</code>
+              </div>
+              <div class="tool-body">
+                <div class="tool-title-row">
+                  <div class="tool-brand">
+                    <img src="palantir-icon.png" alt="Ícone Palantir Dynamica" class="tool-app-icon" width="40" height="40" />
+                    <h3>Palantir Dynamica</h3>
+                  </div>
+                  <span class="ver-pill ver-pill-dev" data-i18n="inDevBadge">Em desenvolvimento</span>
+                </div>
+                <p class="tool-role-sub" data-i18n="palantirRole">Laboratório 3D / Multidimensional</p>
+                <p class="tool-desc" data-i18n="palantirDesc">
+                  Laboratório de visualização 3D e multidimensional para sistemas dinâmicos não lineares, atratores estranhos, bifurcações e caos determinístico.
+                </p>
+                <div class="tool-tags">
+                  <span>3D Attractors</span>
+                  <span>Nonlinear Chaos</span>
+                  <span>Multidimensional ODEs</span>
+                  <span>WebGL</span>
+                </div>
+                <div class="card-foot-note">
+                  <span data-i18n="palantirFoot">Atratores 3D · Bifurcações · Caos</span>
+                  <code>3D / nD Lab</code>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1419,6 +1568,16 @@
         footerDev: "Desenvolvido pelo Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidade Federal do Paraná (UFPR)",
         footerPolking: "Baseado no trabalho original (dfield e pplane) do Prof. John C. Polking (Rice University).",
         footerLicense: 'Projeto 100% Open Source licenciado sob a <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        roadmapEyebrow: "Próximas Ferramentas",
+        roadmapTitle: "Em Desenvolvimento",
+        roadmapSubnote: "Novos módulos em construção para compactificação no infinito e sistemas dinâmicos 3D/multidimensionais.",
+        inDevBadge: "Em desenvolvimento",
+        retratRole: "Sistemas Polinomiais & Disco de Poincaré",
+        retratDesc: "Exploração interativa de retratos de fase polinomiais planares compactificados no disco de Poincaré, com análise no infinito e interface em 12 idiomas.",
+        retratFoot: "Disco de Poincaré · Análise no Infinito",
+        palantirRole: "Laboratório 3D / Multidimensional",
+        palantirDesc: "Laboratório de visualização 3D e multidimensional para sistemas dinâmicos não lineares, atratores estranhos, bifurcações e caos determinístico.",
+        palantirFoot: "Atratores 3D · Bifurcações · Caos",
         footerVisitors: "Visitantes:"
       },
       "en": {
@@ -1464,6 +1623,16 @@
         footerDev: "Developed by Prof. Luiz Antonio Ribeiro de Santana | DMAT - Federal University of Paraná (UFPR)",
         footerPolking: "Based on the original work (dfield and pplane) by Prof. John C. Polking (Rice University).",
         footerLicense: '100% Open Source project licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        roadmapEyebrow: "Upcoming Tools",
+        roadmapTitle: "In Development",
+        roadmapSubnote: "New modules under construction for compactification at infinity and 3D/multidimensional dynamical systems.",
+        inDevBadge: "In development",
+        retratRole: "Polynomial Systems & Poincaré Disc",
+        retratDesc: "Interactive exploration of planar polynomial phase portraits compactified on the Poincaré disc, with equilibria at infinity and a 12-language interface.",
+        retratFoot: "Poincaré Disc · Equilibria at Infinity",
+        palantirRole: "3D / Multidimensional Lab",
+        palantirDesc: "3D and multidimensional visualization laboratory for nonlinear dynamical systems, strange attractors, bifurcations, and deterministic chaos.",
+        palantirFoot: "3D Attractors · Bifurcations · Chaos",
         footerVisitors: "Visitors:"
       },
       "es": {
@@ -1509,6 +1678,16 @@
         footerDev: "Desarrollado por el Prof. Luiz Antonio Ribeiro de Santana | DMAT - Universidad Federal de Paraná (UFPR)",
         footerPolking: "Basado en el trabajo original (dfield y pplane) del Prof. John C. Polking (Rice University).",
         footerLicense: 'Proyecto 100% Open Source bajo licencia <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        roadmapEyebrow: "Próximas Herramientas",
+        roadmapTitle: "En Desarrollo",
+        roadmapSubnote: "Nuevos módulos en construcción para compactificación en el infinito y sistemas dinámicos 3D/multidimensionales.",
+        inDevBadge: "En desarrollo",
+        retratRole: "Sistemas Polinomiales y Disco de Poincaré",
+        retratDesc: "Exploración interactiva de retratos de fase polinomiales planos compactificados en el disco de Poincaré, con análisis en el infinito e interfaz en 12 idiomas.",
+        retratFoot: "Disco de Poincaré · Análisis en el Infinito",
+        palantirRole: "Laboratorio 3D / Multidimensional",
+        palantirDesc: "Laboratorio de visualización 3D y multidimensional para sistemas dinámicos no lineales, atractores extraños, bifurcaciones y caos determinista.",
+        palantirFoot: "Atractores 3D · Bifurcaciones · Caos",
         footerVisitors: "Visitantes:"
       },
       "fr": {
@@ -1554,6 +1733,16 @@
         footerDev: "Développé par le Prof. Luiz Antonio Ribeiro de Santana | DMAT - Université Fédérale du Paraná (UFPR)",
         footerPolking: "Basé sur le travail original (dfield et pplane) du Prof. John C. Polking (Rice University).",
         footerLicense: 'Projet 100% Open Source sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        roadmapEyebrow: "Outils à Venir",
+        roadmapTitle: "En Développement",
+        roadmapSubnote: "Nouveaux modules en préparation pour la compactification à l'infini et les systèmes dynamiques 3D/multidimensionnels.",
+        inDevBadge: "En développement",
+        retratRole: "Systèmes Polynomiaux & Disque de Poincaré",
+        retratDesc: "Exploration interactive des portraits de phase polynomiaux plans compactifiés sur le disque de Poincaré, avec analyse à l'infini et interface en 12 langues.",
+        retratFoot: "Disque de Poincaré · Analyse à l'Infini",
+        palantirRole: "Laboratoire 3D / Multidimensionnel",
+        palantirDesc: "Laboratoire de visualisation 3D et multidimensionnelle pour systèmes dynamiques non linéaires, attracteurs étranges, bifurcations et chaos déterministe.",
+        palantirFoot: "Attracteurs 3D · Bifurcations · Chaos",
         footerVisitors: "Visiteurs :"
       },
       "it": {
@@ -1599,6 +1788,16 @@
         footerDev: "Sviluppato dal Prof. Luiz Antonio Ribeiro de Santana | DMAT - Università Federale del Paraná (UFPR)",
         footerPolking: "Basato sul lavoro originale (dfield e pplane) del Prof. John C. Polking (Rice University).",
         footerLicense: 'Progetto 100% Open Source con licenza <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        roadmapEyebrow: "Prossimi Strumenti",
+        roadmapTitle: "In Sviluppo",
+        roadmapSubnote: "Nuovi moduli in costruzione per la compattificazione all'infinito e i sistemi dinamici 3D/multidimensionali.",
+        inDevBadge: "In sviluppo",
+        retratRole: "Sistemi Polinomiali e Disco di Poincaré",
+        retratDesc: "Esplorazione interattiva di ritratti di fase polinomiali planari compattificati sul disco di Poincaré, con analisi all'infinito e interfaccia in 12 lingue.",
+        retratFoot: "Disco di Poincaré · Analisi all'Infinito",
+        palantirRole: "Laboratorio 3D / Multidimensionale",
+        palantirDesc: "Laboratorio di visualizzazione 3D e multidimensionale per sistemi dinamici non lineari, attrattori strani, biforcazioni e caos deterministico.",
+        palantirFoot: "Attrattori 3D · Biforcazioni · Caos",
         footerVisitors: "Visitatori:"
       },
       "de": {
@@ -1644,6 +1843,16 @@
         footerDev: "Entwickelt von Prof. Luiz Antonio Ribeiro de Santana | DMAT - Bundesuniversität von Paraná (UFPR)",
         footerPolking: "Basierend auf der ursprünglichen Arbeit (dfield und pplane) von Prof. John C. Polking (Rice University).",
         footerLicense: '100% Open Source Projekt lizenziert unter <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        roadmapEyebrow: "Kommende Werkzeuge",
+        roadmapTitle: "In Entwicklung",
+        roadmapSubnote: "Neue Module in Arbeit für Kompaktifizierung im Unendlichen und 3D-/multidimensionale dynamische Systeme.",
+        inDevBadge: "In Entwicklung",
+        retratRole: "Polynomsysteme & Poincaré-Scheibe",
+        retratDesc: "Interaktive Untersuchung planarer polynomialer Phasenporträts auf der Poincaré-Scheibe mit Analyse im Unendlichen und 12 Sprachen.",
+        retratFoot: "Poincaré-Scheibe · Analyse im Unendlichen",
+        palantirRole: "3D- / Multidimensionales Labor",
+        palantirDesc: "3D- und multidimensionales Visualisierungslabor für nichtlineare dynamische Systeme, seltsame Attraktoren, Bifurkationen und deterministisches Chaos.",
+        palantirFoot: "3D-Attraktoren · Bifurkationen · Chaos",
         footerVisitors: "Besucher:"
       },
       "ru": {
@@ -1689,6 +1898,16 @@
         footerDev: "Разработано проф. Luiz Antonio Ribeiro de Santana | DMAT - Федеральный университет Параны (UFPR)",
         footerPolking: "Основано на оригинальной работе (dfield и pplane) проф. John C. Polking (Rice University).",
         footerLicense: '100% Open Source проект под лицензией <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        roadmapEyebrow: "Новые инструменты",
+        roadmapTitle: "В разработке",
+        roadmapSubnote: "Новые модули в разработке для компактификации на бесконечности и 3D/многомерных динамических систем.",
+        inDevBadge: "В разработке",
+        retratRole: "Полиномиальные системы и круг Пуанкаре",
+        retratDesc: "Интерактивное исследование фазовых портретов плоских полиномиальных систем на круге Пуанкаре с анализом на бесконечности и поддержкой 12 языков.",
+        retratFoot: "Круг Пуанкаре · Анализ на бесконечности",
+        palantirRole: "3D / многомерная лаборатория",
+        palantirDesc: "Лаборатория 3D и многомерной визуализации нелинейных динамических систем, странных аттракторов, бифуркаций и детерминированного хаоса.",
+        palantirFoot: "3D-аттракторы · Бифуркации · Хаос",
         footerVisitors: "Посетители:"
       },
       "bg": {
@@ -1734,6 +1953,16 @@
         footerDev: "Разработено от проф. Luiz Antonio Ribeiro de Santana | DMAT - Федерален университет на Парана (UFPR)",
         footerPolking: "Основано на оригиналната работа (dfield и pplane) на проф. John C. Polking (Rice University).",
         footerLicense: '100% Open Source проект, лицензиран под <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        roadmapEyebrow: "Предстоящи инструменти",
+        roadmapTitle: "В разработка",
+        roadmapSubnote: "Нови модули в процес на разработка за компактификация в безкрайност и 3D/многомерни динамични системи.",
+        inDevBadge: "В разработка",
+        retratRole: "Полиномиални системи и диск на Поанкаре",
+        retratDesc: "Интерактивно изследване на равнинни полиномиални фазови портрети върху диска на Поанкаре с анализ в безкрайност и 12 езика.",
+        retratFoot: "Диск на Поанкаре · Анализ в безкрайност",
+        palantirRole: "3D / многомерна лаборатория",
+        palantirDesc: "3D и многомерна лаборатория за визуализация на нелинейни динамични системи, странни атрактори, бифуркации и детерминистичен хаос.",
+        palantirFoot: "3D атрактори · Бифуркации · Хаос",
         footerVisitors: "Посетители:"
       },
       "uk": {
@@ -1779,6 +2008,16 @@
         footerDev: "Розроблено проф. Luiz Antonio Ribeiro de Santana | DMAT - Федеральний університет Парани (UFPR)",
         footerPolking: "Засновано на оригінальній роботі (dfield та pplane) проф. John C. Polking (Rice University).",
         footerLicense: '100% Open Source проект за ліцензією <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>.',
+        roadmapEyebrow: "Майбутні інструменти",
+        roadmapTitle: "У розробці",
+        roadmapSubnote: "Нові модулі в розробці для компактифікації на нескінченності та 3D/багатовимірних динамічних систем.",
+        inDevBadge: "У розробці",
+        retratRole: "Поліноміальні системи та круг Пуанкаре",
+        retratDesc: "Інтерактивне дослідження плоских поліноміальних фазових портретів на крузі Пуанкаре з аналізом на нескінченності та підтримкою 12 мов.",
+        retratFoot: "Круг Пуанкаре · Аналіз на нескінченності",
+        palantirRole: "3D / багатовимірна лабораторія",
+        palantirDesc: "Лабораторія 3D та багатовимірної візуалізації нелінійних динамічних систем, дивних атракторів, біфуркацій і детермінованого хаосу.",
+        palantirFoot: "3D-атрактори · Біфуркації · Хаос",
         footerVisitors: "Відвідувачі:"
       },
       "ja": {
@@ -1824,6 +2063,16 @@
         footerDev: "開発：Luiz Antonio Ribeiro de Santana 教授 | DMAT - パラナ連邦大学（UFPR）",
         footerPolking: "John C. Polking 教授（ライス大学）によるオリジナル作品（dfield および pplane）に基づいています。",
         footerLicense: '<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a> に基づく 100% オープンソースプロジェクトです。',
+        roadmapEyebrow: "開発予定ツール",
+        roadmapTitle: "開発中",
+        roadmapSubnote: "無限遠コンパクト化および 3D・多次元力学系へ解析を拡張する新モジュールを開発中です。",
+        inDevBadge: "開発中",
+        retratRole: "多項式力学系・ポアンカレ円板",
+        retratDesc: "ポアンカレ円板上にコンパクト化された平面多項式力学系の相図と無限遠平衡点を 12 言語で探索する Web アプリ。",
+        retratFoot: "ポアンカレ円板・無限遠解析",
+        palantirRole: "3次元・多次元ラボ",
+        palantirDesc: "非線形力学系、ストレンジアトラクター、分岐、決定論的カオスのための 3D・多次元可視化ラボ。",
+        palantirFoot: "3D アトラクター・分岐・カオス",
         footerVisitors: "訪問者数："
       },
       "zh": {
@@ -1869,6 +2118,16 @@
         footerDev: "由 Luiz Antonio Ribeiro de Santana 教授开发 | DMAT - 巴拉那联邦大学（UFPR）",
         footerPolking: "基于莱斯大学 John C. Polking 教授的原始工作（dfield 与 pplane）。",
         footerLicense: '采用 <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a> 协议许可的 100% 开源项目。',
+        roadmapEyebrow: "即将推出",
+        roadmapTitle: "开发中",
+        roadmapSubnote: "正在构建的新模块，将定性分析扩展至无穷远紧化与三维/多维动力系统。",
+        inDevBadge: "开发中",
+        retratRole: "多项式系统与庞加莱圆盘",
+        retratDesc: "在庞加莱圆盘上交互探索平面多项式动力系统相图与无穷远平衡点，原生支持 12 种语言。",
+        retratFoot: "庞加莱圆盘 · 无穷远分析",
+        palantirRole: "三维 / 多维实验室",
+        palantirDesc: "面向非线性动力系统、奇异吸引子、分岔与确定性混沌的三维及多维可视化实验室。",
+        palantirFoot: "三维吸引子 · 分岔 · 混沌",
         footerVisitors: "访问量："
       }
     };
@@ -2496,11 +2755,196 @@
       pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(tx(p.t), ty(p.u)) : ctx.lineTo(tx(p.t), ty(p.u))); ctx.stroke();
     }
 
+    function drawCardRetrat() {
+      const el = document.getElementById("cardCanvasRetrat");
+      if (!el) return;
+      const { ctx, w, h } = prepCanvas(el);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2, cy = h / 2;
+      const R = Math.min(w, h) * 0.41;
+
+      // Subtle axes inside Poincaré disc
+      ctx.strokeStyle = pal.axis;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy);
+      ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R);
+      ctx.stroke();
+
+      // Compactified vector field on Poincaré disc: x' = x^2 - y^2 - 0.55, y' = 2xy
+      const vf = (x, y) => [x * x - y * y - 0.55, 2 * x * y];
+      const toDisc = (x, y) => {
+        const s = Math.sqrt(1 + x * x + y * y);
+        return [cx + (x / s) * R, cy - (y / s) * R];
+      };
+
+      const tracePoincare = (x0, y0, dir, color, width) => {
+        let x = x0, y = y0;
+        const pts = [];
+        for (let i = 0; i < 320; i++) {
+          const r2 = x * x + y * y;
+          if (r2 > 220) break;
+          pts.push(toDisc(x, y));
+          const [dx, dy] = vf(x, y);
+          const mag = Math.hypot(dx, dy);
+          if (mag < 1e-4) break;
+          const step = dir * 0.045 / Math.max(1, mag * 0.45);
+          x += dx * step;
+          y += dy * step;
+        }
+        if (pts.length < 2) return;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+        ctx.stroke();
+      };
+
+      const seeds = [
+        [0, 0.28, pal.teal], [0, -0.28, pal.teal],
+        [0, 0.72, pal.blue], [0, -0.72, pal.blue],
+        [0, 1.4, pal.blue], [0, -1.4, pal.blue],
+        [0.45, 0.95, pal.teal], [0.45, -0.95, pal.teal],
+        [-0.45, 0.95, pal.teal], [-0.45, -0.95, pal.teal],
+        [1.35, 0.35, pal.amber], [1.35, -0.35, pal.amber],
+        [-1.35, 0.35, pal.amber], [-1.35, -0.35, pal.amber],
+        [0, 0.01, pal.rose]
+      ];
+      seeds.forEach(([sx, sy, col]) => {
+        tracePoincare(sx, sy, 1, col, 1.5);
+        tracePoincare(sx, sy, -1, col, 1.5);
+      });
+
+      // Poincaré disc boundary S^1 (infinity)
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = pal.blue;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Finite equilibria (±sqrt(0.55), 0)
+      const eqX = Math.sqrt(0.55);
+      [toDisc(eqX, 0), toDisc(-eqX, 0)].forEach(([px, py]) => {
+        ctx.fillStyle = pal.eqFill;
+        ctx.strokeStyle = pal.teal;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Equilibria at infinity on S^1 (angles k*pi/3)
+      for (let k = 0; k < 6; k++) {
+        const ang = (k * Math.PI) / 3;
+        const px = cx + Math.cos(ang) * R;
+        const py = cy - Math.sin(ang) * R;
+        ctx.fillStyle = pal.amber;
+        ctx.beginPath();
+        ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawCardPalantir() {
+      const el = document.getElementById("cardCanvasPalantir");
+      if (!el) return;
+      const { ctx, w, h } = prepCanvas(el);
+      const pal = getCanvasPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Integrate 3D Lorenz attractor (sigma=10, rho=28, beta=8/3)
+      const sigma = 10, rho = 28, beta = 8 / 3;
+      const dt = 0.0075;
+      let x = 0.1, y = 0.0, z = 0.0;
+      const pts = [];
+      const deriv = (px, py, pz) => [
+        sigma * (py - px),
+        px * (rho - pz) - py,
+        px * py - beta * pz
+      ];
+      for (let i = 0; i < 2400; i++) {
+        if (i > 120) pts.push([x, y, z]);
+        const [k1x, k1y, k1z] = deriv(x, y, z);
+        const [k2x, k2y, k2z] = deriv(x + 0.5 * dt * k1x, y + 0.5 * dt * k1y, z + 0.5 * dt * k1z);
+        const [k3x, k3y, k3z] = deriv(x + 0.5 * dt * k2x, y + 0.5 * dt * k2y, z + 0.5 * dt * k2z);
+        const [k4x, k4y, k4z] = deriv(x + dt * k3x, y + dt * k3y, z + dt * k3z);
+        x += (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
+        y += (dt / 6) * (k1y + 2 * k2y + 2 * k3y + k4y);
+        z += (dt / 6) * (k1z + 2 * k2z + 2 * k3z + k4z);
+      }
+
+      // Isometric 3D projection
+      const yaw = 0.62, pitch = 0.32;
+      const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+      const cpitch = Math.cos(pitch), spitch = Math.sin(pitch);
+      const scale = Math.min(w, h) * 0.0175;
+      const ox = w * 0.5, oy = h * 0.86;
+      const proj = (px, py, pz) => {
+        const rx = px * cyaw - py * syaw;
+        const ry = px * syaw + py * cyaw;
+        const sx = ox + rx * scale;
+        const sy = oy - (pz * cpitch - ry * spitch) * scale;
+        return [sx, sy];
+      };
+
+      // Subtle 3D reference axes
+      ctx.strokeStyle = pal.axis;
+      ctx.lineWidth = 1;
+      const [o0x, o0y] = proj(0, 0, 0);
+      [[22, 0, 0], [0, 22, 0], [0, 0, 44]].forEach(([ax, ay, az]) => {
+        const [ex, ey] = proj(ax, ay, az);
+        ctx.beginPath();
+        ctx.moveTo(o0x, o0y);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+      });
+
+      // Draw trajectory in 3 color-coded segments for visual depth
+      const segs = [
+        [0, Math.floor(pts.length * 0.36), pal.blue],
+        [Math.floor(pts.length * 0.35), Math.floor(pts.length * 0.72), pal.teal],
+        [Math.floor(pts.length * 0.71), pts.length, pal.amber]
+      ];
+      ctx.lineWidth = 1.35;
+      segs.forEach(([start, end, col]) => {
+        ctx.strokeStyle = col;
+        ctx.beginPath();
+        for (let i = start; i < end; i++) {
+          const [sx, sy] = proj(pts[i][0], pts[i][1], pts[i][2]);
+          if (i === start) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+      });
+
+      // Highlight the two Lorenz equilibria (±sqrt(beta*(rho-1)), ±sqrt(beta*(rho-1)), rho-1)
+      const cEq = Math.sqrt(beta * (rho - 1));
+      [proj(cEq, cEq, rho - 1), proj(-cEq, -cEq, rho - 1)].forEach(([ex, ey]) => {
+        ctx.fillStyle = pal.eqFill;
+        ctx.strokeStyle = pal.rose;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+    }
+
     function redrawAllCanvases() {
       drawHeroCanvas();
       drawCardDfield();
       drawCardPplane();
       drawCardDplane();
+      drawCardRetrat();
+      drawCardPalantir();
       drawCapModels();
       drawCapIsoclines();
       drawCapTimePhase();
