@@ -1873,7 +1873,7 @@
       }
     };
 
-    let currentLang = "pt-br";
+    let currentLang = "en";
     let heroMode = "dfield";
 
     function isLightMode() {
@@ -1957,8 +1957,19 @@
       });
     }
 
+    function matchSupportedLang(raw) {
+      if (!raw) return null;
+      const norm = String(raw).trim().toLowerCase().replace("_", "-");
+      if (TRANSLATIONS[norm]) return norm;
+      if (norm === "pt" || norm.startsWith("pt-")) return "pt-br";
+      if (norm === "zh" || norm.startsWith("zh-")) return "zh";
+      if (norm === "jp" || norm.startsWith("ja-")) return "ja";
+      const base = norm.split("-")[0];
+      return TRANSLATIONS[base] ? base : null;
+    }
+
     function updateHeroModeLabels() {
-      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS["pt-br"];
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS["en"];
       const eqEl = document.getElementById("heroEqLabel");
       const hintEl = document.getElementById("heroHintText");
       const openLink = document.getElementById("heroOpenFullLink");
@@ -1977,10 +1988,12 @@
       }
     }
 
-    function applyLanguage(lang) {
-      if (!TRANSLATIONS[lang]) lang = "pt-br";
+    function applyLanguage(lang, { persist = true } = {}) {
+      lang = matchSupportedLang(lang) || "en";
       currentLang = lang;
-      try { localStorage.setItem("suite-edo-lang", lang); } catch {}
+      if (persist) {
+        try { localStorage.setItem("suite-edo-lang", lang); } catch {}
+      }
       const dict = TRANSLATIONS[lang];
       document.documentElement.lang = lang;
       document.title = dict.pageTitle;
@@ -2008,7 +2021,7 @@
     document.getElementById("copyBibBtn").addEventListener("click", async () => {
       const text = document.getElementById("bibtexBlock").textContent.trim();
       const label = document.getElementById("copyBibLabel");
-      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS["pt-br"];
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS["en"];
       try {
         await navigator.clipboard.writeText(text);
       } catch {
@@ -2025,7 +2038,7 @@
       label.textContent = dict.copiedBib;
       clearTimeout(copyBibTimer);
       copyBibTimer = setTimeout(() => {
-        label.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS["pt-br"]).copyBib;
+        label.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS["en"]).copyBib;
       }, 1800);
     });
 
@@ -2493,16 +2506,26 @@
       drawCapTimePhase();
     }
 
-    // Detect initial language (saved preference -> browser language -> pt-br)
+    // Detect initial language (URL ?lang= -> saved preference -> browser languages -> en)
     function detectInitialLang() {
       try {
-        const saved = localStorage.getItem("suite-edo-lang");
-        if (saved && TRANSLATIONS[saved]) return saved;
+        const urlLang = new URLSearchParams(window.location.search).get("lang");
+        const fromUrl = matchSupportedLang(urlLang);
+        if (fromUrl) return fromUrl;
       } catch {}
-      const nav = (navigator.language || "pt-br").toLowerCase();
-      if (nav.startsWith("pt")) return "pt-br";
-      const base = nav.split("-")[0];
-      return TRANSLATIONS[base] ? base : "pt-br";
+      try {
+        const saved = localStorage.getItem("suite-edo-lang");
+        const fromSaved = matchSupportedLang(saved);
+        if (fromSaved) return fromSaved;
+      } catch {}
+      const candidates = [];
+      if (Array.isArray(navigator.languages)) candidates.push(...navigator.languages);
+      if (navigator.language) candidates.push(navigator.language);
+      for (const raw of candidates) {
+        const matched = matchSupportedLang(raw);
+        if (matched) return matched;
+      }
+      return "en";
     }
 
     function detectInitialTheme() {
@@ -2514,7 +2537,7 @@
     }
 
     setupLegacyDownloads();
-    applyLanguage(detectInitialLang());
+    applyLanguage(detectInitialLang(), { persist: false });
     setTheme(detectInitialTheme());
 
     let resizeTimer;

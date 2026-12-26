@@ -1,4 +1,4 @@
-const CACHE_NAME = "suite-edo-v2";
+const CACHE_NAME = "suite-edo-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
